@@ -1,0 +1,18 @@
+.custom_settings input[type="range"] {
+    width: 100%;
+}
+
+.custom_settings textarea {
+    width: 100%;
+    min-height: 100px;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    box-sizing: border-box;
+    resize: none;
+}
+
+.custom_settings p {
+    text-align: center;
+}
+

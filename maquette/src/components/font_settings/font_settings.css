@@ -1,0 +1,12 @@
+.font_settings input[type="range"] {
+    margin-top: 10px;
+    margin-left: 10px;
+}
+
+.font_settings #label_taille {
+    font-size: 12px;
+}
+
+.font_settings #label_espacement {
+    letter-spacing: 5px;
+}

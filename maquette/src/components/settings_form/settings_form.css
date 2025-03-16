@@ -1,0 +1,39 @@
+.settings_form form {
+    display: flex;
+    flex-direction: column;
+}
+
+.settings_form h2 {
+    color: #333;
+    border-bottom: 2px solid #333;
+    padding-bottom: 5px;
+    margin-top: 20px;
+}
+
+.settings_form input[type="submit"] {
+    background-color: #333;
+    color: white;
+    border: none;
+    padding: 15px;
+    font-size: 18px;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.settings_form input[type="submit"]:hover {
+    background-color: #1f1e1e;
+}
+
+.settings_form input {
+    accent-color: #333;
+}
+
+.settings_form label {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.settings_form div {
+    margin: 5px;
+}

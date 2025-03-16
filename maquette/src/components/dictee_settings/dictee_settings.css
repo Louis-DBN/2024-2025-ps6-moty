@@ -1,0 +1,11 @@
+.dictee_settings input[type="radio"] {
+    margin-right: 10px;
+    margin-left: 10px;
+}
+
+.dictee_settings fieldset {
+    border: none;
+    padding: 10px;
+    background: #eef3fc;
+    border-radius: 5px;
+}

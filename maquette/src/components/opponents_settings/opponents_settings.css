@@ -1,0 +1,9 @@
+.opponents_settings input[type="checkbox"] {
+    margin-right: 10px;
+    margin-left: 10px;
+}
+
+.opponents_settings input[type="range"] {
+    margin-top: 10px;
+    margin-left: 10px;
+}
