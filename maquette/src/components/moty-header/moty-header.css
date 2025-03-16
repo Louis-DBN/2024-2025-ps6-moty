@@ -1,9 +1,7 @@
-.moty-header header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
+.moty-header {
     display: flex;
+    flex-direction: row;
+    width: 100%; 
     align-items: center;
     padding: 20px;
     background-color: #333;
@@ -11,7 +9,7 @@
     z-index: 1000;
 }
 
-.moty-header header .burger-menu {
+.moty-header .burger-menu {
     display: flex;
     flex-direction: column;
     gap: 5px;
@@ -19,6 +17,7 @@
     padding: 10px;
 }
 
-.moty-header header h1 {
+.moty-header h1 {
+    display: inline-block;
     margin-left: 20px;
 }
