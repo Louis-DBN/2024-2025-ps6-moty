@@ -31,3 +31,7 @@
 .game-race-body main > p {
     width: 80vw;
 }
+
+.text span {
+    color: green;
+}
