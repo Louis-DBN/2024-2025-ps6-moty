@@ -1,7 +1,7 @@
 .moty-header {
     display: flex;
     flex-direction: row;
-    width: 100%; 
+    width: 100vw; 
     align-items: center;
     padding: 20px;
     background-color: #333;
