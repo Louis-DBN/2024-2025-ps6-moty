@@ -1,7 +1,7 @@
 ---
 name: Bug Template
 about: 'Bug X : Title'
-title: ''
+title: 'Bug X : Title'
 labels: bug
 assignees: ''
 

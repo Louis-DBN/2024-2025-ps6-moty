@@ -1,9 +1,9 @@
 ---
 name: MainTask Template
 about: 'Task X : Title'
-title: ''
+title: 'Task X : Title'
 labels: task
-assignees: ''
+assignees: MonsterleetB
 
 ---
 
