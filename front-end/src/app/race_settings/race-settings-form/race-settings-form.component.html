@@ -1,4 +1,3 @@
-<p>race-settings-form works!</p>
 <form [formGroup]="raceSettingsForm" (ngSubmit)="onSubmit()">
     <!-- <app-setting-container title="Paramètres de l'écriture">
         <app-font-size-slider [form]="raceSettingsForm" control="fontSize"/>
@@ -10,7 +9,7 @@
     </app-setting-container>
 
     <app-setting-container title="Paramètres des adversaires">
-        <app-font-settings [form]="raceSettingsForm" font_size_control="fontSize" font_space_control="fontSpace" />
+        <app-opponent-settings [form]="raceSettingsForm" target_speed_control="targetSpeed" opponent1_speed_control="opponent1Speed" opponent2_speed_control="opponent2Speed"/>
     </app-setting-container>
     
 
