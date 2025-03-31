@@ -1,0 +1,18 @@
+<p>race-settings-form works!</p>
+<form [formGroup]="raceSettingsForm" (ngSubmit)="onSubmit()">
+    <!-- <app-setting-container title="Paramètres de l'écriture">
+        <app-font-size-slider [form]="raceSettingsForm" control="fontSize"/>
+        <app-font-space-slider [form]="raceSettingsForm" control="fontSpace"/>
+        <p [style.font-size.px]="raceSettingsForm.get('fontSize')?.value">EXEMPLE</p>
+    </app-setting-container> -->
+    <app-setting-container title="Paramètres de l'écriture">
+        <app-font-settings [form]="raceSettingsForm" font_size_control="fontSize" font_space_control="fontSpace" />
+    </app-setting-container>
+
+    <app-setting-container title="Paramètres des adversaires">
+        <app-font-settings [form]="raceSettingsForm" font_size_control="fontSize" font_space_control="fontSpace" />
+    </app-setting-container>
+    
+
+    <input type="submit" value="Démarrer l'exercice">
+</form>

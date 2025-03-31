@@ -1,0 +1,6 @@
+<app-font-size-slider [form]="form" control={{font_size_control}}/>
+<app-font-space-slider [form]="form" control={{font_space_control}}/>
+<div class="font-preview">
+    <p [style.font-size.px]="form.get(font_size_control)?.value" [style.letter-spacing.px]="form.get(font_space_control)?.value">EXEMPLE</p>
+</div>
+<!-- <app-font-preview font_size="form.get(font_size_control)?.value" font_space="form.get(font_space_control)?.value"/> -->
