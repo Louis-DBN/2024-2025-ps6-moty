@@ -1,0 +1,7 @@
+<div>
+  <p>
+    {{dict.text}}
+  </p>
+
+  <textarea [ngModel]="dictationWritten" (ngModelChange)="updateAdvancement($event)"></textarea>
+</div>

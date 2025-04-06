@@ -11,15 +11,15 @@ test.describe('Home page display', () => {
     // Using page element role: see the function declaration
     const title = await appComponentFixture.getTitle();
 
-    // Search by text content. Partial and exact text.
+    // Search by dictation content. Partial and exact dictation.
     const description1 = await page.getByText('Start your');
 
-    // For exact text: see the function declaration
+    // For exact dictation: see the function declaration
     const description2 = await appComponentFixture.getDescription();
 
     // Using page.locator
     const description3 = await page.locator(
-      'div.description:has-text("Start your first app!")'
+      'div.description:has-dictation("Start your first app!")'
     );
 
     expect(title).toBeVisible();

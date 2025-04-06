@@ -4,34 +4,24 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-family: Arial, sans-serif;
   text-align: center;
   overflow: hidden;
   margin: 0;
-  overflow-x: hidden;
-
   padding-top: 60px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-size: xx-large;
 }
 
 .race {
   display: flex;
   flex-direction: column;
   width: 80vw;
+  height: 40vh;
 }
 
-.concurrent {
+app-concurrent {
   margin-block: 1vh;
 }
 
-.game-race-body main > p {
+app-dictation {
   width: 80vw;
-}
-
-.text span {
-  color: green;
+  height: 60vh;
 }
