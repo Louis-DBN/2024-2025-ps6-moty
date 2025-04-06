@@ -2,3 +2,30 @@ input[type="range"] {
     display: inline-block;
     vertical-align: middle;
 }
+
+input[type="button"] {
+    width: 15%;
+    padding: 5px;
+    margin: 5px;
+    border-radius: 10px;
+}
+
+input[type="button"]#very-easy {
+    background-color: darkgreen;
+}
+
+input[type="button"]#easy {
+    background-color: green;
+}
+
+input[type="button"]#medium {
+    background-color: yellow;
+}
+
+input[type="button"]#hard {
+    background-color: orange;
+}
+
+input[type="button"]#very-hard {
+    background-color: red;
+}

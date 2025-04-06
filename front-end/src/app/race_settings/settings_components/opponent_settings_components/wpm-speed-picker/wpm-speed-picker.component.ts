@@ -20,6 +20,16 @@ export class WpmSpeedPickerComponent implements OnInit{
   
   wordsPerMinute:number = 20;
 
+  difficultyValues:Array<number> =[20,30,40,50,60];
+
+  updateDifficulty(index:number) {
+    // this.form.patchValue({
+    //   control: this.difficultyValues[index],
+    // });
+    this.form.get(this.control)?.setValue(this.difficultyValues[index]);
+    // this.wordsPerMinute = this.difficultyValues[index];
+  }
+
   ngOnInit() {
     this.form.get(this.control)?.valueChanges.subscribe(value => {
       this.wordsPerMinute = value;

@@ -1,20 +1,11 @@
 <fieldset [formGroup]="form">
     <legend>{{title}}</legend>
 
-    <input type="radio" formControlName={{control}} id="{{control}}1" [value]=20 />
-    <label for="1">Très Facile</label>
-
-    <input type="radio" formControlName={{control}} id="{{control}}2" [value]=30 />
-    <label for="2">Facile</label>
-
-    <input type="radio" formControlName={{control}} id="{{control}}3" [value]=40 />
-    <label for="3">Moyenne</label>
-
-    <input type="radio" formControlName={{control}} id="{{control}}4" [value]=50 />
-    <label for="4">Difficile</label>
-
-    <input type="radio" formControlName={{control}} id="{{control}}5" [value]=60 />
-    <label for="5">Très Difficile</label>
+    <input id="very-easy" type="button" value="Très Facile" (click)="updateDifficulty(0)"/>
+    <input id="easy" type="button" value="Facile" (click)="updateDifficulty(1)"/>
+    <input id="medium" type="button" value="Moyen" (click)="updateDifficulty(2)"/>
+    <input id="hard" type="button" value="Difficile" (click)="updateDifficulty(3)"/>
+    <input id="very-hard" type="button" value="Très Difficile" (click)="updateDifficulty(4)"/>
 
     <div>
         <input type="range" name="font_size" formControlName="{{control}}" min="5" max="70" value={{wordsPerMinute}} />
