@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
@@ -9,10 +9,18 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './font-size-slider.component.scss'
 })
 
-export class FontSizeSliderComponent{
+export class FontSizeSliderComponent implements OnInit{
   @Input()
   control: string = "";
 
   @Input() 
   public form!: FormGroup;
+
+  fontSize:number = 1;
+
+  ngOnInit() {
+    this.form.get(this.control)?.valueChanges.subscribe(value => {
+      this.fontSize = value;
+    });
+  }
 }

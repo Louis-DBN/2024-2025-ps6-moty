@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, inject, ViewEncapsulation } from '@angular/core';
 import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
 import { SettingContainerComponent } from '../settings_components/setting-container/setting-container.component';
 import { FontSettingsComponent } from '../settings_components/font_settings_components/font-settings/font-settings.component';
@@ -10,14 +10,18 @@ import { ErrorSettingsComponent } from '../settings_components/error_settings/er
   standalone: true,
   imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent],
   templateUrl: './race-settings-form.component.html',
-  styleUrl: './race-settings-form.component.scss'
+  styleUrl: './race-settings-form.component.scss',
+  encapsulation: ViewEncapsulation.None
 })
 export class RaceSettingsFormComponent {
+  
+
   private formBuilder = inject(FormBuilder);
 
   raceSettingsForm = this.formBuilder.group({    
     fontSize: [30],
     fontSpace:[1],
+    lineSpace:[1],
     targetSpeed:[20],
     enableOpponents:[true],
     opponent1Speed:[20],

@@ -1,10 +1,11 @@
-<form [formGroup]="raceSettingsForm" (ngSubmit)="onSubmit()">
+<form class="settings_form" [formGroup]="raceSettingsForm" (ngSubmit)="onSubmit()">
 
     <app-setting-container title="Paramètres de l'écriture">
         <app-font-settings 
             [form]="raceSettingsForm" 
-            font_size_control="fontSize" 
-            font_space_control="fontSpace" 
+            fontSizeControl="fontSize" 
+            fontSpaceControl="fontSpace"
+            lineSpaceControl="lineSpace"
         />
     </app-setting-container>
 

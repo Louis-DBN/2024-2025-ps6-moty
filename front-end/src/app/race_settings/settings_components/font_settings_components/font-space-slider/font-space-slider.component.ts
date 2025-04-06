@@ -1,5 +1,5 @@
-import { Component, Input } from '@angular/core';
-import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-font-space-slider',
@@ -8,15 +8,18 @@ import { FormGroup, FormControl, ReactiveFormsModule } from '@angular/forms';
   templateUrl: './font-space-slider.component.html',
   styleUrl: './font-space-slider.component.scss'
 })
-export class FontSpaceSliderComponent {
+export class FontSpaceSliderComponent implements OnInit{
   @Input()
   control: string = "";
 
   @Input() 
   public form!: FormGroup;
 
+  fontSpace:number = 1;
 
-  get letterSpacing(): number {
-    return (this.form.get(this.control) as FormControl)?.value || 0;
+  ngOnInit() {
+    this.form.get(this.control)?.valueChanges.subscribe(value => {
+      this.fontSpace = value;
+    });
   }
 }

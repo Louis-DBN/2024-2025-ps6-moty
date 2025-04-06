@@ -1,4 +1,5 @@
 <div [formGroup]="form">
-    <label for="font_space">Espacement des caractères</label>
-    <input type="range" name="font_space"  formControlName="{{control}}" min="1" max="15" />
+    <p>Espacement des caractères</p>
+    <input type="range" id="font_space"  formControlName="{{control}}" min="-5" max="15" />
+    <label for="font_space">{{fontSpace}}px</label>
 </div>
