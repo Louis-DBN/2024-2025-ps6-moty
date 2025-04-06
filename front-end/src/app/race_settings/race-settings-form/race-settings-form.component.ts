@@ -4,11 +4,12 @@ import { SettingContainerComponent } from '../settings_components/setting-contai
 import { FontSettingsComponent } from '../settings_components/font_settings_components/font-settings/font-settings.component';
 import { OpponentSettingsComponent } from '../settings_components/opponent_settings_components/opponent-settings/opponent-settings.component';
 import { ErrorSettingsComponent } from '../settings_components/error_settings/error-settings/error-settings.component';
+import { DictationSettingsComponent } from '../settings_components/dictation_settings/dictation-settings/dictation-settings.component';
 
 @Component({
   selector: 'app-race-settings-form',
   standalone: true,
-  imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent],
+  imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent],
   templateUrl: './race-settings-form.component.html',
   styleUrl: './race-settings-form.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -33,6 +34,7 @@ export class RaceSettingsFormComponent {
     stopOpponentsOnError:[{value: false, disabled: !this.stopOnError}],
     rewriteErrors:[this.rewriteErrors],
     stopOpponentOnRewrite:[{value: false, disabled: !this.rewriteErrors}],
+    dictationContent:[""]
   });
 
   onSubmit() {    
