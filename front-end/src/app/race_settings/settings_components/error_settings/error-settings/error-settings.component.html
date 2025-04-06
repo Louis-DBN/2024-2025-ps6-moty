@@ -1,0 +1,20 @@
+
+<div [formGroup]="form">
+    <div>
+        <label for="error-stop-writing">Empêcher la progression tant que l'erreur n'est pas corrigée</label>
+        <input type="checkbox" id="error-stop-writing" formControlName="{{errorStopControl}}" />
+    </div>
+    <div>
+        <label for="error-stop-timer-error">Bloquer les adversaires tant que l'erreur n'est pas corrigée</label>
+        <input type="checkbox" id="error-stop-timer-error" formControlName="{{errorOpponentsControl}}" />
+    </div>
+
+    <div>
+        <label for="error-rewrite">Réecrire tous les mots éronées à la fin de la course</label>
+        <input type="checkbox" id="error-rewrite" formControlName="{{errorRewriteControl}}" />
+    </div>
+    <div>
+        <label for="stop-writing">Bloquer les adversaires pendant la réecriture</label>
+        <input type="checkbox" id="error-stop-timer-error" formControlName="{{RewriteOpponentsControl}}" />
+    </div>
+</div>
