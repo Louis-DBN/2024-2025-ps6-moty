@@ -18,6 +18,9 @@ export class RaceSettingsFormComponent {
 
   private formBuilder = inject(FormBuilder);
 
+  stopOnError:boolean = false;
+  rewriteErrors:boolean = false;
+
   raceSettingsForm = this.formBuilder.group({    
     fontSize: [30],
     fontSpace:[1],
@@ -26,10 +29,10 @@ export class RaceSettingsFormComponent {
     enableOpponents:[true],
     opponent1Speed:[20],
     opponent2Speed:[20],
-    stopOnError:[false],
-    stopOpponentsOnError:[false],
-    rewriteErrors:[false],
-    stopOpponentOnRewrite:[false],
+    stopOnError:[this.stopOnError],
+    stopOpponentsOnError:[{value: false, disabled: !this.stopOnError}],
+    rewriteErrors:[this.rewriteErrors],
+    stopOpponentOnRewrite:[{value: false, disabled: !this.rewriteErrors}],
   });
 
   onSubmit() {    
