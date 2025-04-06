@@ -1,3 +1,14 @@
+@import '../../../styles/variables.scss';
+
+.main-menu-body {
+    background-color: $app-background-color;
+    min-height: 100vh;
+    position: relative;
+    top: 100px;
+    margin: 0;
+    padding: 0;
+}
+
 form.settings_form {
     background-color: rgba(255, 255, 255, 0.4);
     width: 60vw;
@@ -42,8 +53,4 @@ form.settings_form {
     input[type="submit"]:hover {
         background-color: #1f1e1e;
     }
-}
-
-body {
-    background-color: bisque;
 }

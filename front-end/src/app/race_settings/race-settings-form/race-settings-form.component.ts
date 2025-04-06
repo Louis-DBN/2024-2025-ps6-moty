@@ -5,11 +5,12 @@ import { FontSettingsComponent } from '../settings_components/font_settings_comp
 import { OpponentSettingsComponent } from '../settings_components/opponent_settings_components/opponent-settings/opponent-settings.component';
 import { ErrorSettingsComponent } from '../settings_components/error_settings/error-settings/error-settings.component';
 import { DictationSettingsComponent } from '../settings_components/dictation_settings/dictation-settings/dictation-settings.component';
+import { MotyHeaderComponent } from 'src/app/header/moty-header/moty-header.component';
 
 @Component({
   selector: 'app-race-settings-form',
   standalone: true,
-  imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent],
+  imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent],
   templateUrl: './race-settings-form.component.html',
   styleUrl: './race-settings-form.component.scss',
   encapsulation: ViewEncapsulation.None
