@@ -1,9 +1,11 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
 import {RaceComponent} from "./race/race.component";
+import { RaceSettingsFormComponent } from './race_settings/race-settings-form/race-settings-form.component';
 import { MainMenuComponent } from './main-menu/main-menu.component';
 
 const routes: Routes = [
+  {path: 'race-settings', component: RaceSettingsFormComponent},
   {path: '', component: MainMenuComponent},
   { path: 'race', component: RaceComponent },
 ];
