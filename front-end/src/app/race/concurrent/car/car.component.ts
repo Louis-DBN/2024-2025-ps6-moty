@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import {Component, Input} from '@angular/core';
 import { ElementRef} from "@angular/core";
 
 @Component({
@@ -9,11 +9,13 @@ import { ElementRef} from "@angular/core";
   styleUrl: './car.component.scss'
 })
 export class CarComponent {
+  @Input() color!: string;
+
   constructor(private element: ElementRef) {
   }
 
   ngOnInit(): void {
-
+    this.element.nativeElement.style.setProperty("--car-color", this.color);
   }
 
   advanceCar(advancementPercentage: number): void {

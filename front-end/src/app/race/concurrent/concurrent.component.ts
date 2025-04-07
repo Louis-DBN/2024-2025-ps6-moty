@@ -1,5 +1,5 @@
 
-import {Component, ViewChild} from '@angular/core';
+import {Component, Input, ViewChild} from '@angular/core';
 import {CarComponent} from "./car/car.component";
 import {RoadComponent} from "./road/road.component";
 
@@ -15,6 +15,7 @@ import {RoadComponent} from "./road/road.component";
 })
 export class ConcurrentComponent {
   @ViewChild(CarComponent) carComponent!: CarComponent;
+  @Input() color!: string;
 
   advanceCar(advancementPercentage: number): void {
     this.carComponent.advanceCar(advancementPercentage);

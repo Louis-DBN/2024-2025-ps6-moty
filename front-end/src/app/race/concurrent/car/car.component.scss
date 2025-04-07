@@ -1,4 +1,5 @@
 :host {
+  --car-color: red;
   --advancement-percentage: 0%;
 }
 
@@ -7,7 +8,6 @@
   width: 60px;
   height: 30px;
 
-  --car-color: red;
   background-color: var(--car-color);
 
   border-radius: 20px;

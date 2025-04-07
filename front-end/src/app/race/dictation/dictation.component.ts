@@ -12,7 +12,7 @@ import {FormsModule} from "@angular/forms";
   styleUrl: './dictation.component.scss'
 })
 export class DictationComponent {
-  @Input() dict: DictationModel = new DictationModel("");
+  @Input() dict!: DictationModel;
 
   @Output() characterWritten: EventEmitter<number> = new EventEmitter();
 

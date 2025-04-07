@@ -1,8 +1,8 @@
 <main class = "game-race-main">
     <div class="race">
-        <app-concurrent #player/>
-        <app-concurrent/>
-        <app-concurrent/>
+        <app-concurrent #player color="#3238a8"/>
+        <app-concurrent color="#b33737"/>
+        <app-concurrent color="#b33737"/>
     </div>
 
     <app-dictation [dict]="dict" (characterWritten)="advancePlayerCar($event)"/>
