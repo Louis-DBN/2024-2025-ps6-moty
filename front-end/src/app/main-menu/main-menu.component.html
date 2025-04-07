@@ -1,0 +1,14 @@
+<div class="main-menu-body">
+    <app-moty-header></app-moty-header>
+    
+    <main>
+      <div class="games-container">
+        <app-game-card 
+          *ngFor="let game of games" 
+          [gameTitle]="game.title"
+          [gameLink]="game.link"
+          [cardColor]="game.color">
+        </app-game-card>
+      </div>
+    </main>
+</div>
