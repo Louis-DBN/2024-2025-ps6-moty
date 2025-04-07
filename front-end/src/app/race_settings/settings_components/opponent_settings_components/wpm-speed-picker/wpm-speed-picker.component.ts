@@ -1,0 +1,38 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+
+@Component({
+  selector: 'app-wpm-speed-picker',
+  standalone: true,
+  imports: [ReactiveFormsModule],
+  templateUrl: './wpm-speed-picker.component.html',
+  styleUrl: './wpm-speed-picker.component.scss'
+})
+export class WpmSpeedPickerComponent implements OnInit{
+  @Input()
+  title: string = "";
+
+  @Input()
+  control: string = "";
+
+  @Input() 
+  public form!: FormGroup;
+  
+  wordsPerMinute:number = 20;
+
+  difficultyValues:Array<number> =[20,30,40,50,60];
+
+  updateDifficulty(index:number) {
+    // this.form.patchValue({
+    //   control: this.difficultyValues[index],
+    // });
+    this.form.get(this.control)?.setValue(this.difficultyValues[index]);
+    // this.wordsPerMinute = this.difficultyValues[index];
+  }
+
+  ngOnInit() {
+    this.form.get(this.control)?.valueChanges.subscribe(value => {
+      this.wordsPerMinute = value;
+    });
+  }
+}
