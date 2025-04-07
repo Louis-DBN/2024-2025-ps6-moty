@@ -14,7 +14,7 @@ import { StatsTabsComponent } from './stats/stats-tabs/stats-tabs.component';
 import { StatsKeywordsComponent } from './stats/stats-keywords/stats-keywords.component';
 import { StatsDicteeDetailComponent } from './stats/stats-dictee-detail/stats-dictee-detail.component';
 
-import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
+// import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
 
 @NgModule({
   declarations: [
@@ -33,9 +33,9 @@ import { provideCharts, withDefaultRegisterables } from 'ng2-charts';
     AppRoutingModule,
     RouterModule
   ],
-  providers: [
-    provideCharts(withDefaultRegisterables())
-  ],
+  // providers: [
+  //   provideCharts(withDefaultRegisterables())
+  // ],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
