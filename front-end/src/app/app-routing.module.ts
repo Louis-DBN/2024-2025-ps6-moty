@@ -8,8 +8,8 @@ import { StatsDicteeDetailComponent } from './stats/stats-dictee-detail/stats-di
 
 
 const routes: Routes = [
-  {path: 'race-settings', component: RaceSettingsFormComponent},
   {path: '', component: MainMenuComponent},
+  {path: 'race-settings', component: RaceSettingsFormComponent},
   { path: 'race', component: RaceComponent },
   { path: 'statistiques', component: StatistiquesComponent },
   { path: 'statistiques/dictee/:id', component: StatsDicteeDetailComponent }
