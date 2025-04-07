@@ -1,0 +1,13 @@
+<div class="header-container">
+    <img [src]="clemence.photoUrl" alt="Photo de Clémence" class="photo" />
+    
+    <div class="infos">
+      <h2>{{ clemence.nom }}</h2>
+      <p><strong>Âge :</strong> {{ clemence.age }} ans</p>
+      <p><strong>Classe :</strong> {{ clemence.classe }}</p>
+      <p><strong>Troubles :</strong> {{ clemence.troubles.join(', ') }}</p>
+      <p><em>"{{ clemence.citation }}"</em></p>
+      <p>🎯 <strong>But :</strong> {{ clemence.reve }}</p>
+    </div>
+  </div>
+  

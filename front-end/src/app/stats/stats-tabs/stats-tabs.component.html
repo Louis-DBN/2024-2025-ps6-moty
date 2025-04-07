@@ -1,0 +1,24 @@
+<div class="tabs-container">
+    <button 
+      [class.active]="selectedTab === 'avec'" 
+      (click)="selectTab('avec')">
+      🔵 Avec concurrence
+    </button>
+  
+    <button 
+      [class.active]="selectedTab === 'sans'" 
+      (click)="selectTab('sans')">
+      ⚪️ Sans concurrence
+    </button>
+  </div>
+  
+  <div class="tab-content">
+    <ng-container *ngIf="selectedTab === 'avec'">
+      <app-stats-table></app-stats-table>
+    </ng-container>
+  
+    <ng-container *ngIf="selectedTab === 'sans'">
+      <app-stats-summary></app-stats-summary>
+    </ng-container>
+  </div>
+  

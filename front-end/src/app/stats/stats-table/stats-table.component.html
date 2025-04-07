@@ -1,0 +1,30 @@
+<h3>🏁 Comparatif des dictées (course des 3 voitures)</h3>
+
+<table>
+  <thead>
+    <tr>
+      <th>Dictée</th>
+      <th>Date</th>
+      <th>Difficulté</th>
+      <th>Clémence 🚙</th>
+      <th>Parfaite 🚗</th>
+      <th>Minimale 🐢</th>
+      <th>Erreurs ❌</th>
+      <th>Performance</th>
+      <th>Résultat</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let entry of stats">
+      <td>{{ entry.nom }}</td>
+      <td>{{ entry.date }}</td>
+      <td>{{ entry.difficulte }}</td>
+      <td>{{ entry.tempsClemence }}s</td>
+      <td>{{ entry.tempsParfait }}s</td>
+      <td>{{ entry.tempsMinimal }}s</td>
+      <td>{{ entry.erreurs }}</td>
+      <td>{{ getPerformance(entry) }}</td>
+      <td>{{ getResultat(entry) }}</td>
+    </tr>
+  </tbody>
+</table>
