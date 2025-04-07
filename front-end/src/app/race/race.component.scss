@@ -1,5 +1,7 @@
+@import '../../styles/variables.scss';
+
 .game-race-main {
-  background-color: beige;
+  background-color: $app-background-color;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -7,14 +9,14 @@
   text-align: center;
   overflow: hidden;
   margin: 0;
-  padding-top: 60px;
+  padding-top: 15vh;
 }
 
 .race {
   display: flex;
   flex-direction: column;
   width: 80vw;
-  height: 40vh;
+  height: 34vh;
 }
 
 app-concurrent {
@@ -22,6 +24,7 @@ app-concurrent {
 }
 
 app-dictation {
+  margin-block: 3vh;
   width: 80vw;
-  height: 60vh;
+  height: 45vh;
 }
