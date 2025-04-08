@@ -14,7 +14,7 @@ export class MainMenuComponent {
   games = [
     { 
       title: 'Course', 
-      link: '/course',
+      link: '/race-settings',
       color: '#3498db' 
     },
     { 

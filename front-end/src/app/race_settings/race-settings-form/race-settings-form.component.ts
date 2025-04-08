@@ -6,6 +6,7 @@ import { OpponentSettingsComponent } from '../settings_components/opponent_setti
 import { ErrorSettingsComponent } from '../settings_components/error_settings/error-settings/error-settings.component';
 import { DictationSettingsComponent } from '../settings_components/dictation_settings/dictation-settings/dictation-settings.component';
 import { MotyHeaderComponent } from 'src/app/header/moty-header/moty-header.component';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-race-settings-form',
@@ -19,6 +20,7 @@ export class RaceSettingsFormComponent {
   
 
   private formBuilder = inject(FormBuilder);
+  private router = inject(Router);
 
   stopOnError:boolean = false;
   rewriteErrors:boolean = false;
@@ -41,5 +43,7 @@ export class RaceSettingsFormComponent {
   onSubmit() {    
     // TODO: Use EventEmitter with form value    
     console.warn(this.raceSettingsForm.value);  
+
+    this.router.navigate(['/race']);
   }
 }
