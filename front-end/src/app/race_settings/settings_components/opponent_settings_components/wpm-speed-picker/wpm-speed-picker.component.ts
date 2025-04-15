@@ -31,6 +31,11 @@ export class WpmSpeedPickerComponent implements OnInit{
   }
 
   ngOnInit() {
+    const initialValue = this.form.get(this.control)?.value;
+    if (initialValue !== undefined) {
+      this.wordsPerMinute = initialValue;
+    }
+
     this.form.get(this.control)?.valueChanges.subscribe(value => {
       this.wordsPerMinute = value;
     });
