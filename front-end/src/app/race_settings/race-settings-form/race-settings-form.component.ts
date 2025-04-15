@@ -24,7 +24,9 @@ export class RaceSettingsFormComponent implements OnInit {
   raceSettingsForm = this.formBuilder.group({    
     fontSize: [30],
     fontSpace:[1],
+    wordSpace:[1],
     lineSpace:[1],
+    fontFamily:['Arial'],
     targetSpeed:[20],
     enableOpponents:[true],
     opponent1Speed:[20],
