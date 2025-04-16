@@ -13,8 +13,8 @@ import { MotyHeaderComponent } from '../header/moty-header/moty-header.component
 export class MainMenuComponent {
   games = [
     { 
-      title: 'Dictée', 
-      link: '/dictee',
+      title: 'Course', 
+      link: '/race-settings',
       color: '#3498db' 
     },
     { 

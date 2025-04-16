@@ -16,7 +16,7 @@ table {
     background-color: #f0f4f8;
   }
   
-  tbody tr:nth-child(even) {
+  tbody {
     background-color: #fafafa;
   }
   

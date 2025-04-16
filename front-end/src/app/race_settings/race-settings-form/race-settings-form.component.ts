@@ -11,6 +11,7 @@ import { Race } from 'src/models/race.model';
 import { Vehicles } from 'src/global/vehicles_enum';
 import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-race-settings-form',
@@ -23,6 +24,10 @@ import { FontFamilies } from "src/global/font_families_enum";
 export class RaceSettingsFormComponent implements OnInit {
 
   private formBuilder = inject(FormBuilder);
+  private router = inject(Router);
+
+  stopOnError:boolean = false;
+  rewriteErrors:boolean = false;
 
   raceSettingsForm = this.formBuilder.group({    
     fontSize: [30],
@@ -61,12 +66,7 @@ export class RaceSettingsFormComponent implements OnInit {
   
   onSubmit() {     
     console.warn(this.raceSettingsForm.value);  
-    
-    if (this.raceSettingsForm.valid) {
-      // Update the service with the form's current values
-      this.raceService.updateSettings(<Race>this.raceSettingsForm.value);
-      // Optionally, provide user feedback here
-      console.log('Race settings updated:', this.raceSettingsForm.value);
-    }
+
+    this.router.navigate(['/race']);
   }
 }

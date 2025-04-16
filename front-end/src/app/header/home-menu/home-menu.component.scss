@@ -1,0 +1,20 @@
+@import '../../../styles/variables.scss';
+
+.home-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 10px;
+    background-color: $app-header-color; 
+    border-radius: 8px;
+}
+
+.home-logo svg {
+    transition: transform 0.2s ease;
+}
+
+.home-logo:hover svg {
+    transform: scale(1.1);
+}
+
