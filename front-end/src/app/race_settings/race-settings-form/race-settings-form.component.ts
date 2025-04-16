@@ -8,6 +8,9 @@ import { DictationSettingsComponent } from '../settings_components/dictation_set
 import { MotyHeaderComponent } from 'src/app/header/moty-header/moty-header.component';
 import { RaceService } from 'src/services/race.service';
 import { Race } from 'src/models/race.model';
+import { Vehicles } from 'src/global/vehicles_enum';
+import { VehiclesColors } from "src/global/vehicle_colors_enum";
+import { FontFamilies } from "src/global/font_families_enum";
 
 @Component({
   selector: 'app-race-settings-form',
@@ -26,7 +29,11 @@ export class RaceSettingsFormComponent implements OnInit {
     fontSpace:[1],
     wordSpace:[1],
     lineSpace:[1],
-    fontFamily:['Arial'],
+    fontFamily:[FontFamilies.Arial],
+    vehicleType:[Vehicles.Car],
+    vehicleColor:[VehiclesColors.Blue],
+    swapTextEntryPosition:[false],
+    enableTextFollow:[true],
     targetSpeed:[20],
     enableOpponents:[true],
     opponent1Speed:[20],

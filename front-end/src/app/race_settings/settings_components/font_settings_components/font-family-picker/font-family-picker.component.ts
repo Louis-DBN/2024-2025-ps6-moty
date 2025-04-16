@@ -1,5 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FontFamilies } from "src/global/font_families_enum";
 
 @Component({
   selector: 'app-font-family-picker',
@@ -9,6 +10,8 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
   styleUrl: './font-family-picker.component.scss'
 })
 export class FontFamilyPickerComponent{
+  fonts = FontFamilies
+
   @Input()
   control: string = "";
 
