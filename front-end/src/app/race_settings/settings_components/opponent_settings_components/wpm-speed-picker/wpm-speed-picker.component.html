@@ -1,15 +1,18 @@
 <fieldset [formGroup]="form">
     <legend>{{title}}</legend>
     <div>
-        <input id="very-easy" type="button" value="Très Facile" (click)="updateDifficulty(0)"/>
-        <input id="easy" type="button" value="Facile" (click)="updateDifficulty(1)"/>
-        <input id="medium" type="button" value="Moyen" (click)="updateDifficulty(2)"/>
-        <input id="hard" type="button" value="Difficile" (click)="updateDifficulty(3)"/>
-        <input id="very-hard" type="button" value="Très Difficile" (click)="updateDifficulty(4)"/>
+        <input id="ce1" type="button" value="CE1" (click)="updateDifficulty(0)"/>
+        <input id="ce2" type="button" value="CE2" (click)="updateDifficulty(1)"/>
+        <input id="cm1" type="button" value="CM1" (click)="updateDifficulty(2)"/>
+        <input id="cm2" type="button" value="CM2" (click)="updateDifficulty(3)"/>
+        <input id="6e" type="button" value="6ème" (click)="updateDifficulty(4)"/>
+        <input id="5e" type="button" value="5ème" (click)="updateDifficulty(5)"/>
+        <input id="4e" type="button" value="4ème" (click)="updateDifficulty(6)"/>
+        <input id="3e" type="button" value="3ème" (click)="updateDifficulty(7)"/>
     </div>
 
     <div>
-        <input type="range" name="font_size" formControlName="{{control}}" min="5" max="70" value={{wordsPerMinute}} />
+        <input type="range" name="font_size" formControlName="{{control}}" min="2" max="30" value={{wordsPerMinute}} />
         <label for="difficulty">{{wordsPerMinute}} mots par minutes</label>
     </div>
     

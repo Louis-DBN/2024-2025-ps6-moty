@@ -24,22 +24,43 @@ export class ErrorSettingsComponent implements OnInit{
     @Input() 
     public form!: FormGroup;
 
+
+    updateError(enable:boolean) {
+      if (enable) {
+        this.form.get(this.errorOpponentsControl)?.enable()
+      } else {
+        this.form.get(this.errorOpponentsControl)?.disable()
+      }
+    }
+
+    updateRewrite(enable:boolean) {
+      if (enable) {
+        this.form.get(this.RewriteOpponentsControl)?.enable()
+      } else {
+        this.form.get(this.RewriteOpponentsControl)?.disable()
+      }
+    }
+
     ngOnInit() {
+      var initialValue;
+      initialValue = this.form.get(this.errorStopControl)?.value;
+      if (initialValue !== undefined) {
+        this.updateError(initialValue);
+      }
+
+      initialValue = this.form.get(this.errorRewriteControl)?.value;
+      if (initialValue !== undefined) {
+        this.updateRewrite(initialValue);
+      }
+
+
       // subscribe to value changes
       this.form.get(this.errorStopControl)?.valueChanges.subscribe(value => {
-        if (value) {
-          this.form.get(this.errorOpponentsControl)?.enable()
-        } else {
-          this.form.get(this.errorOpponentsControl)?.disable()
-        }
+        this.updateError(value);
       });
 
       this.form.get(this.errorRewriteControl)?.valueChanges.subscribe(value => {
-        if (value) {
-          this.form.get(this.RewriteOpponentsControl)?.enable()
-        } else {
-          this.form.get(this.RewriteOpponentsControl)?.disable()
-        }
+        this.updateRewrite(value);
       });
     }
 }

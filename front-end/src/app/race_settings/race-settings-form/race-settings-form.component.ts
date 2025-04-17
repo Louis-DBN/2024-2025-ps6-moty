@@ -44,9 +44,9 @@ export class RaceSettingsFormComponent implements OnInit {
     opponent1Speed:[20],
     opponent2Speed:[20],
     stopOnError:[false],
-    stopOpponentsOnError:[{value: false, disabled: true}],
+    stopOpponentsOnError:[false],
     rewriteErrors:[false],
-    stopOpponentOnRewrite:[{value: false, disabled: true}],
+    stopOpponentOnRewrite:[false],
     dictationContent:[""]
   });
 
