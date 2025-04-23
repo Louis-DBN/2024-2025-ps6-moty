@@ -15,6 +15,14 @@
                     
                 />
             </app-setting-container>
+
+            <app-setting-container title="Paramètres de l'entrée">
+                <app-entry-settings 
+                    [form]="raceSettingsForm"
+                    swapTextEntryPositionControl="swapTextEntryPosition"
+                    enableTextFollowControl="enableTextFollow"
+                />
+            </app-setting-container>
         
             <app-setting-container title="Paramètres des erreurs">
                 <app-error-settings 
