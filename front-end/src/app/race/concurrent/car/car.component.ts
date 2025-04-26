@@ -17,7 +17,7 @@ export class CarComponent implements OnInit {
   }
 
   setColor(color:string) {
-    this.element.nativeElement.style.setProperty("--car-color", this.color);
+    this.element.nativeElement.style.setProperty("--car-color", color);
   }
 
   advanceCar(advancementPercentage: number): void {
