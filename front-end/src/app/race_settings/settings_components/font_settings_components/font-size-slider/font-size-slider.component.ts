@@ -19,6 +19,11 @@ export class FontSizeSliderComponent implements OnInit{
   fontSize:number = 1;
 
   ngOnInit() {
+    const initialValue = this.form.get(this.control)?.value;
+    if (initialValue !== undefined) {
+      this.fontSize = initialValue;
+    }
+
     this.form.get(this.control)?.valueChanges.subscribe(value => {
       this.fontSize = value;
     });

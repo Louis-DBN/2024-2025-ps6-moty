@@ -22,7 +22,6 @@ export class DictationSettingsComponent{
     currentDictationContent:string="Aucune Dictée Sélectionnée";
 
     updateCurrentDictation(dictation:string) {
-      console.log(dictation);
       this.form.get(this.control)?.setValue(dictation);
       this.currentDictationContent = dictation;
     }
