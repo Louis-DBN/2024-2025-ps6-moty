@@ -1,0 +1,17 @@
+<div class="detail-card" *ngIf="dictee">
+  <h2>📋 Détails de la dictée</h2>
+
+  <p>🗓 <strong>Date :</strong> {{ dictee.date }}</p>
+  <p>🧩 <strong>Difficulté :</strong> {{ dictee.difficulte }}</p>
+  <p>🕒 <strong>Temps total :</strong> {{ dictee.tempsTotal }}</p>
+
+  <p>⏱ <strong>Temps par étape :</strong> [{{ dictee.tempsParEtape.join('s, ') }}s]</p>
+  <p>❌ <strong>Erreurs par étape :</strong> [{{ dictee.erreursParEtape.join(', ') }}]</p>
+  <p>🏁 <strong>Position par étape :</strong> [{{ dictee.positionParEtape.join(', ') }}]</p>
+  <p>🥈 <strong>Position finale :</strong> {{ dictee.positionFinale }}ᵉ</p>
+
+  <p>🧠 <strong>Mots difficiles :</strong> {{ dictee.motsDifficiles.join(', ') }}</p>
+
+  <br />
+  <button routerLink="/statistiques">⬅ Retour</button>
+</div>

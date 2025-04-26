@@ -1,4 +1,4 @@
-import {Component, Input} from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { ElementRef} from "@angular/core";
 
 @Component({
@@ -8,13 +8,15 @@ import { ElementRef} from "@angular/core";
   templateUrl: './car.component.html',
   styleUrl: './car.component.scss'
 })
-export class CarComponent {
-  @Input() color!: string;
-
+export class CarComponent implements OnInit {
   constructor(private element: ElementRef) {
   }
 
   ngOnInit(): void {
+    this.setColor(this.color);
+  }
+
+  setColor(color:string) {
     this.element.nativeElement.style.setProperty("--car-color", this.color);
   }
 
@@ -22,5 +24,8 @@ export class CarComponent {
     console.log("Advance Car, percentage :" + advancementPercentage);
     this.element.nativeElement.style.setProperty("--advancement-percentage", advancementPercentage.toString()+"%");
   }
+
+  @Input()
+  color:string = "#FFFFFF";
 
 }

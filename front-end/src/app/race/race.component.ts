@@ -4,11 +4,12 @@ import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
 import {DictationComponent} from "./dictation/dictation.component";
 import {DictationModel} from "../../models/dictation.model";
+import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent],
+  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
