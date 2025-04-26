@@ -13,11 +13,12 @@ import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
 import { Router } from '@angular/router';
 import { EntrySettingsComponent } from '../settings_components/entry_settings/entry-settings/entry-settings.component';
+import { VehicleSettingsComponent } from '../settings_components/vehicle_settings/vehicle-settings/vehicle-settings.component';
 
 @Component({
   selector: 'app-race-settings-form',
   standalone: true,
-  imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent],
+  imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent, VehicleSettingsComponent ],
   templateUrl: './race-settings-form.component.html',
   styleUrl: './race-settings-form.component.scss',
   encapsulation: ViewEncapsulation.None

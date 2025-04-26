@@ -43,6 +43,13 @@
                     opponent2SpeedControl="opponent2Speed"
                 />
             </app-setting-container>
+
+            <app-setting-container title="Paramètres du véhicule">
+                <app-vehicle-settings 
+                    [form]="raceSettingsForm"
+                    vehicleColorControl="vehicleColor"
+                />
+            </app-setting-container>
         
             <app-setting-container title="Paramètres de la dictée">
                 <app-dictation-settings 
