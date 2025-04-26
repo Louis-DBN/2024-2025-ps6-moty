@@ -1,0 +1,15 @@
+<div [formGroup]="form">
+    <div>
+        <label for="theme">Position de la zone d'entrée : </label>
+        <select id="swap-text-entry-position" formControlName="{{swapTextEntryPositionControl}}">
+            <option [value]="false">Droite</option>
+            <option [value]="true">Gauche</option>
+        </select>
+    </div>
+
+    <div>
+        <input type="checkbox" id="enable-text-follow" formControlName="{{enableTextFollowControl}}" />
+        <label for="enable-text-follow">Activer le suivi du texte</label>
+    </div>
+    
+</div>

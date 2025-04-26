@@ -15,6 +15,14 @@
                     
                 />
             </app-setting-container>
+
+            <app-setting-container title="Paramètres de l'entrée">
+                <app-entry-settings 
+                    [form]="raceSettingsForm"
+                    swapTextEntryPositionControl="swapTextEntryPosition"
+                    enableTextFollowControl="enableTextFollow"
+                />
+            </app-setting-container>
         
             <app-setting-container title="Paramètres des erreurs">
                 <app-error-settings 
@@ -29,9 +37,17 @@
             <app-setting-container title="Paramètres des adversaires">
                 <app-opponent-settings 
                     [form]="raceSettingsForm" 
-                    target_speed_control="targetSpeed" 
-                    opponent1_speed_control="opponent1Speed" 
-                    opponent2_speed_control="opponent2Speed"
+                    targetSpeedControl="targetSpeed"
+                    enableOpponentsControl="enableOpponents"
+                    opponent1SpeedControl="opponent1Speed" 
+                    opponent2SpeedControl="opponent2Speed"
+                />
+            </app-setting-container>
+
+            <app-setting-container title="Paramètres du véhicule">
+                <app-vehicle-settings 
+                    [form]="raceSettingsForm"
+                    vehicleColorControl="vehicleColor"
                 />
             </app-setting-container>
         
