@@ -15,7 +15,7 @@ export class MainMenuComponent {
     { 
       title: 'Course', 
       link: '/race-settings',
-      color: '#3498db' 
+      imageUrl: 'assets/images/course.png',
     },
   ];
 }
