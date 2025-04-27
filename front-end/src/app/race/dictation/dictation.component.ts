@@ -15,32 +15,33 @@ import { Race } from 'src/models/race.model';
   templateUrl: './dictation.component.html',
   styleUrl: './dictation.component.scss'
 })
-export class DictationComponent implements AfterViewInit {
+export class DictationComponent {
   @Input() dict!: DictationModel;
 
   @Output() percentageUpdate: EventEmitter<number> = new EventEmitter();
 
   @ViewChild('display') display!: DictationDisplayComponent;
+  @ViewChild('input') input!: ElementRef;
 
   dictIndex: number = 0;
   dictationWritten: string = "";
 
-  constructor(private el: ElementRef, private raceService: RaceService) {}
+  constructor(private el: ElementRef) {}
   
   
   ngOnInit(): void {
     
   }
 
-  ngAfterViewInit(): void {
-    this.raceService.raceSettings$.subscribe((settings: Race) => {
-      this.display.setFontStyle(
-        settings.fontSize,
-        settings.fontSpace,
-        settings.wordSpace,
-        settings.lineSpace,
-        settings.fontFamily);
-    });
+
+  setFontStyle(fontSize:number, fontSpace:number, wordSpace:number, lineSpace:number, fontFamily:string) {
+    this.input.nativeElement.style.fontSize = `${fontSize}px`;
+    this.input.nativeElement.style.letterSpacing = `${fontSpace}px`;
+    this.input.nativeElement.style.wordSpacing = `${wordSpace}px`;
+    this.input.nativeElement.style.lineHeight = `${lineSpace}`;
+    this.input.nativeElement.style.fontFamily = fontFamily; 
+
+    this.display.setFontStyle(fontSize, fontSpace, wordSpace, lineSpace, fontFamily);
   }
 
   updateAdvancement(written: string) {

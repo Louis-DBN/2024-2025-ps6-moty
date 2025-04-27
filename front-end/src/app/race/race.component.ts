@@ -1,10 +1,12 @@
-import {Component, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, Input, ViewChild} from '@angular/core';
 import { CarComponent} from "./concurrent/car/car.component";
 import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
 import {DictationComponent} from "./dictation/dictation.component";
 import {DictationModel} from "../../models/dictation.model";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
+import { RaceService } from 'src/services/race.service';
+import { Race } from 'src/models/race.model';
 
 @Component({
   selector: 'app-race',
@@ -13,12 +15,14 @@ import { MotyHeaderComponent } from '../header/moty-header/moty-header.component
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
-export class RaceComponent {
+export class RaceComponent implements AfterViewInit{
   @Input() dict: DictationModel;
 
   @ViewChild("player") concurrentPlayer!: ConcurrentComponent;
 
-  constructor() {
+  @ViewChild("dictation") dictation!: DictationComponent;
+
+  constructor(private raceService: RaceService) {
     this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
       "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui. Désespéré, il\n" +
       "alla se cacher en haut d'un massif montagneux où la sécheresse avait déjà détruit tout ce\n" +
@@ -29,6 +33,17 @@ export class RaceComponent {
   }
 
   ngOnInit(): void {
+  }
+
+  ngAfterViewInit(): void {
+    this.raceService.raceSettings$.subscribe((settings: Race) => {
+      this.dictation.setFontStyle(
+        settings.fontSize,
+        settings.fontSpace,
+        settings.wordSpace,
+        settings.lineSpace,
+        settings.fontFamily);
+    });
   }
 
   advancePlayerCar(advancementPercentage: number): void {

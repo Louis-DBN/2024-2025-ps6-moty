@@ -6,5 +6,5 @@
         <app-concurrent color="#b33737"/>
     </div>
 
-    <app-dictation [dict]="dict" (percentageUpdate)="advancePlayerCar($event)"/>
+    <app-dictation #dictation [dict]="dict" (percentageUpdate)="advancePlayerCar($event)"/>
 </main>
