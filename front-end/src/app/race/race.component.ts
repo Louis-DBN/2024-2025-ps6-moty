@@ -37,6 +37,8 @@ export class RaceComponent implements AfterViewInit{
 
   ngAfterViewInit(): void {
     this.raceService.raceSettings$.subscribe((settings: Race) => {
+      this.concurrentPlayer.carComponent.setColor(settings.vehicleColor);
+
       this.dictation.setFontStyle(
         settings.fontSize,
         settings.fontSpace,
