@@ -62,7 +62,7 @@ export class DictationDisplayComponent{
   // }
 
 
-  highlightContentComplex(text:string) {
+  highlightContentComplex(text:string, textFollow:boolean) {
     this.hasError = false;
 
     let contentWords:Array<string> = this.content.split(" ");
@@ -72,12 +72,15 @@ export class DictationDisplayComponent{
 
     let i;
     for (i = 0; i < inputWords.length; i++) {
-      finalString += this.highlightWord(contentWords[i], inputWords[i], i==inputWords.length-1) + " ";
+      let newContent = this.highlightWord(contentWords[i], inputWords[i], i==inputWords.length-1) + " ";
+      if (textFollow) {
+        finalString += newContent;
+      } 
     }
 
-    this.updateProcessedHtml(finalString + contentWords.slice(i,contentWords.length).join(" "));
-
-    console.log("has error : " + this.hasError);
+    if (textFollow) {
+      this.updateProcessedHtml(finalString + contentWords.slice(i,contentWords.length).join(" "));
+    }
 
     this.inputErrorEvent.emit(this.hasError);
   }

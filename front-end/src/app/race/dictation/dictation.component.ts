@@ -27,6 +27,7 @@ export class DictationComponent implements AfterViewInit{
   dictationWritten: string = "";
   previousWritten: string = "";
   stopOnError: boolean = false;
+  textFollowEnabled: boolean = false;
   hasError: boolean = false;
 
   constructor(private el: ElementRef) {}
@@ -56,6 +57,10 @@ export class DictationComponent implements AfterViewInit{
     this.stopOnError = value;
   }
 
+  enableTextFollow(value:boolean) {
+    this.textFollowEnabled = value;
+  }
+
   updateAdvancement(written: string) {
     if (this.stopOnError && this.hasError && written.length > this.previousWritten.length) {
       this.input.nativeElement.value = this.previousWritten;
@@ -64,11 +69,10 @@ export class DictationComponent implements AfterViewInit{
       this.updateDisplay(written);
       this.previousWritten = written;
     }
-    
   }
 
   updateDisplay(written:string) {
-    this.display.highlightContentComplex(written);
+    this.display.highlightContentComplex(written, this.textFollowEnabled);
     this.percentageUpdate.emit(written.split(" ").length-1 / this.dict.text.split(" ").length * 100)
   }
 }
