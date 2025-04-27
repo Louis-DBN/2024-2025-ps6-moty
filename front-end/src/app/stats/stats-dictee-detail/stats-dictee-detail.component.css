@@ -1,13 +1,32 @@
-.detail-card {
-  max-width: 600px;
-  margin: 2rem auto;
-  padding: 1.5rem;
-  background-color: #f0f4f8;
-  border-radius: 10px;
-  box-shadow: 0 0 8px rgba(0, 0, 0, 0.1);
-}
-
-.detail-card p {
-  margin: 0.5rem 0;
-  font-size: 16px;
-}
+.btn-retour {
+    margin-bottom: 1rem;
+    background-color: #edf2f7;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .detail-card {
+    background-color: #e6fffa;
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+  }
+  
+  .table-etapes {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+  }
+  
+  .table-etapes th, .table-etapes td {
+    border: 1px solid #ccc;
+    padding: 8px;
+    text-align: center;
+  }
+  
+  .table-etapes th {
+    background-color: #f2f2f2;
+  }
+  

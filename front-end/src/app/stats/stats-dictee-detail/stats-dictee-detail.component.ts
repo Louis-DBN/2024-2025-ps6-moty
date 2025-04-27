@@ -7,29 +7,136 @@ import { ActivatedRoute } from '@angular/router';
   styleUrls: ['./stats-dictee-detail.component.css']
 })
 export class StatsDicteeDetailComponent implements OnInit {
-  dicteeId!: number;
-  dictee: any;
+  enfantId!: string;
+  testId!: number;
+  test: any = null;
 
-  constructor(private route: ActivatedRoute) {}
-
-  ngOnInit() {
-    this.dicteeId = Number(this.route.snapshot.paramMap.get('id'));
-
-    const toutesDictees = [
+  testsData: { [key: string]: any[] } = {
+    clemence: [
       {
         id: 1,
         nom: 'Dictée 1',
         date: '10 mars',
-        difficulte: 'Difficile',
-        tempsTotal: '2 min 47 s',
+        difficulte: 'Facile',
+        tempsReel: 150,
+        tempsParfait: 130,
+        tempsMinimal: 170,
+        erreurs: 2,
+        motsDifficiles: ['parallèle', 'sympathique'],
         tempsParEtape: [25, 30, 40, 32],
-        erreursParEtape: [1, 2, 0, 1],
         positionParEtape: [2, 1, 1, 1],
-        positionFinale: 1,
-        motsDifficiles: ['extraordinaire', 'sympathique']
+        erreursParEtape: [1, 2, 0, 1]
+      },
+      {
+        id: 2,
+        nom: 'Dictée 2',
+        date: '12 mars',
+        difficulte: 'Moyen',
+        tempsReel: 155,
+        tempsParfait: 135,
+        tempsMinimal: 175,
+        erreurs: 3,
+        motsDifficiles: ['accessoire', 'bureau'],
+        tempsParEtape: [26, 31, 43, 35],
+        positionParEtape: [2, 2, 1, 1],
+        erreursParEtape: [0, 1, 1, 1]
+      },
+      {
+        id: 3,
+        nom: 'Dictée 3',
+        date: '15 mars',
+        difficulte: 'Difficile',
+        tempsReel: 180,
+        tempsParfait: 160,
+        tempsMinimal: 190,
+        erreurs: 5,
+        motsDifficiles: ['extraordinaire', 'accélération'],
+        tempsParEtape: [30, 35, 55, 60],
+        positionParEtape: [2, 1, 2, 1],
+        erreursParEtape: [2, 1, 1, 1]
+      },
+      {
+        id: 4,
+        nom: 'Dictée 4',
+        date: '20 mars',
+        difficulte: 'Facile',
+        tempsReel: 140,
+        tempsParfait: 125,
+        tempsMinimal: 165,
+        erreurs: 1,
+        motsDifficiles: ['communication'],
+        tempsParEtape: [20, 30, 40, 50],
+        positionParEtape: [1, 1, 1, 1],
+        erreursParEtape: [0, 0, 0, 1]
       }
-    ];
+    ],
+    bastien: [
+      {
+        id: 1,
+        nom: 'Dictée 1',
+        date: '11 mars',
+        difficulte: 'Facile',
+        tempsReel: 160,
+        tempsParfait: 130,
+        tempsMinimal: 180,
+        erreurs: 3,
+        motsDifficiles: ['cartable', 'ordinateur'],
+        tempsParEtape: [28, 35, 45, 30],
+        positionParEtape: [3, 2, 2, 1],
+        erreursParEtape: [1, 1, 0, 1]
+      },
+      {
+        id: 2,
+        nom: 'Dictée 2',
+        date: '13 mars',
+        difficulte: 'Moyen',
+        tempsReel: 170,
+        tempsParfait: 140,
+        tempsMinimal: 185,
+        erreurs: 4,
+        motsDifficiles: ['récréation', 'styliste'],
+        tempsParEtape: [27, 36, 48, 32],
+        positionParEtape: [3, 3, 2, 2],
+        erreursParEtape: [1, 1, 1, 1]
+      },
+      {
+        id: 3,
+        nom: 'Dictée 3',
+        date: '16 mars',
+        difficulte: 'Difficile',
+        tempsReel: 190,
+        tempsParfait: 160,
+        tempsMinimal: 200,
+        erreurs: 6,
+        motsDifficiles: ['chevaux', 'extraordinaire'],
+        tempsParEtape: [32, 38, 60, 60],
+        positionParEtape: [3, 2, 2, 2],
+        erreursParEtape: [2, 2, 1, 1]
+      },
+      {
+        id: 4,
+        nom: 'Dictée 4',
+        date: '21 mars',
+        difficulte: 'Facile',
+        tempsReel: 150,
+        tempsParfait: 125,
+        tempsMinimal: 170,
+        erreurs: 2,
+        motsDifficiles: ['travail', 'motivation'],
+        tempsParEtape: [25, 35, 40, 50],
+        positionParEtape: [2, 2, 1, 1],
+        erreursParEtape: [0, 1, 1, 0]
+      }
+    ]
+  };
 
-    this.dictee = toutesDictees.find(d => d.id === this.dicteeId);
+  constructor(private route: ActivatedRoute) {}
+
+  ngOnInit(): void {
+    this.enfantId = this.route.snapshot.paramMap.get('id')!;
+    this.testId = Number(this.route.snapshot.paramMap.get('testId'));
+    if (this.enfantId && this.testsData[this.enfantId]) {
+      this.test = this.testsData[this.enfantId].find(t => t.id === this.testId);
+    }
   }
 }

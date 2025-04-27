@@ -12,10 +12,10 @@ export class StatsTableComponent {
       nom: 'Dictée 1',
       date: '10 mars',
       difficulte: 'Difficile',
-      tempsClemence: 183,
+      tempsClemence: 167,
       tempsParfait: 140,
       tempsMinimal: 180,
-      erreurs: 6
+      erreurs: 4
     },
     {
       id: 2,
@@ -25,7 +25,7 @@ export class StatsTableComponent {
       tempsClemence: 155,
       tempsParfait: 130,
       tempsMinimal: 170,
-      erreurs: 4
+      erreurs: 2
     },
     {
       id: 3,
@@ -35,7 +35,7 @@ export class StatsTableComponent {
       tempsClemence: 140,
       tempsParfait: 125,
       tempsMinimal: 165,
-      erreurs: 3
+      erreurs: 1
     }
   ];
 
