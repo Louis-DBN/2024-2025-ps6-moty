@@ -17,15 +17,5 @@ export class MainMenuComponent {
       link: '/race-settings',
       color: '#3498db' 
     },
-    { 
-      title: 'Chasses aux trésors', 
-      link: '/chasses-aux-tresors',
-      color: '#e74c3c' 
-    },
-    { 
-      title: 'Pendu', 
-      link: '/pendu',
-      color: '#2ecc71'
-    }
   ];
 }
