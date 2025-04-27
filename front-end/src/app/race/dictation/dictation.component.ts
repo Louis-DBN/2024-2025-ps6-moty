@@ -30,16 +30,16 @@ export class DictationComponent {
     //this.highlightCharacter(this.dictIndex);
     //this.dictIndex++;
     console.log(this.dictationWritten)
-    this.display.highlightContent(this.dictationWritten);
+    this.display.highlightContentComplex(this.dictationWritten);
     this.percentageUpdate.emit(written.length / this.dict.text.length * 100)
   }
 
-  highlightCharacter(index: number): void {
-    const text = this.dict.text;
-    const newText = this.replaceAt(text, index,
-        `<mark class="green">${text[index]}</mark>`);
-    this.dict.text = newText;
-  }
+  // highlightCharacter(index: number): void {
+  //   const text = this.dict.text;
+  //   const newText = this.replaceAt(text, index,
+  //       `<mark class="green">${text[index]}</mark>`);
+  //   this.dict.text = newText;
+  // }
 
   private replaceAt(text: string, index: number, replacement:string): string {
     return text.substring(index-1, index) + replacement + text.substring(index + replacement.length);
