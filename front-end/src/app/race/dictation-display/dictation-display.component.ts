@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, OnInit, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 
 @Component({
@@ -10,11 +10,15 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
   // necessary to be able to use css class in the inserted spans
   encapsulation: ViewEncapsulation.None
 })
-export class DictationDisplayComponent implements OnInit{
+export class DictationDisplayComponent{
   @Input()
   content:string = "No content set"
 
+  @Output() inputErrorEvent: EventEmitter<boolean> = new EventEmitter();
+
   processedHtml!: SafeHtml;
+
+  hasError: boolean = false;
 
   constructor(private sanitizer: DomSanitizer) {}
 
@@ -38,27 +42,29 @@ export class DictationDisplayComponent implements OnInit{
   }
   
 
-  highlightContent(text:string) {
-    let color:string;
-    let characters:Array<string> = [];
-    for (let i = 0; i < text.length; i++) {
-      if (text.charAt(i) == this.content.charAt(i)) {
-        color = "correct";
-      } else {
-        if (i == text.length-1) {
-          color = "new-error";
-        } else {
-          color = "error";
-        }
-      }
-      characters.push("<span class='"+color+"'>"+this.content.charAt(i)+"</span>");
-    }
+  // highlightContent(text:string) {
+  //   let color:string;
+  //   let characters:Array<string> = [];
+  //   for (let i = 0; i < text.length; i++) {
+  //     if (text.charAt(i) == this.content.charAt(i)) {
+  //       color = "correct";
+  //     } else {
+  //       if (i == text.length-1) {
+  //         color = "new-error";
+  //       } else {
+  //         color = "error";
+  //       }
+  //     }
+  //     characters.push("<span class='"+color+"'>"+this.content.charAt(i)+"</span>");
+  //   }
 
-    this.updateProcessedHtml(characters.join("") + this.content.substring(text.length, this.content.length));
-  }
+  //   this.updateProcessedHtml(characters.join("") + this.content.substring(text.length, this.content.length));
+  // }
 
 
   highlightContentComplex(text:string) {
+    this.hasError = false;
+
     let contentWords:Array<string> = this.content.split(" ");
     let inputWords:Array<string> = text.split(" ");
 
@@ -70,6 +76,10 @@ export class DictationDisplayComponent implements OnInit{
     }
 
     this.updateProcessedHtml(finalString + contentWords.slice(i,contentWords.length).join(" "));
+
+    console.log("has error : " + this.hasError);
+
+    this.inputErrorEvent.emit(this.hasError);
   }
 
 
@@ -89,6 +99,7 @@ export class DictationDisplayComponent implements OnInit{
         } else {
           color = "error";
         }
+        this.hasError = true;
       }
       stringArray.push("<span class='"+color+"'>"+contentWord.charAt(i)+"</span>");
     }
@@ -98,10 +109,13 @@ export class DictationDisplayComponent implements OnInit{
         stringArray.push("<span class='current'>"+contentWord.substring(minIndex, contentWord.length)+"</span>");
       } else {
         stringArray.push("<span class='missing'>"+contentWord.substring(minIndex, contentWord.length)+"</span>");
+        this.hasError = true;
       }
     } else if (contentWord.length < inputWord.length) {
       stringArray.push("<span class='too-long'>"+inputWord.substring(minIndex, inputWord.length)+"</span>");
+      this.hasError = true;
     }
+
     return stringArray.join("");
   }
 }

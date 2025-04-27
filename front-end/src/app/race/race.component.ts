@@ -39,6 +39,8 @@ export class RaceComponent implements AfterViewInit{
     this.raceService.raceSettings$.subscribe((settings: Race) => {
       this.concurrentPlayer.carComponent.setColor(settings.vehicleColor);
 
+      this.dictation.setStopOnError(settings.stopOnError)
+
       this.dictation.setFontStyle(
         settings.fontSize,
         settings.fontSpace,

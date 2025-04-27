@@ -15,7 +15,7 @@ import { Race } from 'src/models/race.model';
   templateUrl: './dictation.component.html',
   styleUrl: './dictation.component.scss'
 })
-export class DictationComponent {
+export class DictationComponent implements AfterViewInit{
   @Input() dict!: DictationModel;
 
   @Output() percentageUpdate: EventEmitter<number> = new EventEmitter();
@@ -25,12 +25,20 @@ export class DictationComponent {
 
   dictIndex: number = 0;
   dictationWritten: string = "";
+  previousWritten: string = "";
+  stopOnError: boolean = false;
+  hasError: boolean = false;
 
   constructor(private el: ElementRef) {}
   
-  
   ngOnInit(): void {
     
+  }
+
+  ngAfterViewInit(): void {
+    this.display.inputErrorEvent.subscribe((value: boolean) => {
+      this.hasError = value;
+    });
   }
 
 
@@ -44,12 +52,23 @@ export class DictationComponent {
     this.display.setFontStyle(fontSize, fontSpace, wordSpace, lineSpace, fontFamily);
   }
 
-  updateAdvancement(written: string) {
-    this.display.highlightContentComplex(this.dictationWritten);
-    this.percentageUpdate.emit(written.split(" ").length-1 / this.dict.text.split(" ").length * 100)
+  setStopOnError(value:boolean) {
+    this.stopOnError = value;
   }
 
-  private replaceAt(text: string, index: number, replacement:string): string {
-    return text.substring(index-1, index) + replacement + text.substring(index + replacement.length);
+  updateAdvancement(written: string) {
+    if (this.stopOnError && this.hasError && written.length > this.previousWritten.length) {
+      this.input.nativeElement.value = this.previousWritten;
+      this.updateDisplay(this.previousWritten);
+    } else {
+      this.updateDisplay(written);
+      this.previousWritten = written;
+    }
+    
+  }
+
+  updateDisplay(written:string) {
+    this.display.highlightContentComplex(written);
+    this.percentageUpdate.emit(written.split(" ").length-1 / this.dict.text.split(" ").length * 100)
   }
 }
