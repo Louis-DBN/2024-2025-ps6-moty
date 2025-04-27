@@ -1,12 +1,14 @@
-import {Component, ElementRef, EventEmitter, Input, Output, SecurityContext} from '@angular/core';
+import {Component, ElementRef, EventEmitter, Input, Output, SecurityContext, ViewChild} from '@angular/core';
 import {DictationModel} from "../../../models/dictation.model";
 import {FormsModule} from "@angular/forms";
+import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
 
 @Component({
   selector: 'app-dictation',
   standalone: true,
   imports: [
-    FormsModule
+    FormsModule,
+    DictationDisplayComponent
   ],
   templateUrl: './dictation.component.html',
   styleUrl: './dictation.component.scss'
@@ -16,6 +18,8 @@ export class DictationComponent {
 
   @Output() percentageUpdate: EventEmitter<number> = new EventEmitter();
 
+  @ViewChild('display') display!: DictationDisplayComponent;
+
   dictIndex: number = 0;
   dictationWritten: string = "";
 
@@ -24,7 +28,9 @@ export class DictationComponent {
 
   updateAdvancement(written: string) {
     //this.highlightCharacter(this.dictIndex);
-    this.dictIndex++;
+    //this.dictIndex++;
+    console.log(this.dictationWritten)
+    this.display.highlightContent(this.dictationWritten);
     this.percentageUpdate.emit(written.length / this.dict.text.length * 100)
   }
 

@@ -1,7 +1,8 @@
 <div>
-  <p>
+  <!-- <div id="dictation" contenteditable>
     {{dict.text}}
-  </p>
+  </div> -->
+  <app-dictation-display #display [content]="dict.text"/>
 
-  <textarea [ngModel]="dictationWritten" (ngModelChange)="updateAdvancement($event)"></textarea>
+  <textarea [(ngModel)]="dictationWritten" (ngModelChange)="updateAdvancement($event)"></textarea>
 </div>
