@@ -4,8 +4,9 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-profile-logo',
   standalone: true,
+  imports: [],
   templateUrl: './profile-logo.component.html',
-  styleUrls: ['./profile-logo.component.css']
+  styleUrl: './profile-logo.component.scss'
 })
 export class ProfileLogoComponent {
 
