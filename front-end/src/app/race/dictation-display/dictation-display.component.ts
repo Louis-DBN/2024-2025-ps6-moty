@@ -22,6 +22,18 @@ export class DictationDisplayComponent implements OnInit{
     this.updateProcessedHtml(this.content);
   }
 
+  @ViewChild('text') textDisplay!: ElementRef;
+
+  setFontStyle(size:number, characterSpacing:number, wordSpacing:number, lineSpacing:number, fontFamily:string) {
+    this.textDisplay.nativeElement.style.fontSize = `${size}px`;
+    this.textDisplay.nativeElement.style.letterSpacing = `${characterSpacing}px`;
+    this.textDisplay.nativeElement.style.wordSpacing = `${wordSpacing}px`;
+    this.textDisplay.nativeElement.style.lineHeight = `${lineSpacing}`;
+    this.textDisplay.nativeElement.style.fontFamily = fontFamily; 
+    
+    console.log("font changed")
+  }
+
 
   updateProcessedHtml(content:string) {
     this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(content);
