@@ -1,0 +1,19 @@
+@import '../../../styles/variables.scss';
+
+.profile-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 10px;
+    background-color: $app-header-color; 
+    border-radius: 8px;
+}
+
+.profile-logo svg {
+    transition: transform 0.2s ease;
+}
+
+.profile-logo:hover svg {
+    transform: scale(1.1);
+}
