@@ -29,6 +29,7 @@ export class DictationComponent implements AfterViewInit{
   stopOnError: boolean = false;
   textFollowEnabled: boolean = false;
   hasError: boolean = false;
+
   dictationStarted: boolean = false;
 
   constructor(private el: ElementRef) {}
@@ -73,8 +74,9 @@ export class DictationComponent implements AfterViewInit{
   }
 
   updateDisplay(written:string) {
-    this.display.highlightContentComplex(written, this.textFollowEnabled);
-    this.percentageUpdate.emit(written.split(" ").length-1 / this.dict.text.split(" ").length * 100)
+    let completedWords:number = 0;
+    completedWords = this.display.highlightContentComplex(written, this.textFollowEnabled);
+    this.percentageUpdate.emit((completedWords / this.dict.text.split(" ").length) * 100)
   }
 
   start() {

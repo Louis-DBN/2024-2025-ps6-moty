@@ -9,6 +9,7 @@ import { RaceService } from 'src/services/race.service';
 import { Race } from 'src/models/race.model';
 import { StartCountdownComponent } from './start-countdown/start-countdown.component';
 import { EndScreenComponent } from './end-screen/end-screen.component';
+import { TimeInterval } from 'rxjs';
 
 @Component({
   selector: 'app-race',
@@ -27,7 +28,9 @@ export class RaceComponent implements AfterViewInit{
   @ViewChild("opponent1") opponent1!: ConcurrentComponent;
   @ViewChild("opponent2") opponent2!: ConcurrentComponent;
 
-  playerTime:number = 66600;
+  playerTime:number = 0;
+  interval!:any;
+
   opponent1time!:number;
   opponent2time!:number;
 
@@ -35,14 +38,19 @@ export class RaceComponent implements AfterViewInit{
 
   raceSettings!: Race;
 
+  // constructor(private raceService: RaceService) {
+  //   this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
+  //     "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui. Désespéré, il\n" +
+  //     "alla se cacher en haut d'un massif montagneux où la sécheresse avait déjà détruit tout ce\n" +
+  //     "qu'il était possible de détruire. Et il pleura. Il pleura tant que ses larmes formèrent un\n" +
+  //     "ruisseau, puis un fleuve, et finirent par irriguer les terres. Au bout de quelques années, le\n" +
+  //     "massif, autrefois désert, devint la région la plus verte et prospère du pays, grâce aux larmes\n" +
+  //     "du dragon")
+  // }
+
+
   constructor(private raceService: RaceService) {
-    this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
-      "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui. Désespéré, il\n" +
-      "alla se cacher en haut d'un massif montagneux où la sécheresse avait déjà détruit tout ce\n" +
-      "qu'il était possible de détruire. Et il pleura. Il pleura tant que ses larmes formèrent un\n" +
-      "ruisseau, puis un fleuve, et finirent par irriguer les terres. Au bout de quelques années, le\n" +
-      "massif, autrefois désert, devint la région la plus verte et prospère du pays, grâce aux larmes\n" +
-      "du dragon")
+    this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable");
   }
 
   ngOnInit(): void {
@@ -67,16 +75,21 @@ export class RaceComponent implements AfterViewInit{
         this.raceSettings.lineSpace,
         this.raceSettings.fontFamily);
 
-      console.log(this.raceSettings.opponent1Speed,this.dict.text.split(" ").length)
-
-      // this.opponent1speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))/100;
-      // this.opponent2speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))/100;
-
       this.startCountdown();
   }
 
   startCountdown(): void {
     this.countdown.startCountdown();
+  }
+
+  startPlayerTimer() {
+    this.interval = setInterval(() => {
+      this.playerTime+=100;
+    },100)
+  }
+  
+  pausePlayerTimer() {
+    clearInterval(this.interval);
   }
 
   start(): void {
@@ -88,7 +101,10 @@ export class RaceComponent implements AfterViewInit{
     this.opponent1.startAutomaticRacing(this.opponent1time/100);
     this.opponent2.startAutomaticRacing(this.opponent2time/100);
 
-    this.endRace();
+    this.startPlayerTimer();
+
+    // test
+    // this.endRace();
     
   }
 
@@ -108,10 +124,12 @@ export class RaceComponent implements AfterViewInit{
   }
 
   endRace() {
+    this.pausePlayerTimer();
     this.endscreen.displayPage(this.secondsToTime(this.playerTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
   }
 
   advancePlayerCar(advancementPercentage: number): void {
+    console.log("advancement : "+advancementPercentage)
     this.concurrentPlayer.advanceCar(advancementPercentage);
     if (advancementPercentage >= 100) {
       this.endRace();

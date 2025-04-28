@@ -20,6 +20,8 @@ export class DictationDisplayComponent{
 
   hasError: boolean = false;
 
+  completedWords:number = 0;
+
   constructor(private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
@@ -62,7 +64,8 @@ export class DictationDisplayComponent{
   // }
 
 
-  highlightContentComplex(text:string, textFollow:boolean) {
+  highlightContentComplex(text:string, textFollow:boolean):number {
+    this.completedWords = 0;
     this.hasError = false;
 
     let contentWords:Array<string> = this.content.split(" ");
@@ -83,6 +86,7 @@ export class DictationDisplayComponent{
     }
 
     this.inputErrorEvent.emit(this.hasError);
+    return this.completedWords;
   }
 
 
@@ -113,10 +117,14 @@ export class DictationDisplayComponent{
       } else {
         stringArray.push("<span class='missing'>"+contentWord.substring(minIndex, contentWord.length)+"</span>");
         this.hasError = true;
+        this.completedWords++;
       }
     } else if (contentWord.length < inputWord.length) {
       stringArray.push("<span class='too-long'>"+inputWord.substring(minIndex, inputWord.length)+"</span>");
       this.hasError = true;
+      this.completedWords++;
+    } else {
+      this.completedWords++;
     }
 
     return stringArray.join("");

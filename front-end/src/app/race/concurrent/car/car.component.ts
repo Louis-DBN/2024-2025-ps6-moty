@@ -34,7 +34,7 @@ export class CarComponent implements OnInit {
   }
 
   advanceCar(advancementPercentage: number): void {
-    console.log("Advance Car, percentage :" + advancementPercentage);
+    //console.log("Advance Car, percentage :" + advancementPercentage);
     this.element.nativeElement.style.setProperty("--advancement-percentage", advancementPercentage.toString()+"%");
   }
 }
