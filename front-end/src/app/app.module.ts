@@ -15,6 +15,7 @@ import { StatsTableComponent } from './stats/stats-table/stats-table.component';
 import { StatsTabsComponent } from './stats/stats-tabs/stats-tabs.component';
 import { StatsKeywordsComponent } from './stats/stats-keywords/stats-keywords.component';
 import { StatsDicteeDetailComponent } from './stats/stats-dictee-detail/stats-dictee-detail.component';
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
@@ -32,6 +33,7 @@ import { StatsDicteeDetailComponent } from './stats/stats-dictee-detail/stats-di
     BrowserModule,
     AppRoutingModule,
     RouterModule,
+    BrowserAnimationsModule,
     MotyHeaderComponent
   ],
   bootstrap: [AppComponent]

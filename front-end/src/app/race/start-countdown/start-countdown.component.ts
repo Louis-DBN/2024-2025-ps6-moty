@@ -21,7 +21,6 @@ export class StartCountdownComponent{
     await this.setNextCountdownValue("2", 1000);
     await this.setNextCountdownValue("1", 1000);
     await this.setNextCountdownValue("PARTEZ !", 1000);
-    await this.setNextCountdownValue("", 1000);
 
     this.countdownDiv.nativeElement.style.setProperty("visibility", "hidden");
 

@@ -1,10 +1,11 @@
 <app-moty-header></app-moty-header>
 <main class = "game-race-main">
     <app-start-countdown (countdownOver)="start()" #countdown/>
+    <app-end-screen  #endscreen/>
     <div class="race">
-        <app-concurrent #player color="#3238a8"/>
+        <app-concurrent #player/>
         <app-concurrent #opponent1 color="#b33737"/>
-        <app-concurrent #opponent2 color="#b33737"/>
+        <app-concurrent #opponent2 color="#c34747"/>
     </div>
 
     <app-dictation #dictation [dict]="dict" (percentageUpdate)="advancePlayerCar($event)"/>

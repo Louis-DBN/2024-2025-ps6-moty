@@ -1,0 +1,13 @@
+<div id="endscreen" #endscreen [@popupAnimation]="state">
+    <div class="popup">
+        <h1 id="results-title">🏁 Résultat de la Course 🏁</h1>
+        <app-podium #podium/>
+        <p id="results-position">Votre position : <span #position>X</span></p>
+        <p id="results-time">Temps : <span #time>X</span></p>
+        <p class="congrats">Félicitations !!! 🎉</p>
+        <div class="button-group">
+            <input type="button" value="Rejouer" class="action-button" /> 
+            <input type="button" value="Menu Principal" class="action-button" />
+        </div>
+    </div>
+</div>

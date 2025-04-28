@@ -1,8 +1,8 @@
 :host {
-    --outline-color: rgb(109, 0, 0);
+    --outline-color: red;
     --outline-size-pos: 2px;
     --outline-size-neg: -2px;
-    --3dcolor: red;
+    --3dcolor: rgb(109, 0, 0);
 }
 
 div {
@@ -28,13 +28,5 @@ div {
     var(--outline-size-neg) var(--outline-size-pos) 0 var(--outline-color),
     var(--outline-size-pos) var(--outline-size-pos) 0 var(--outline-color),  
     //3D effect
-    10px 10px 0px var(--outline-color);
+    10px 10px 0px var(--3dcolor);
 }
-
-// // Outline
-// -var(--outline-size) -var(--outline-size) 0 var(--outline-color),
-// 1px -1px 0 var(--outline-color),
-// -1px 1px 0 var(--outline-color),
-// 1px 1px 0 var(--outline-color),  
-// //3D effect
-// 4px 4px 0px #FF0000;

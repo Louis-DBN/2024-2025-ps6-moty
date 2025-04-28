@@ -22,6 +22,14 @@ export class ConcurrentComponent {
     this.carComponent.advanceCar(advancementPercentage);
   }
 
+  setColor(color:string) {
+    this.carComponent.setColor(color); 
+  }
+
+  getColor(): string {
+    return this.carComponent.getColor();
+  }
+
   startAutomaticRacing(timeInterval:number) {
 
     const progress = interval(timeInterval);
