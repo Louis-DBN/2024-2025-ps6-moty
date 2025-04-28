@@ -26,25 +26,25 @@ export class ConcurrentComponent {
     this.carComponent.advanceCar(advancementPercentage);
   }
 
-  startAutomaticRacing(timeInterval:number) {
+  // startAutomaticRacing(timeInterval:number) {
 
-    // const progress = interval(timeInterval);
+  //   // const progress = interval(timeInterval);
     
-    // const advancement = progress.pipe(take(100));
+  //   // const advancement = progress.pipe(take(100));
     
-    // advancement.subscribe(x => this.advanceCar(x+1));
+  //   // advancement.subscribe(x => this.advanceCar(x+1));
 
-    this.interval = setInterval(() => {
-      this.advancement+=2;
-      this.test+=timeInterval;
+  //   this.interval = setInterval(() => {
+  //     this.advancement+=2;
+  //     this.test+=timeInterval;
       
-      this.carComponent.advanceCar(this.advancement);
-      if (this.advancement >= 100) {
-        console.log("TERMINE : "+this.test);
-        clearInterval(this.interval);
-      }
-    },timeInterval);
-  }
+  //     this.carComponent.advanceCar(this.advancement);
+  //     if (this.advancement >= 100) {
+  //       console.log("TERMINE : "+this.test);
+  //       clearInterval(this.interval);
+  //     }
+  //   },timeInterval);
+  // }
 
   startPlayerTimer() {
     

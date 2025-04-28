@@ -28,7 +28,8 @@ export class RaceComponent implements AfterViewInit{
   @ViewChild("opponent1") opponent1!: ConcurrentComponent;
   @ViewChild("opponent2") opponent2!: ConcurrentComponent;
 
-  playerTime:number = 0;
+  globalTime:number = 0;
+  globalTimeInterval:number = 100
   interval!:any;
 
   opponent1time!:number;
@@ -82,13 +83,25 @@ export class RaceComponent implements AfterViewInit{
     this.countdown.startCountdown();
   }
 
-  startPlayerTimer() {
+  startGlobalTimer() {
     this.interval = setInterval(() => {
-      this.playerTime+=500;
-    },500)
+      this.globalTime += this.globalTimeInterval;
+
+      let opponent1advancement = (this.globalTime / this.opponent1time) * 100
+
+      if (opponent1advancement < 100) {
+        this.opponent1.advanceCar(opponent1advancement);
+      }
+
+      let opponent2advancement = (this.globalTime / this.opponent2time) * 100
+
+      if (opponent2advancement < 100) {
+        this.opponent2.advanceCar(opponent2advancement);
+      }
+    },this.globalTimeInterval)
   }
   
-  pausePlayerTimer() {
+  pauseGlobalTimer() {
     clearInterval(this.interval);
   }
 
@@ -98,10 +111,10 @@ export class RaceComponent implements AfterViewInit{
     this.opponent1time = ((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))
     this.opponent2time = ((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))
 
-    this.opponent1.startAutomaticRacing(this.opponent1time/50);
-    this.opponent2.startAutomaticRacing(this.opponent2time/50);
+    // this.opponent1.startAutomaticRacing(this.opponent1time/50);
+    // this.opponent2.startAutomaticRacing(this.opponent2time/50);
 
-    this.startPlayerTimer();
+    this.startGlobalTimer();
 
     // test
     // this.endRace();
@@ -113,10 +126,10 @@ export class RaceComponent implements AfterViewInit{
   }
   
   getPlayerPosition():string {
-    console.log(this.secondsToTime(this.playerTime), this.secondsToTime(this.opponent1time), this.secondsToTime(this.opponent2time));
-    if (this.playerTime < this.opponent1time && this.playerTime < this.opponent2time) {
+    console.log(this.secondsToTime(this.globalTime), this.secondsToTime(this.opponent1time), this.secondsToTime(this.opponent2time));
+    if (this.globalTime < this.opponent1time && this.globalTime < this.opponent2time) {
       return "Premier";
-    } else if (this.playerTime < this.opponent1time || this.playerTime < this.opponent2time) {
+    } else if (this.globalTime < this.opponent1time || this.globalTime < this.opponent2time) {
       return "Deuxième";
     } else {
       return "Troisième";
@@ -124,8 +137,8 @@ export class RaceComponent implements AfterViewInit{
   }
 
   endRace() {
-    this.pausePlayerTimer();
-    this.endscreen.displayPage(this.secondsToTime(this.playerTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
+    this.pauseGlobalTimer();
+    this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
   }
 
   advancePlayerCar(advancementPercentage: number): void {
