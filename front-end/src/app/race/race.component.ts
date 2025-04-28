@@ -19,8 +19,15 @@ export class RaceComponent implements AfterViewInit{
   @Input() dict: DictationModel;
 
   @ViewChild("player") concurrentPlayer!: ConcurrentComponent;
+  @ViewChild("opponent1") opponent1!: ConcurrentComponent;
+  @ViewChild("opponent2") opponent2!: ConcurrentComponent;
+
+  opponent1speed!:number;
+  opponent2speed!:number;
 
   @ViewChild("dictation") dictation!: DictationComponent;
+
+  raceSettings!: Race;
 
   constructor(private raceService: RaceService) {
     this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
@@ -33,23 +40,36 @@ export class RaceComponent implements AfterViewInit{
   }
 
   ngOnInit(): void {
+    this.raceService.raceSettings$.subscribe((settings: Race) => {
+      this.raceSettings = settings;
+    });
   }
 
+
+
   ngAfterViewInit(): void {
-    this.raceService.raceSettings$.subscribe((settings: Race) => {
-      this.concurrentPlayer.carComponent.setColor(settings.vehicleColor);
 
-      this.dictation.setStopOnError(settings.stopOnError);
+      this.concurrentPlayer.carComponent.setColor(this.raceSettings.vehicleColor);
 
-      this.dictation.enableTextFollow(settings.enableTextFollow)
+      this.dictation.setStopOnError(this.raceSettings.stopOnError);
+
+      this.dictation.enableTextFollow(this.raceSettings.enableTextFollow)
 
       this.dictation.setFontStyle(
-        settings.fontSize,
-        settings.fontSpace,
-        settings.wordSpace,
-        settings.lineSpace,
-        settings.fontFamily);
-    });
+        this.raceSettings.fontSize,
+        this.raceSettings.fontSpace,
+        this.raceSettings.wordSpace,
+        this.raceSettings.lineSpace,
+        this.raceSettings.fontFamily);
+
+      console.log(this.raceSettings.opponent1Speed,this.dict.text.split(" ").length)
+
+      this.opponent1speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))/100;
+      this.opponent2speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))/100;
+
+      this.opponent1.startAutomaticRacing(this.opponent1speed);
+      this.opponent2.startAutomaticRacing(this.opponent2speed);
+
   }
 
   advancePlayerCar(advancementPercentage: number): void {

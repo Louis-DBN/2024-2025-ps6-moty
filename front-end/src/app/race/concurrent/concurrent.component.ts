@@ -1,7 +1,8 @@
 
-import {Component, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, Component, Input, OnInit, ViewChild} from '@angular/core';
 import {CarComponent} from "./car/car.component";
 import {RoadComponent} from "./road/road.component";
+import { interval, take } from 'rxjs';
 
 @Component({
   selector: 'app-concurrent',
@@ -20,4 +21,14 @@ export class ConcurrentComponent {
   advanceCar(advancementPercentage: number): void {
     this.carComponent.advanceCar(advancementPercentage);
   }
+
+  startAutomaticRacing(timeInterval:number) {
+
+    const progress = interval(timeInterval);
+    
+    const advancement = progress.pipe(take(100));
+    
+    advancement.subscribe(x => this.advanceCar(x+1));
+  }
+  
 }
