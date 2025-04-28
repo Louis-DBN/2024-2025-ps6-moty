@@ -3,9 +3,9 @@
     <app-start-countdown (countdownOver)="start()" #countdown/>
     <app-end-screen  #endscreen/>
     <div class="race">
-        <app-concurrent #player/>
-        <app-concurrent #opponent1 color="#b33737"/>
-        <app-concurrent #opponent2 color="#c34747"/>
+        <app-concurrent #player [color]="raceSettings.vehicleColor"/>
+        <app-concurrent #opponent1 [color]="'#b33737'"/>
+        <app-concurrent #opponent2 [color]="'#931717'"/>
     </div>
 
     <app-dictation #dictation [dict]="dict" (percentageUpdate)="advancePlayerCar($event)"/>

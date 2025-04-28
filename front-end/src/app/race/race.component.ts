@@ -54,8 +54,7 @@ export class RaceComponent implements AfterViewInit{
 
 
   ngAfterViewInit(): void {
-
-      this.concurrentPlayer.setColor(this.raceSettings.vehicleColor);
+      this.concurrentPlayer.color = this.raceSettings.vehicleColor;
 
       this.dictation.setStopOnError(this.raceSettings.stopOnError);
 
@@ -109,7 +108,7 @@ export class RaceComponent implements AfterViewInit{
   }
 
   endRace() {
-    this.endscreen.displayPage(this.secondsToTime(this.playerTime), this.getPlayerPosition(), this.concurrentPlayer.getColor(), this.opponent1.getColor(), this.opponent2.getColor());
+    this.endscreen.displayPage(this.secondsToTime(this.playerTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
   }
 
   advancePlayerCar(advancementPercentage: number): void {
