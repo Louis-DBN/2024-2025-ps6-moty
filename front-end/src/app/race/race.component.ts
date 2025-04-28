@@ -7,16 +7,19 @@ import {DictationModel} from "../../models/dictation.model";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
 import { RaceService } from 'src/services/race.service';
 import { Race } from 'src/models/race.model';
+import { StartCountdownComponent } from './start-countdown/start-countdown.component';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent],
+  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
 export class RaceComponent implements AfterViewInit{
   @Input() dict: DictationModel;
+
+  @ViewChild("countdown") countdown !: StartCountdownComponent
 
   @ViewChild("player") concurrentPlayer!: ConcurrentComponent;
   @ViewChild("opponent1") opponent1!: ConcurrentComponent;
@@ -64,12 +67,20 @@ export class RaceComponent implements AfterViewInit{
 
       console.log(this.raceSettings.opponent1Speed,this.dict.text.split(" ").length)
 
-      this.opponent1speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))/100;
-      this.opponent2speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))/100;
+      // this.opponent1speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))/100;
+      // this.opponent2speed = ((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))/100;
 
-      this.opponent1.startAutomaticRacing(this.opponent1speed);
-      this.opponent2.startAutomaticRacing(this.opponent2speed);
+      this.startCountdown();
+  }
 
+  startCountdown(): void {
+    this.countdown.startCountdown();
+  }
+
+  start(): void {
+    this.dictation.start();
+    this.opponent1.startAutomaticRacing(((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))/100);
+    this.opponent2.startAutomaticRacing(((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))/100);
   }
 
   advancePlayerCar(advancementPercentage: number): void {

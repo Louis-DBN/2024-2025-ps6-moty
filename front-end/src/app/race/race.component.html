@@ -1,5 +1,6 @@
 <app-moty-header></app-moty-header>
 <main class = "game-race-main">
+    <app-start-countdown (countdownOver)="start()" #countdown/>
     <div class="race">
         <app-concurrent #player color="#3238a8"/>
         <app-concurrent #opponent1 color="#b33737"/>
