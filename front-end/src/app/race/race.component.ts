@@ -50,7 +50,7 @@ export class RaceComponent implements AfterViewInit{
 
 
   constructor(private raceService: RaceService) {
-    this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable");
+    this.dict  = new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
   }
 
   ngOnInit(): void {
@@ -84,8 +84,8 @@ export class RaceComponent implements AfterViewInit{
 
   startPlayerTimer() {
     this.interval = setInterval(() => {
-      this.playerTime+=100;
-    },100)
+      this.playerTime+=500;
+    },500)
   }
   
   pausePlayerTimer() {
@@ -98,8 +98,8 @@ export class RaceComponent implements AfterViewInit{
     this.opponent1time = ((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))
     this.opponent2time = ((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))
 
-    this.opponent1.startAutomaticRacing(this.opponent1time/100);
-    this.opponent2.startAutomaticRacing(this.opponent2time/100);
+    this.opponent1.startAutomaticRacing(this.opponent1time/50);
+    this.opponent2.startAutomaticRacing(this.opponent2time/50);
 
     this.startPlayerTimer();
 
@@ -129,7 +129,6 @@ export class RaceComponent implements AfterViewInit{
   }
 
   advancePlayerCar(advancementPercentage: number): void {
-    console.log("advancement : "+advancementPercentage)
     this.concurrentPlayer.advanceCar(advancementPercentage);
     if (advancementPercentage >= 100) {
       this.endRace();

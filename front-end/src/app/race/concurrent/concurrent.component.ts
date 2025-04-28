@@ -18,17 +18,40 @@ export class ConcurrentComponent {
   @ViewChild(CarComponent) carComponent!: CarComponent;
   @Input() color!: string;
 
+  advancement:number = 0;
+  test:number = 0;
+  interval!:any;
+
   advanceCar(advancementPercentage: number): void {
     this.carComponent.advanceCar(advancementPercentage);
   }
 
   startAutomaticRacing(timeInterval:number) {
 
-    const progress = interval(timeInterval);
+    // const progress = interval(timeInterval);
     
-    const advancement = progress.pipe(take(100));
+    // const advancement = progress.pipe(take(100));
     
-    advancement.subscribe(x => this.advanceCar(x+1));
+    // advancement.subscribe(x => this.advanceCar(x+1));
+
+    this.interval = setInterval(() => {
+      this.advancement+=2;
+      this.test+=timeInterval;
+      
+      this.carComponent.advanceCar(this.advancement);
+      if (this.advancement >= 100) {
+        console.log("TERMINE : "+this.test);
+        clearInterval(this.interval);
+      }
+    },timeInterval);
+  }
+
+  startPlayerTimer() {
+    
+  }
+  
+  pausePlayerTimer() {
+    clearInterval(this.interval);
   }
   
 }
