@@ -13,6 +13,6 @@ export class ProfileLogoComponent {
   constructor(private router: Router) {}
 
   navigateProfile(): void {
-    this.router.navigate(['/statistiques']);
+    this.router.navigate(['/stats']);
   }
 }

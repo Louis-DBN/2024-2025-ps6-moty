@@ -1,32 +1,38 @@
+<app-moty-header></app-moty-header>
+
 <button [routerLink]="['/stats/persona', enfantId]" class="btn-retour">⬅ Retour</button>
 
-<div *ngIf="test" class="detail-card">
-  <h2>📄 {{ test.nom }} - {{ test.date }}</h2>
+<div class="main-dictation">
 
-  <p>🧩 <strong>Difficulté :</strong> {{ test.difficulte }}</p>
-  <p>🕒 <strong>Temps réel :</strong> {{ test.tempsReel }}s</p>
-  <p>🚗 <strong>Temps parfait :</strong> {{ test.tempsParfait }}s</p>
-  <p>🐢 <strong>Temps minimal :</strong> {{ test.tempsMinimal }}s</p>
-  <p>❌ <strong>Erreurs :</strong> {{ test.erreurs }}</p>
-  <p>🧠 <strong>Mots difficiles :</strong> {{ test.motsDifficiles.join(', ') }}</p>
-
-  <h3>📈 Détail par étape</h3>
-  <table class="table-etapes">
-    <thead>
-      <tr>
-        <th>Étape</th>
-        <th>Temps (s)</th>
-        <th>Position</th>
-        <th>Erreurs</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let temps of test.tempsParEtape; let i = index">
-        <td>{{ i + 1 }}</td>
-        <td>{{ temps }}</td>
-        <td>{{ test.positionParEtape[i] }}</td>
-        <td>{{ test.erreursParEtape[i] }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <div *ngIf="test" class="detail-card">
+    <h2>📄 {{ test.nom }} - {{ test.date }}</h2>
+  
+    <p>🧩 <strong>Difficulté :</strong> {{ test.difficulte }}</p>
+    <p>🕒 <strong>Temps réel :</strong> {{ test.tempsReel }}s</p>
+    <p>🚗 <strong>Temps parfait :</strong> {{ test.tempsParfait }}s</p>
+    <p>🐢 <strong>Temps minimal :</strong> {{ test.tempsMinimal }}s</p>
+    <p>❌ <strong>Erreurs :</strong> {{ test.erreurs }}</p>
+    <p>🧠 <strong>Mots difficiles :</strong> {{ test.motsDifficiles.join(', ') }}</p>
+  
+    <h3>📈 Détail par étape</h3>
+    <table class="table-etapes">
+      <thead>
+        <tr>
+          <th>Étape</th>
+          <th>Temps (s)</th>
+          <th>Position</th>
+          <th>Erreurs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let temps of test.tempsParEtape; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ temps }}</td>
+          <td>{{ test.positionParEtape[i] }}</td>
+          <td>{{ test.erreursParEtape[i] }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
+

@@ -1,3 +1,8 @@
+.main-stats {
+  margin-top: 15vh;
+  padding: 0 15px;
+}
+
 .personas {
     display: flex;
     gap: 20px;
@@ -13,6 +18,12 @@
     color: black;
     width: 200px;
     box-shadow: 0 0 5px rgba(0,0,0,0.1);
+  }
+
+  .persona-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
   }
   
   .photo {
