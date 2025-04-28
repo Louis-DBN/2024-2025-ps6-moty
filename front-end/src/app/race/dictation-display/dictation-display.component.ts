@@ -91,6 +91,9 @@ export class DictationDisplayComponent{
 
 
   highlightWord(contentWord:string, inputWord:string, current:boolean): string {
+    if (contentWord==undefined || inputWord==undefined) {
+      return "";
+    }
     let color:string;
 
     let stringArray:Array<string> = [];

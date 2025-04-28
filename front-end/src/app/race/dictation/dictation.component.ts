@@ -76,6 +76,16 @@ export class DictationComponent implements AfterViewInit{
   updateDisplay(written:string) {
     let completedWords:number = 0;
     completedWords = this.display.highlightContentComplex(written, this.textFollowEnabled);
+    if (this.hasError && this.stopOnError) {
+      
+      let writtenWords = written.split(" ");
+      if (writtenWords[writtenWords.length-1] == "") {
+        completedWords = written.split(" ").length-2;
+      } else {
+        completedWords = written.split(" ").length-1;
+      }
+      
+    }
     this.percentageUpdate.emit((completedWords / this.dict.text.split(" ").length) * 100)
   }
 
