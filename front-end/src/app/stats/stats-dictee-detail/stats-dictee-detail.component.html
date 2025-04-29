@@ -3,36 +3,39 @@
 <button [routerLink]="['/stats/persona', enfantId]" class="btn-retour">⬅ Retour</button>
 
 <div class="main-dictation">
-
   <div *ngIf="test" class="detail-card">
+
     <h2>📄 {{ test.nom }} - {{ test.date }}</h2>
-  
+
     <p>🧩 <strong>Difficulté :</strong> {{ test.difficulte }}</p>
-    <p>🕒 <strong>Temps réel :</strong> {{ test.tempsReel }}s</p>
-    <p>🚗 <strong>Temps parfait :</strong> {{ test.tempsParfait }}s</p>
-    <p>🐢 <strong>Temps minimal :</strong> {{ test.tempsMinimal }}s</p>
+    <p>🕒 <strong>Temps réel :</strong> {{ (test.tempsReel / 60) | number:'1.2-2' }} min</p>
+    <p>🚗 <strong>Temps parfait :</strong> {{ (test.tempsParfait / 60) | number:'1.2-2' }} min</p>
+    <p>🐢 <strong>Temps minimal :</strong> {{ (test.tempsMinimal / 60) | number:'1.2-2' }} min</p>
     <p>❌ <strong>Erreurs :</strong> {{ test.erreurs }}</p>
-    <p>🧠 <strong>Mots difficiles :</strong> {{ test.motsDifficiles.join(', ') }}</p>
-  
+    <p>🧠 <strong>Mots mal orthographiés :</strong> {{ test.motsDifficiles.join(', ') }}</p>
+
     <h3>📈 Détail par étape</h3>
+
     <table class="table-etapes">
       <thead>
         <tr>
           <th>Étape</th>
-          <th>Temps (s)</th>
+          <th>Temps (min)</th>
           <th>Position</th>
           <th>Erreurs</th>
+          <th>Mots</th>
         </tr>
       </thead>
       <tbody>
         <tr *ngFor="let temps of test.tempsParEtape; let i = index">
           <td>{{ i + 1 }}</td>
-          <td>{{ temps }}</td>
+          <td>{{ (temps / 60) | number:'1.2-2' }}</td>
           <td>{{ test.positionParEtape[i] }}</td>
           <td>{{ test.erreursParEtape[i] }}</td>
+          <td>{{ test.motsParEtape[i] }}</td>
         </tr>
       </tbody>
     </table>
+
   </div>
 </div>
-

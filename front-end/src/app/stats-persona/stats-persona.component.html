@@ -14,12 +14,38 @@
       <p><em>"{{ enfant.citation }}"</em></p>
       <p>🎯 <strong>But :</strong> {{ enfant.but }}</p>
     </div>
-  
+
     <!-- Liste des dictées -->
+    <h3>📚 Dictées passées</h3>
     <div class="tests">
       <a *ngFor="let test of enfant.tests" [routerLink]="['/stats/persona', enfant.id, 'test', test.id]">
         📄 {{ test.nom }} ({{ test.date }})
       </a>
+    </div>
+
+    <!-- Statistiques globales -->
+    <div class="global-stats">
+      <h3>📊 Statistiques globales</h3>
+      <p>🕒 <strong>Temps total passé :</strong> {{ totalTemps }} minutes</p>
+      <p>❌ <strong>Total d’erreurs :</strong> {{ totalErreurs }}</p>
+      <p>📉 <strong>Erreurs moyennes par dictée :</strong> {{ moyenneErreurs }}</p>
+
+      <p>🧠 <strong>Mots les plus souvent mal orthographiés :</strong></p>
+      <ul>
+        <li *ngFor="let mot of motsFrequents">{{ mot.mot }} ({{ mot.count }})</li>
+      </ul>
+    </div>
+
+    <!-- Graphique erreurs -->
+    <div class="chart-section">
+      <h3>📈 Évolution des erreurs</h3>
+      <canvas #erreurCanvas></canvas>
+    </div>
+
+    <!-- Graphique temps réel vs parfait -->
+    <div class="chart-section">
+      <h3>⏱️ Temps réel vs Temps parfait</h3>
+      <canvas #tempsCanvas></canvas>
     </div>
   </div>
 </div>
