@@ -3,13 +3,15 @@ import {AfterViewInit, Component, Input, OnInit, ViewChild} from '@angular/core'
 import {CarComponent} from "./car/car.component";
 import {RoadComponent} from "./road/road.component";
 import { interval, take } from 'rxjs';
+import { FinishLineComponent } from './finish-line/finish-line.component';
 
 @Component({
   selector: 'app-concurrent',
   standalone: true,
   imports: [
     CarComponent,
-    RoadComponent
+    RoadComponent,
+    FinishLineComponent
   ],
   templateUrl: './concurrent.component.html',
   styleUrl: './concurrent.component.scss'
