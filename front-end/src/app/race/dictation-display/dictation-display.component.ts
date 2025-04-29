@@ -1,4 +1,4 @@
-import { Component, ElementRef, EventEmitter, Input, OnInit, Output, ViewChild, ViewEncapsulation } from '@angular/core';
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 
 @Component({
@@ -11,8 +11,7 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
   encapsulation: ViewEncapsulation.None
 })
 export class DictationDisplayComponent{
-  @Input()
-  content:string = "No content set"
+  content!:string;
 
   @Output() inputErrorEvent: EventEmitter<boolean> = new EventEmitter();
 
@@ -25,7 +24,16 @@ export class DictationDisplayComponent{
   constructor(private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
+    
+  }
+
+  setContent(content:string) {
+    this.content = content
     this.updateProcessedHtml(this.content);
+  }
+
+  getContent():string {
+    return this.content;
   }
 
   @ViewChild('text') textDisplay!: ElementRef;

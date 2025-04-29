@@ -1,4 +1,4 @@
-import {AfterViewInit, Component, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, Input, ViewChild} from '@angular/core';
 import { CarComponent} from "./concurrent/car/car.component";
 import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
@@ -19,7 +19,7 @@ import { TimeInterval } from 'rxjs';
   styleUrl: './race.component.scss'
 })
 export class RaceComponent implements AfterViewInit{
-  @Input() dict: DictationModel;
+  dict!:string
 
   @ViewChild("countdown") countdown !: StartCountdownComponent;
   @ViewChild("endscreen") endscreen !: EndScreenComponent;
@@ -50,8 +50,8 @@ export class RaceComponent implements AfterViewInit{
   // }
 
 
-  constructor(private raceService: RaceService) {
-    this.dict  = new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
+  constructor(private raceService: RaceService, private cdr: ChangeDetectorRef) {
+    //this.dict  = //new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
   }
 
   ngOnInit(): void {
@@ -63,20 +63,25 @@ export class RaceComponent implements AfterViewInit{
 
 
   ngAfterViewInit(): void {
-      this.concurrentPlayer.color = this.raceSettings.vehicleColor;
+    console.log(this.raceSettings.dictationContent);
+    this.dict = this.raceSettings.dictationContent;
+    this.dictation.setContent(this.dict);
+    this.cdr.detectChanges();
 
-      this.dictation.setStopOnError(this.raceSettings.stopOnError);
+    this.concurrentPlayer.color = this.raceSettings.vehicleColor;
 
-      this.dictation.enableTextFollow(this.raceSettings.enableTextFollow)
+    this.dictation.setStopOnError(this.raceSettings.stopOnError);
 
-      this.dictation.setFontStyle(
-        this.raceSettings.fontSize,
-        this.raceSettings.fontSpace,
-        this.raceSettings.wordSpace,
-        this.raceSettings.lineSpace,
-        this.raceSettings.fontFamily);
+    this.dictation.enableTextFollow(this.raceSettings.enableTextFollow)
 
-      this.startCountdown();
+    this.dictation.setFontStyle(
+      this.raceSettings.fontSize,
+      this.raceSettings.fontSpace,
+      this.raceSettings.wordSpace,
+      this.raceSettings.lineSpace,
+      this.raceSettings.fontFamily);
+
+    this.startCountdown();
   }
 
   startCountdown(): void {
@@ -108,11 +113,8 @@ export class RaceComponent implements AfterViewInit{
   start(): void {
     this.dictation.start();
 
-    this.opponent1time = ((this.dict.text.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))
-    this.opponent2time = ((this.dict.text.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))
-
-    // this.opponent1.startAutomaticRacing(this.opponent1time/50);
-    // this.opponent2.startAutomaticRacing(this.opponent2time/50);
+    this.opponent1time = ((this.dict.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))
+    this.opponent2time = ((this.dict.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))
 
     this.startGlobalTimer();
 

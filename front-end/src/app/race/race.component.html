@@ -8,5 +8,5 @@
         <app-concurrent #opponent2 [color]="'#931717'"/>
     </div>
 
-    <app-dictation #dictation [dict]="dict" (percentageUpdate)="advancePlayerCar($event)"/>
+    <app-dictation #dictation (percentageUpdate)="advancePlayerCar($event)"/>
 </main>

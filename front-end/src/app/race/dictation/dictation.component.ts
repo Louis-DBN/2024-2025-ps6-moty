@@ -1,5 +1,5 @@
-import {AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, SecurityContext, ViewChild} from '@angular/core';
-import {DictationModel} from "../../../models/dictation.model";
+import {AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, SecurityContext, SimpleChanges, ViewChild} from '@angular/core';
+import { DictationModel } from 'src/models/dictation.model';
 import {FormsModule} from "@angular/forms";
 import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
 import { RaceService } from 'src/services/race.service';
@@ -16,8 +16,6 @@ import { Race } from 'src/models/race.model';
   styleUrl: './dictation.component.scss'
 })
 export class DictationComponent implements AfterViewInit{
-  @Input() dict!: DictationModel;
-
   @Output() percentageUpdate: EventEmitter<number> = new EventEmitter();
 
   @ViewChild('display') display!: DictationDisplayComponent;
@@ -42,6 +40,14 @@ export class DictationComponent implements AfterViewInit{
     this.display.inputErrorEvent.subscribe((value: boolean) => {
       this.hasError = value;
     });
+  }
+
+  setContent(content:string) {
+    this.display.setContent(content);
+  }
+
+  getContent():string {
+    return this.display.getContent();
   }
 
 
@@ -86,7 +92,7 @@ export class DictationComponent implements AfterViewInit{
       }
       
     }
-    this.percentageUpdate.emit((completedWords / this.dict.text.split(" ").length) * 100)
+    this.percentageUpdate.emit((completedWords / this.display.getContent().split(" ").length) * 100)
   }
 
   start() {
