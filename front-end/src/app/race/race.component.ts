@@ -149,4 +149,16 @@ export class RaceComponent implements AfterViewInit{
       this.endRace();
     }
   }
+
+  onReplayRequested(): void {
+    this.dictation.setContent(this.dict);
+    this.dictation.reset();
+  
+    this.globalTime = 0;
+
+    this.endscreen.hidePage();
+
+    this.startCountdown();
+  }
+  
 }

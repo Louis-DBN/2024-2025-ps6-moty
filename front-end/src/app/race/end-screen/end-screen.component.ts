@@ -1,7 +1,7 @@
-import { AfterViewInit, Component, ElementRef, ViewChild } from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, EventEmitter, Output} from '@angular/core';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { PodiumComponent } from '../podium/podium.component';
-import { Time } from '@angular/common';
+import { Router } from '@angular/router';
 
 
 @Component({
@@ -35,6 +35,9 @@ export class EndScreenComponent implements AfterViewInit {
   @ViewChild("podium") podium !: PodiumComponent;
   @ViewChild("time") time !: ElementRef<HTMLSpanElement>;
   @ViewChild("position") position !: ElementRef<HTMLSpanElement>;
+  @Output() replayRequested = new EventEmitter<void>();
+
+  constructor(private router: Router) {}
 
   state: 'hidden' | 'visible' = 'hidden';
 
@@ -52,5 +55,14 @@ export class EndScreenComponent implements AfterViewInit {
   ngAfterViewInit(): void {
     this.hidePage();
   }
+
+  navigateHome() {
+    this.router.navigate(['/']);
+  }
+
+  replay() {
+    this.replayRequested.emit();
+  }
+
 }
 

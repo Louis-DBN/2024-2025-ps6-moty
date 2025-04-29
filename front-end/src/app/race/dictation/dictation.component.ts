@@ -99,4 +99,23 @@ export class DictationComponent implements AfterViewInit{
     this.dictationStarted = true;
     console.log("started");
   }
+
+  reset(): void {
+    this.dictIndex = 0;
+    this.dictationWritten = "";
+    this.previousWritten = "";
+    this.hasError = false;
+    this.dictationStarted = false;
+  
+    if (this.input) {
+      this.input.nativeElement.value = "";
+    }
+  
+    if (this.display) {
+      this.display.reset();
+    }
+  
+    this.percentageUpdate.emit(0);
+  }
+  
 }

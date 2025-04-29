@@ -1,7 +1,7 @@
 <app-moty-header></app-moty-header>
 <main class = "game-race-main">
     <app-start-countdown (countdownOver)="start()" #countdown/>
-    <app-end-screen  #endscreen/>
+    <app-end-screen #endscreen (replayRequested)="onReplayRequested()"/>
     <div class="race">
         <app-concurrent #player [color]="raceSettings.vehicleColor"/>
         <app-concurrent #opponent1 [color]="'#b33737'"/>

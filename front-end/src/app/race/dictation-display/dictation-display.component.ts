@@ -140,5 +140,12 @@ export class DictationDisplayComponent{
 
     return stringArray.join("");
   }
+
+  reset(): void {
+    this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(this.content);
+    this.hasError = false;
+    this.completedWords = 0;
+  }
+  
 }
 

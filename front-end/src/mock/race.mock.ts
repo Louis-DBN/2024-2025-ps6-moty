@@ -8,7 +8,7 @@ export const MOCK_SETTINGS : Race = {
     fontSpace: 2,
     wordSpace: 2,
     lineSpace: 2,
-    fontFamily: FontFamilies.BrushScriptMT,
+    fontFamily: FontFamilies.Arial,
     vehicleType: Vehicles.Car,
     vehicleColor: VehiclesColors.Orange,
     swapTextEntryPosition: true,
