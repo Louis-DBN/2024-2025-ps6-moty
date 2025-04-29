@@ -22,6 +22,7 @@ import { StatsTabsComponent } from './stats/stats-tabs/stats-tabs.component';
 import { StatsKeywordsComponent } from './stats/stats-keywords/stats-keywords.component';
 
 import { provideCharts, withDefaultRegisterables } from 'ng2-charts'; //  Correct pour les nouveaux ng2-charts
+import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 
 @NgModule({
   declarations: [
@@ -39,6 +40,7 @@ import { provideCharts, withDefaultRegisterables } from 'ng2-charts'; //  Correc
     BrowserModule,
     AppRoutingModule,
     RouterModule,
+    BrowserAnimationsModule,
     MotyHeaderComponent,
     MainMenuComponent,
     RaceComponent,

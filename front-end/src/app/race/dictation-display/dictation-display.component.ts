@@ -1,0 +1,144 @@
+import { Component, ElementRef, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
+import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+
+@Component({
+  selector: 'app-dictation-display',
+  standalone: true,
+  imports: [],
+  templateUrl: './dictation-display.component.html',
+  styleUrl: './dictation-display.component.scss',
+  // necessary to be able to use css class in the inserted spans
+  encapsulation: ViewEncapsulation.None
+})
+export class DictationDisplayComponent{
+  content!:string;
+
+  @Output() inputErrorEvent: EventEmitter<boolean> = new EventEmitter();
+
+  processedHtml!: SafeHtml;
+
+  hasError: boolean = false;
+
+  completedWords:number = 0;
+
+  constructor(private sanitizer: DomSanitizer) {}
+
+  ngOnInit() {
+    
+  }
+
+  setContent(content:string) {
+    this.content = content
+    this.updateProcessedHtml(this.content);
+  }
+
+  getContent():string {
+    return this.content;
+  }
+
+  @ViewChild('text') textDisplay!: ElementRef;
+  
+  setFontStyle(fontSize:number, fontSpace:number, wordSpace:number, lineSpace:number, fontFamily:string) {
+    this.textDisplay.nativeElement.style.fontSize = `${fontSize}px`;
+    this.textDisplay.nativeElement.style.letterSpacing = `${fontSpace}px`;
+    this.textDisplay.nativeElement.style.wordSpacing = `${wordSpace}px`;
+    this.textDisplay.nativeElement.style.lineHeight = `${lineSpace}`;
+    this.textDisplay.nativeElement.style.fontFamily = fontFamily; 
+  }
+
+
+  updateProcessedHtml(content:string) {
+    this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(content);
+  }
+  
+
+  // highlightContent(text:string) {
+  //   let color:string;
+  //   let characters:Array<string> = [];
+  //   for (let i = 0; i < text.length; i++) {
+  //     if (text.charAt(i) == this.content.charAt(i)) {
+  //       color = "correct";
+  //     } else {
+  //       if (i == text.length-1) {
+  //         color = "new-error";
+  //       } else {
+  //         color = "error";
+  //       }
+  //     }
+  //     characters.push("<span class='"+color+"'>"+this.content.charAt(i)+"</span>");
+  //   }
+
+  //   this.updateProcessedHtml(characters.join("") + this.content.substring(text.length, this.content.length));
+  // }
+
+
+  highlightContentComplex(text:string, textFollow:boolean):number {
+    this.completedWords = 0;
+    this.hasError = false;
+
+    let contentWords:Array<string> = this.content.split(" ");
+    let inputWords:Array<string> = text.split(" ");
+
+    let finalString:string = "";
+
+    let i;
+    for (i = 0; i < inputWords.length; i++) {
+      let newContent = this.highlightWord(contentWords[i], inputWords[i], i==inputWords.length-1) + " ";
+      if (textFollow) {
+        finalString += newContent;
+      } 
+    }
+
+    if (textFollow) {
+      this.updateProcessedHtml(finalString + contentWords.slice(i,contentWords.length).join(" "));
+    }
+
+    this.inputErrorEvent.emit(this.hasError);
+    return this.completedWords;
+  }
+
+
+  highlightWord(contentWord:string, inputWord:string, current:boolean): string {
+    if (contentWord==undefined || inputWord==undefined) {
+      return "";
+    }
+    let color:string;
+
+    let stringArray:Array<string> = [];
+
+    let minIndex = Math.min(contentWord.length, inputWord.length)
+
+    for (let i = 0; i < minIndex; i++) {
+      if (contentWord.charAt(i) == inputWord.charAt(i)) {
+        color = "correct";
+      } else {
+        if (i == inputWord.length-1) {
+          color = "new-error";
+        } else {
+          color = "error";
+        }
+        this.hasError = true;
+      }
+      stringArray.push("<span class='"+color+"'>"+contentWord.charAt(i)+"</span>");
+    }
+
+    if (contentWord.length > inputWord.length) {
+      if (current) {
+        stringArray.push("<span class='current'>"+contentWord.substring(minIndex, contentWord.length)+"</span>");
+      } else {
+        stringArray.push("<span class='missing'>"+contentWord.substring(minIndex, contentWord.length)+"</span>");
+        this.hasError = true;
+        this.completedWords++;
+      }
+    } else if (contentWord.length < inputWord.length) {
+      stringArray.push("<span class='too-long'>"+inputWord.substring(minIndex, inputWord.length)+"</span>");
+      this.hasError = true;
+      this.completedWords++;
+    } else {
+      this.completedWords++;
+    }
+
+    return stringArray.join("");
+  }
+}
+

@@ -21,5 +21,6 @@ export const MOCK_SETTINGS : Race = {
     stopOpponentsOnError: true,
     rewriteErrors: true,
     stopOpponentOnRewrite: true,
-    dictationContent: "Test Mock Dictée"
+    dictationContent: "C'était un dragon différent des autres : il détestait le feu. Mais il était incapable de " +
+                        "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui."
 };

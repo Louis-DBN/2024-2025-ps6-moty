@@ -1,24 +1,102 @@
-import {Component, EventEmitter, Input, Output} from '@angular/core';
-import {DictationModel} from "../../../models/dictation.model";
+import {AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, SecurityContext, SimpleChanges, ViewChild} from '@angular/core';
+import { DictationModel } from 'src/models/dictation.model';
 import {FormsModule} from "@angular/forms";
+import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
+import { RaceService } from 'src/services/race.service';
+import { Race } from 'src/models/race.model';
 
 @Component({
   selector: 'app-dictation',
   standalone: true,
   imports: [
-    FormsModule
+    FormsModule,
+    DictationDisplayComponent
   ],
   templateUrl: './dictation.component.html',
   styleUrl: './dictation.component.scss'
 })
-export class DictationComponent {
-  @Input() dict: DictationModel = new DictationModel("");
+export class DictationComponent implements AfterViewInit{
+  @Output() percentageUpdate: EventEmitter<number> = new EventEmitter();
 
-  @Output() characterWritten: EventEmitter<number> = new EventEmitter();
+  @ViewChild('display') display!: DictationDisplayComponent;
+  @ViewChild('input') input!: ElementRef;
 
+  dictIndex: number = 0;
   dictationWritten: string = "";
+  previousWritten: string = "";
+  stopOnError: boolean = false;
+  textFollowEnabled: boolean = false;
+  hasError: boolean = false;
+
+  dictationStarted: boolean = false;
+
+  constructor(private el: ElementRef) {}
+  
+  ngOnInit(): void {
+    
+  }
+
+  ngAfterViewInit(): void {
+    this.display.inputErrorEvent.subscribe((value: boolean) => {
+      this.hasError = value;
+    });
+  }
+
+  setContent(content:string) {
+    this.display.setContent(content);
+  }
+
+  getContent():string {
+    return this.display.getContent();
+  }
+
+
+  setFontStyle(fontSize:number, fontSpace:number, wordSpace:number, lineSpace:number, fontFamily:string) {
+    this.input.nativeElement.style.fontSize = `${fontSize}px`;
+    this.input.nativeElement.style.letterSpacing = `${fontSpace}px`;
+    this.input.nativeElement.style.wordSpacing = `${wordSpace}px`;
+    this.input.nativeElement.style.lineHeight = `${lineSpace}`;
+    this.input.nativeElement.style.fontFamily = fontFamily; 
+
+    this.display.setFontStyle(fontSize, fontSpace, wordSpace, lineSpace, fontFamily);
+  }
+
+  setStopOnError(value:boolean) {
+    this.stopOnError = value;
+  }
+
+  enableTextFollow(value:boolean) {
+    this.textFollowEnabled = value;
+  }
 
   updateAdvancement(written: string) {
-    this.characterWritten.emit(written.length / this.dict.text.length * 100)
+    if (this.stopOnError && this.hasError && written.length > this.previousWritten.length) {
+      this.input.nativeElement.value = this.previousWritten;
+      this.updateDisplay(this.previousWritten);
+    } else {
+      this.updateDisplay(written);
+      this.previousWritten = written;
+    }
+  }
+
+  updateDisplay(written:string) {
+    let completedWords:number = 0;
+    completedWords = this.display.highlightContentComplex(written, this.textFollowEnabled);
+    if (this.hasError && this.stopOnError) {
+      
+      let writtenWords = written.split(" ");
+      if (writtenWords[writtenWords.length-1] == "") {
+        completedWords = written.split(" ").length-2;
+      } else {
+        completedWords = written.split(" ").length-1;
+      }
+      
+    }
+    this.percentageUpdate.emit((completedWords / this.display.getContent().split(" ").length) * 100)
+  }
+
+  start() {
+    this.dictationStarted = true;
+    console.log("started");
   }
 }

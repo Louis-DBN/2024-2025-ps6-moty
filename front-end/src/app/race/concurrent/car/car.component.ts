@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, SimpleChanges } from '@angular/core';
 import { ElementRef} from "@angular/core";
 
 @Component({
@@ -9,28 +9,32 @@ import { ElementRef} from "@angular/core";
   styleUrl: './car.component.scss'
 })
 export class CarComponent implements OnInit {
-  constructor(private element: ElementRef) {
-  }
-
-  carDiv!:HTMLDivElement
-
-  ngOnInit(): void {
-    this.carDiv = <HTMLDivElement> document.getElementsByClassName("car")[0];
-    this.setColor(this.color);
-  }
-
-  setColor(color:string) {
-    console.log("testcolor : " + color)
-    this.carDiv.style.setProperty('--car-color', color)
-    console.log("value : " +this.carDiv.style.getPropertyValue("--car-color"))
-  }
-
-  advanceCar(advancementPercentage: number): void {
-    console.log("Advance Car, percentage :" + advancementPercentage);
-    this.element.nativeElement.style.setProperty("--advancement-percentage", advancementPercentage.toString()+"%");
-  }
-
   @Input()
   color:string = "#FFFFFF";
 
+  constructor(private element: ElementRef) {
+  }
+
+  ngOnInit(): void {
+    this.setColor(this.color);
+  }
+
+  ngOnChanges(changes: SimpleChanges): void {
+    if (changes['color']) {
+      this.setColor(changes['color'].currentValue);
+    }
+  }
+
+  setColor(color:string) {
+    this.element.nativeElement.style.setProperty("--car-color", color);
+  }
+
+  getColor():string {
+    return this.element.nativeElement.style.getPropertyValue("--car-color");
+  }
+
+  advanceCar(advancementPercentage: number): void {
+    // console.log("Advance Car, percentage :" + advancementPercentage);
+    this.element.nativeElement.style.setProperty("--advancement-percentage", advancementPercentage.toString()+"%");
+  }
 }

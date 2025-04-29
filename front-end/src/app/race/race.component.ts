@@ -1,37 +1,152 @@
-import {Component, Input, ViewChild} from '@angular/core';
+import {AfterViewInit, ChangeDetectorRef, Component, Input, ViewChild} from '@angular/core';
 import { CarComponent} from "./concurrent/car/car.component";
 import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
 import {DictationComponent} from "./dictation/dictation.component";
 import {DictationModel} from "../../models/dictation.model";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
+import { RaceService } from 'src/services/race.service';
+import { Race } from 'src/models/race.model';
+import { StartCountdownComponent } from './start-countdown/start-countdown.component';
+import { EndScreenComponent } from './end-screen/end-screen.component';
+import { TimeInterval } from 'rxjs';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent],
+  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
-export class RaceComponent {
-  @Input() dict: DictationModel;
+export class RaceComponent implements AfterViewInit{
+  dict!:string
+
+  @ViewChild("countdown") countdown !: StartCountdownComponent;
+  @ViewChild("endscreen") endscreen !: EndScreenComponent;
 
   @ViewChild("player") concurrentPlayer!: ConcurrentComponent;
+  @ViewChild("opponent1") opponent1!: ConcurrentComponent;
+  @ViewChild("opponent2") opponent2!: ConcurrentComponent;
 
-  constructor() {
-    this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
-      "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui. Désespéré, il\n" +
-      "alla se cacher en haut d'un massif montagneux où la sécheresse avait déjà détruit tout ce\n" +
-      "qu'il était possible de détruire. Et il pleura. Il pleura tant que ses larmes formèrent un\n" +
-      "ruisseau, puis un fleuve, et finirent par irriguer les terres. Au bout de quelques années, le\n" +
-      "massif, autrefois désert, devint la région la plus verte et prospère du pays, grâce aux larmes\n" +
-      "du dragon")
+  globalTime:number = 0;
+  globalTimeInterval:number = 100
+  interval!:any;
+
+  opponent1time!:number;
+  opponent2time!:number;
+
+  @ViewChild("dictation") dictation!: DictationComponent;
+
+  raceSettings!: Race;
+
+  // constructor(private raceService: RaceService) {
+  //   this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
+  //     "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui. Désespéré, il\n" +
+  //     "alla se cacher en haut d'un massif montagneux où la sécheresse avait déjà détruit tout ce\n" +
+  //     "qu'il était possible de détruire. Et il pleura. Il pleura tant que ses larmes formèrent un\n" +
+  //     "ruisseau, puis un fleuve, et finirent par irriguer les terres. Au bout de quelques années, le\n" +
+  //     "massif, autrefois désert, devint la région la plus verte et prospère du pays, grâce aux larmes\n" +
+  //     "du dragon")
+  // }
+
+
+  constructor(private raceService: RaceService, private cdr: ChangeDetectorRef) {
+    //this.dict  = //new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
   }
 
   ngOnInit(): void {
+    this.raceService.raceSettings$.subscribe((settings: Race) => {
+      this.raceSettings = settings;
+    });
+  }
+
+
+
+  ngAfterViewInit(): void {
+    console.log(this.raceSettings.dictationContent);
+    this.dict = this.raceSettings.dictationContent;
+    this.dictation.setContent(this.dict);
+    this.cdr.detectChanges();
+
+    this.concurrentPlayer.color = this.raceSettings.vehicleColor;
+
+    this.dictation.setStopOnError(this.raceSettings.stopOnError);
+
+    this.dictation.enableTextFollow(this.raceSettings.enableTextFollow)
+
+    this.dictation.setFontStyle(
+      this.raceSettings.fontSize,
+      this.raceSettings.fontSpace,
+      this.raceSettings.wordSpace,
+      this.raceSettings.lineSpace,
+      this.raceSettings.fontFamily);
+
+    this.startCountdown();
+  }
+
+  startCountdown(): void {
+    this.countdown.startCountdown();
+  }
+
+  startGlobalTimer() {
+    this.interval = setInterval(() => {
+      this.globalTime += this.globalTimeInterval;
+
+      let opponent1advancement = (this.globalTime / this.opponent1time) * 100
+
+      if (opponent1advancement < 100) {
+        this.opponent1.advanceCar(opponent1advancement);
+      }
+
+      let opponent2advancement = (this.globalTime / this.opponent2time) * 100
+
+      if (opponent2advancement < 100) {
+        this.opponent2.advanceCar(opponent2advancement);
+      }
+    },this.globalTimeInterval)
+  }
+  
+  pauseGlobalTimer() {
+    clearInterval(this.interval);
+  }
+
+  start(): void {
+    this.dictation.start();
+
+    this.opponent1time = ((this.dict.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))
+    this.opponent2time = ((this.dict.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))
+
+    this.startGlobalTimer();
+
+    // test
+    // this.endRace();
+    
+  }
+
+  secondsToTime(time:number):string {
+    return Math.floor(time/(60*1000)) + ":" + ("00" + Math.floor(time/1000)%60).slice(-2) + "." + ("000" + time%(1000)).slice(-3);
+  }
+  
+  getPlayerPosition():string {
+    console.log(this.secondsToTime(this.globalTime), this.secondsToTime(this.opponent1time), this.secondsToTime(this.opponent2time));
+    if (this.globalTime < this.opponent1time && this.globalTime < this.opponent2time) {
+      return "Premier";
+    } else if (this.globalTime < this.opponent1time || this.globalTime < this.opponent2time) {
+      return "Deuxième";
+    } else {
+      return "Troisième";
+    }
+  }
+
+  endRace() {
+    this.pauseGlobalTimer();
+    this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
   }
 
   advancePlayerCar(advancementPercentage: number): void {
     this.concurrentPlayer.advanceCar(advancementPercentage);
+    if (advancementPercentage >= 100) {
+      this.endRace();
+    }
   }
 }
