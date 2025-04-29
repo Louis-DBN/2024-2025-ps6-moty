@@ -1,17 +1,38 @@
-<div class="detail-card" *ngIf="dictee">
-  <h2>📋 Détails de la dictée</h2>
+<app-moty-header></app-moty-header>
 
-  <p>🗓 <strong>Date :</strong> {{ dictee.date }}</p>
-  <p>🧩 <strong>Difficulté :</strong> {{ dictee.difficulte }}</p>
-  <p>🕒 <strong>Temps total :</strong> {{ dictee.tempsTotal }}</p>
+<button [routerLink]="['/stats/persona', enfantId]" class="btn-retour">⬅ Retour</button>
 
-  <p>⏱ <strong>Temps par étape :</strong> [{{ dictee.tempsParEtape.join('s, ') }}s]</p>
-  <p>❌ <strong>Erreurs par étape :</strong> [{{ dictee.erreursParEtape.join(', ') }}]</p>
-  <p>🏁 <strong>Position par étape :</strong> [{{ dictee.positionParEtape.join(', ') }}]</p>
-  <p>🥈 <strong>Position finale :</strong> {{ dictee.positionFinale }}ᵉ</p>
+<div class="main-dictation">
 
-  <p>🧠 <strong>Mots difficiles :</strong> {{ dictee.motsDifficiles.join(', ') }}</p>
-
-  <br />
-  <button routerLink="/statistiques">⬅ Retour</button>
+  <div *ngIf="test" class="detail-card">
+    <h2>📄 {{ test.nom }} - {{ test.date }}</h2>
+  
+    <p>🧩 <strong>Difficulté :</strong> {{ test.difficulte }}</p>
+    <p>🕒 <strong>Temps réel :</strong> {{ test.tempsReel }}s</p>
+    <p>🚗 <strong>Temps parfait :</strong> {{ test.tempsParfait }}s</p>
+    <p>🐢 <strong>Temps minimal :</strong> {{ test.tempsMinimal }}s</p>
+    <p>❌ <strong>Erreurs :</strong> {{ test.erreurs }}</p>
+    <p>🧠 <strong>Mots difficiles :</strong> {{ test.motsDifficiles.join(', ') }}</p>
+  
+    <h3>📈 Détail par étape</h3>
+    <table class="table-etapes">
+      <thead>
+        <tr>
+          <th>Étape</th>
+          <th>Temps (s)</th>
+          <th>Position</th>
+          <th>Erreurs</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let temps of test.tempsParEtape; let i = index">
+          <td>{{ i + 1 }}</td>
+          <td>{{ temps }}</td>
+          <td>{{ test.positionParEtape[i] }}</td>
+          <td>{{ test.erreursParEtape[i] }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
 </div>
+

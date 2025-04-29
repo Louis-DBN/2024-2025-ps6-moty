@@ -15,17 +15,7 @@ export class MainMenuComponent {
     { 
       title: 'Course', 
       link: '/race-settings',
-      color: '#3498db' 
+      imageUrl: 'assets/images/course.png',
     },
-    { 
-      title: 'Chasses aux trésors', 
-      link: '/chasses-aux-tresors',
-      color: '#e74c3c' 
-    },
-    { 
-      title: 'Pendu', 
-      link: '/pendu',
-      color: '#2ecc71'
-    }
   ];
 }

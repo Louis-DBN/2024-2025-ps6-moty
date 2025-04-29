@@ -1,0 +1,25 @@
+<app-moty-header></app-moty-header>
+
+<button routerLink="/stats" class="btn-retour">⬅ Retour</button>
+
+<div class="main-personna">
+
+  <div *ngIf="enfant" class="header">
+    <img [src]="enfant.photo" alt="Photo" class="photo">
+    <div class="info">
+      <h2>{{ enfant.nom }}</h2>
+      <p><strong>Âge :</strong> {{ enfant.age }} ans</p>
+      <p><strong>Classe :</strong> {{ enfant.classe }}</p>
+      <p><strong>Troubles :</strong> {{ enfant.troubles }}</p>
+      <p><em>"{{ enfant.citation }}"</em></p>
+      <p>🎯 <strong>But :</strong> {{ enfant.but }}</p>
+    </div>
+  
+    <!-- Liste des dictées -->
+    <div class="tests">
+      <a *ngFor="let test of enfant.tests" [routerLink]="['/stats/persona', enfant.id, 'test', test.id]">
+        📄 {{ test.nom }} ({{ test.date }})
+      </a>
+    </div>
+  </div>
+</div>

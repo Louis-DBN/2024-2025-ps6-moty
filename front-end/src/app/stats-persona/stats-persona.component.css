@@ -1,0 +1,60 @@
+.main-personna {
+  margin-top: 14vh;
+  padding: 0 0px;
+}
+
+.btn-retour {
+    position: sticky;
+    margin-bottom: 1rem;
+    background-color: #edf2f7;
+    border: none;
+    padding: 8px 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    top: 14vh;
+  }
+
+  .btn-retour:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: all 0.2s ease;
+  }
+  
+  .header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .photo {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  
+  .info {
+    margin-top: 1rem;
+    text-align: center;
+  }
+  
+  .tests {
+    margin-top: 1.5rem;
+  }
+
+  .tests a:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.15);
+    transition: all 0.3s ease;
+  }
+  
+  .tests a {
+    display: inline-block;
+    margin: 5px;
+    padding: 8px 12px;
+    background-color: #d6e4f0;
+    border-radius: 5px;
+    text-decoration: none;
+    color: black;
+  }
+  
