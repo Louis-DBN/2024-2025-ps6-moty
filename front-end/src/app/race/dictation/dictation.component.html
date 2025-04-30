@@ -1,0 +1,5 @@
+<div>
+  <app-dictation-display #display/>
+
+  <textarea #input [disabled]="!dictationStarted" [(ngModel)]="dictationWritten" (ngModelChange)="updateAdvancement($event)"></textarea>
+</div>

@@ -1,0 +1,15 @@
+.road {
+  width: 100%;
+  height: 30px;
+  background-color: grey;
+  border-radius: 10px;
+
+  .line {
+    position: relative;
+    width: 80vw;
+    height: 5px;
+    top: 12px;
+    background: white repeating-linear-gradient(90deg, white 0 25px, grey 0 50px);
+  }
+}
+

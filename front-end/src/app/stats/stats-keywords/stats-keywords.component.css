@@ -1,0 +1,20 @@
+.keywords-box {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: #fefcbf;
+    border-left: 5px solid #d69e2e;
+    border-radius: 5px;
+  }
+  
+  .keywords-box ul {
+    list-style: none;
+    padding: 0;
+    margin: 0.5rem 0 0 0;
+  }
+  
+  .keywords-box li {
+    margin: 0.4rem 0;
+    font-weight: bold;
+    color: #2d3748;
+  }
+  

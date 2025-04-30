@@ -1,0 +1,30 @@
+@import '../../styles/variables.scss';
+
+.game-race-main {
+  background-color: $app-background-color;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  margin: 0;
+  padding-top: 15vh;
+}
+
+.race {
+  display: flex;
+  flex-direction: column;
+  width: 80vw;
+  height: 34vh;
+}
+
+app-concurrent {
+  margin-block: 1vh;
+}
+
+app-dictation {
+  margin-block: 3vh;
+  width: 80vw;
+  height: 45vh;
+}

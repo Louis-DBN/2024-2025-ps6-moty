@@ -1,0 +1,71 @@
+// #dictation-display .green {
+//     color: green;
+// }
+
+// #dictation-display .red {
+//     color: red;
+// }
+
+// #dictation-display .too-long {
+//     background-color: red;
+//     color: white;
+// }
+
+// #dictation-display .missing {
+//     color: purple;
+// }
+
+span {
+    display: inline-block;
+}
+
+
+#dictation-display .current{
+    background-color: white;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+#dictation-display .correct {
+    color: #28a745;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0, 204, 0, 0.5);
+}
+
+#dictation-display .error {
+    color: #dc3545;
+}
+
+#dictation-display .new-error {
+    color: #dc3545;
+    animation: horizontal-shaking 0.35s 1;
+}
+
+#dictation-display .too-long {
+    background-color: #f1c40f;
+    color: white;
+    box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+}
+
+#dictation-display .missing {
+    color: #9b59b6;
+    text-decoration: underline dotted;
+}
+
+@keyframes horizontal-shaking {
+    0% {
+        transform: translateX(0) scale(1); /* Start at normal size */
+    }
+    25% {
+        transform: translateX(5px) scale(1.2); /* Shake right and scale up */
+    }
+    50% {
+        transform: translateX(-5px) scale(1.2); /* Shake left and scale up */
+    }
+    75% {
+        transform: translateX(5px) scale(1.2); /* Shake right and scale up */
+    }
+    100% {
+        transform: translateX(0) scale(1); /* End at normal size */
+    }
+}

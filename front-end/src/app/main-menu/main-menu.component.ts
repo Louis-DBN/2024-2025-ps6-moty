@@ -13,19 +13,9 @@ import { MotyHeaderComponent } from '../header/moty-header/moty-header.component
 export class MainMenuComponent {
   games = [
     { 
-      title: 'Dictée', 
-      link: '/dictee',
-      color: '#3498db' 
+      title: 'Course', 
+      link: '/race-settings',
+      imageUrl: 'assets/images/course.png',
     },
-    { 
-      title: 'Chasses aux trésors', 
-      link: '/chasses-aux-tresors',
-      color: '#e74c3c' 
-    },
-    { 
-      title: 'Pendu', 
-      link: '/pendu',
-      color: '#2ecc71'
-    }
   ];
 }

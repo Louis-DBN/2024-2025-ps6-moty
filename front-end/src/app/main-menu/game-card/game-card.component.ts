@@ -12,5 +12,5 @@ import { RouterModule } from '@angular/router';
 export class GameCardComponent {
   @Input() gameTitle: string = '';
   @Input() gameLink: string = '';
-  @Input() cardColor: string = '#333';
+  @Input() imageUrl: string = '';
 }

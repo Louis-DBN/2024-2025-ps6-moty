@@ -18,6 +18,11 @@ export class LineSpaceSliderComponent implements OnInit{
   lineSpace:number = 1;
 
   ngOnInit() {
+    const initialValue = this.form.get(this.control)?.value;
+    if (initialValue !== undefined) {
+      this.lineSpace = initialValue;
+    }
+
     this.form.get(this.control)?.valueChanges.subscribe(value => {
       this.lineSpace = value;
     });

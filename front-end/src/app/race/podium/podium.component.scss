@@ -1,0 +1,48 @@
+.podium {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    margin: 2rem 0;
+    gap: 1rem;
+  
+    .spot {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+  
+      background-color: #ccc;
+      width: 80px;
+      border-radius: 10px 10px 0 0;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+      
+      .place {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: #333;
+        margin-bottom: 0.5rem;
+      }
+  
+      app-car {
+        position: absolute;
+        top: -20px;
+        left: 8px;
+      }
+    }
+  
+    .first {
+      height: 9vh;
+      background: gold;
+    }
+  
+    .second {
+      height: 7vh;
+      background: silver;
+    }
+  
+    .third {
+      height: 5vh;
+      background: #cd7f32; // bronze color
+    }
+  }

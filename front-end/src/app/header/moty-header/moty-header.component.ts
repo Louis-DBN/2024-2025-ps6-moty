@@ -1,10 +1,11 @@
 import { Component } from '@angular/core';
 import { BurgerMenuComponent } from '../burger-menu/burger-menu.component';
-
+import { HomeMenuComponent } from '../home-menu/home-menu.component';
+import { ProfileLogoComponent } from '../profile-logo/profile-logo.component';
 @Component({
   selector: 'app-moty-header',
   standalone: true,
-  imports: [ BurgerMenuComponent ],
+  imports: [ BurgerMenuComponent, HomeMenuComponent, ProfileLogoComponent ],
   templateUrl: './moty-header.component.html',
   styleUrl: './moty-header.component.scss'
 })

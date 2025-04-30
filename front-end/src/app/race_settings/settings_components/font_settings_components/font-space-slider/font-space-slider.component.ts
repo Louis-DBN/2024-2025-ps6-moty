@@ -18,6 +18,11 @@ export class FontSpaceSliderComponent implements OnInit{
   fontSpace:number = 1;
 
   ngOnInit() {
+    const initialValue = this.form.get(this.control)?.value;
+    if (initialValue !== undefined) {
+      this.fontSpace = initialValue;
+    }
+
     this.form.get(this.control)?.valueChanges.subscribe(value => {
       this.fontSpace = value;
     });

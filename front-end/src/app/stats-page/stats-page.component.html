@@ -1,0 +1,13 @@
+<app-moty-header></app-moty-header>
+
+<div class="main-stats">
+  <h1>📚 Choisissez un enfant</h1>
+
+  <div class="personas">
+    <a *ngFor="let enfant of enfants" [routerLink]="['/stats/persona', enfant.id]" class="persona-card">
+      <img [src]="enfant.photo" alt="{{ enfant.nom }}" class="photo">
+      <h3>{{ enfant.nom }}</h3>
+      <p>{{ enfant.citation }}</p>
+    </a>
+  </div>
+</div>

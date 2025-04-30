@@ -4,7 +4,7 @@ input[type="range"] {
 }
 
 input[type="button"] {
-    width: 15%;
+    width: 5%;
     padding: 5px;
     margin: 5px;
     border-radius: 10px;
@@ -12,24 +12,4 @@ input[type="button"] {
 
 div {
     margin:5px;
-}
-
-input[type="button"]#very-easy {
-    background-color: darkgreen;
-}
-
-input[type="button"]#easy {
-    background-color: green;
-}
-
-input[type="button"]#medium {
-    background-color: yellow;
-}
-
-input[type="button"]#hard {
-    background-color: orange;
-}
-
-input[type="button"]#very-hard {
-    background-color: red;
 }

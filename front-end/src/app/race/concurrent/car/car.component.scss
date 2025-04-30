@@ -1,0 +1,71 @@
+:host {
+  --car-color: red;
+  --advancement-percentage: 0%;
+}
+
+.car {
+  position: relative;
+  
+  left: var(--advancement-percentage);
+  
+  z-index: 1;
+
+  .base {
+    position: absolute;
+    
+    width: 60px;
+    height: 18px;
+
+    background-color: var(--car-color);
+
+    border-radius: 10px 10px 0px 0px;
+    // margin-block: 5px;
+
+    .wheel {
+      position: absolute;
+      bottom: -5px;
+      width: 10px;
+      height: 10px;
+      background-color: rgb(75, 75, 75);
+
+      outline: 4px solid black;
+      border-radius: 50%;
+    }
+  
+    .wheel.left {
+      left: 8px;
+    }
+  
+    .wheel.right {
+      right: 8px;
+    }
+  }
+
+  .top {
+    position: absolute;
+
+    top: -10px;
+    left: 10px;
+    
+    width: 40px;
+    height: 10px;
+
+    background-color: var(--car-color);
+
+    border-radius: 20px 20px 0px 0px;
+
+    .windshield {
+      position: absolute;
+      left: 30px;
+      width: 10px;
+      height: 10px;
+      background-color: aqua;
+      border-top-right-radius: 20px;
+    }
+  }
+
+  
+
+  
+}
+
