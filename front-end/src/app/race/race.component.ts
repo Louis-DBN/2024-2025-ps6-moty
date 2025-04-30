@@ -140,7 +140,15 @@ export class RaceComponent implements AfterViewInit{
 
   endRace() {
     this.pauseGlobalTimer();
-    this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
+    let position = this.getPlayerPosition();
+    if (position == "Premier") {
+      this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
+    } else if (position == "Deuxième") {
+      this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.opponent1.color, this.concurrentPlayer.color, this.opponent2.color);
+    } else {
+      this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.opponent1.color, this.opponent2.color, this.concurrentPlayer.color);
+    }
+    
   }
 
   advancePlayerCar(advancementPercentage: number): void {
