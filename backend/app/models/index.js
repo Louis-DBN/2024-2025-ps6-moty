@@ -1,5 +1,5 @@
-// const YourModel = require('./your-model.model.js')
+const player = require('./player.model.js')
 
 module.exports = {
-  // YourModel,
+  Player,
 }
