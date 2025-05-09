@@ -1,4 +1,4 @@
-const player = require('./player.model.js')
+const Player = require('./player.model.js')
 
 module.exports = {
   Player,

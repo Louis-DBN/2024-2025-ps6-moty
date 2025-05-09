@@ -1,13 +1,18 @@
 const { Router } = require('express')
-
-const { Player } = require('../../models')
 const manageAllErrors = require('../../utils/routes/error-management')
+const {
+  getAllPlayers,
+  getPlayerById,
+  createPlayer,
+  updatePlayer,
+  deletePlayer,
+} = require('./manager')
 
 const router = new Router()
 
 router.get('/', (req, res) => {
   try {
-    res.status(200).json(User.get())
+    res.status(200).json(getAllPlayers())
   } catch (err) {
     manageAllErrors(res, err)
   }
@@ -15,7 +20,7 @@ router.get('/', (req, res) => {
 
 router.get('/:playerId', (req, res) => {
   try {
-    res.status(200).json(Player.getById(req.params.playerId))
+    res.status(200).json(getPlayerById(req.params.playerId))
   } catch (err) {
     manageAllErrors(res, err)
   }
@@ -23,8 +28,8 @@ router.get('/:playerId', (req, res) => {
 
 router.post('/', (req, res) => {
   try {
-    const player = Player.create({ ...req.body })
-    res.status(201).json(user)
+    const player = createPlayer(req.body)
+    res.status(201).json(player)
   } catch (err) {
     manageAllErrors(res, err)
   }
@@ -32,7 +37,8 @@ router.post('/', (req, res) => {
 
 router.put('/:playerId', (req, res) => {
   try {
-    res.status(200).json(Player.update(req.params.playerId, req.body))
+    const updatedPlayer = updatePlayer(req.params.playerId, req.body)
+    res.status(200).json(updatedPlayer)
   } catch (err) {
     manageAllErrors(res, err)
   }
@@ -40,7 +46,7 @@ router.put('/:playerId', (req, res) => {
 
 router.delete('/:playerId', (req, res) => {
   try {
-    User.delete(req.params.playerId)
+    deletePlayer(req.params.playerId)
     res.status(204).end()
   } catch (err) {
     manageAllErrors(res, err)

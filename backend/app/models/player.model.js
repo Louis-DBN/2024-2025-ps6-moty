@@ -5,5 +5,5 @@ module.exports = new BaseModel('Player', {
   firstName: Joi.string().required(),
   lastName: Joi.string().required(),
   disability: Joi.string().required(),
-  dateOfBirth: Joi.date().format('YYYY-MM-DD').required(),
+  dateOfBirth: Joi.string().isoDate().required(),
 })
