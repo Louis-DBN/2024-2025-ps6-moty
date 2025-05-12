@@ -6,7 +6,10 @@
 .car {
   position: relative;
   
-  left: var(--advancement-percentage);
+  // left: var(--advancement-percentage);
+  // left: 100%;
+  // transform: translateX(var(--advancement-percentage));
+  // transform: translateX(50%);
   
   z-index: 1;
 
