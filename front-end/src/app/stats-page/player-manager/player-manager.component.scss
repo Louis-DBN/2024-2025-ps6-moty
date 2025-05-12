@@ -1,100 +1,200 @@
 .player-manager {
-  padding: 16px;
-  background-color: #f5f5f5;
+  max-width: 75vw;
+  margin: 2vh auto;
+  padding: 32px;
+  background-color: #f9f9f9;
   border-radius: 12px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', sans-serif;
 }
 
-.player-manager h2,
 .player-manager h1 {
-  margin-bottom: 12px;
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+  color: #333;
 }
 
-.player-manager form {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
 
-.player-manager input,
-.player-manager textarea {
-  padding: 8px;
-  border: 1px solid #ccc;
-  border-radius: 6px;
-  font-size: 14px;
-}
+  input[type="text"],
+  input[type="date"],
+  textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
 
-.player-manager button {
-  padding: 8px 12px;
-  font-size: 14px;
-  cursor: pointer;
-  border-radius: 6px;
-  border: none;
-  background-color: #007bff;
-  color: white;
-  transition: background-color 0.3s;
+  textarea {
+    grid-column: span 2;
+    resize: vertical;
+    min-height: 60px;
+  }
 
-  &:hover {
+  button {
+    padding: 10px 16px;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: #007bff;
+    color: white;
+    transition: background-color 0.3s ease;
+  }
+
+  button[type="button"] {
+    background-color: #6c757d;
+  }
+
+  button:hover {
     background-color: #0056b3;
+  }
+
+  button[type="button"]:hover {
+    background-color: #5a6268;
+  }
+
+  button[type="submit"],
+  button[type="button"] {
+    grid-column: span 1;
   }
 }
 
-.player-manager ul {
-  list-style: none;
-  padding: 0;
-  margin-top: 20px;
+.search-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
 }
 
-.player-manager li {
-  padding: 8px;
-  margin-bottom: 8px;
-  background-color: #fff;
-  border: 1px solid #ddd;
-  border-radius: 6px;
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.player-item {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  background: white;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    background-color: #f9fbfd;
+  }
 }
 
-.player-manager .player-actions {
+
+.player-info {
+  flex: 1;
+  font-size: 16px;
+  color: #333;
+}
+
+.player-actions {
   display: flex;
   gap: 8px;
 
   button {
     padding: 6px 10px;
     font-size: 13px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease;
   }
 
   .play-btn {
     background-color: #28a745;
+  }
 
-    &:hover {
-      background-color: #1e7e34;
-    }
+  .play-btn:hover {
+    background-color: #218838;
   }
 
   .stats-btn {
     background-color: #17a2b8;
+  }
 
-    &:hover {
-      background-color: #117a8b;
-    }
+  .stats-btn:hover {
+    background-color: #117a8b;
   }
 
   .edit-btn {
     background-color: #ffc107;
-    color: black;
+    color: #212529;
+  }
 
-    &:hover {
-      background-color: #e0a800;
-    }
+  .edit-btn:hover {
+    background-color: #e0a800;
   }
 
   .delete-btn {
     background-color: #dc3545;
+  }
 
-    &:hover {
-      background-color: #c82333;
+  .delete-btn:hover {
+    background-color: #820c18;
+  }
+
+  .delete-confirmation {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #fff8f8;
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: 1px solid #ffdddd;
+    animation: fadeIn 0.3s ease;
+
+    span {
+      font-size: 14px;
+      color: #d32f2f;
+    }
+
+    button {
+      padding: 5px 10px;
+      font-size: 13px;
+      border-radius: 4px;
+      font-weight: 600;
+
+      &.confirm-btn {
+        background-color: #d32f2f;
+        color: white;
+
+        &:hover {
+          background-color: #9f1616;
+        }
+      }
+
+      &.cancel-btn {
+        background-color: #f5f5f5;
+        color: #333;
+        border: 1px solid #ddd;
+
+        &:hover {
+          background-color: #e0d7d7;
+        }
+      }
     }
   }
 }

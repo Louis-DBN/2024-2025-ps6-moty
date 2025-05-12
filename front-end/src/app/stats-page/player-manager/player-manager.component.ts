@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { PlayerService } from 'src/services/player.service';
 import { Player } from 'src/models/player.model';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-player-manager',
@@ -12,7 +13,10 @@ export class PlayerManagerComponent implements OnInit {
   player: Omit<Player, 'id'> = this.emptyPlayer();
   editingPlayerId: string | null = null;
 
-  constructor(private playerService: PlayerService) {}
+  constructor(
+    private playerService: PlayerService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.playerService.players$.subscribe(players => {
@@ -53,6 +57,7 @@ export class PlayerManagerComponent implements OnInit {
       lastName: player.lastName,
       disability: player.disability,
       dateOfBirth: player.dateOfBirth,
+      note: player.note,
     };
     this.editingPlayerId = player.id;
   }
@@ -67,5 +72,37 @@ export class PlayerManagerComponent implements OnInit {
   cancelEdit(): void {
     this.player = this.emptyPlayer();
     this.editingPlayerId = null;
+  }
+
+  goToRaceSettings(): void {
+    this.router.navigate(['/race-settings']);
+  }
+
+  goToStats(playerId: string): void {
+    this.router.navigate([`/stats/${playerId}`]);
+  }
+
+    searchTerm: string = '';
+
+  filteredPlayers(): Player[] {
+    const term = this.searchTerm.toLowerCase();
+    return this.players.filter(p =>
+      `${p.firstName} ${p.lastName} ${p.disability}`.toLowerCase().includes(term)
+    );
+  }
+
+  confirmDeleteId: string | null = null;
+
+  showDeleteConfirmation(id: string) {
+    this.confirmDeleteId = id;
+  }
+
+  cancelDelete() {
+    this.confirmDeleteId = null;
+  }
+
+  confirmDelete(id: string) {
+    this.deletePlayer(id);
+    this.confirmDeleteId = null;
   }
 }
