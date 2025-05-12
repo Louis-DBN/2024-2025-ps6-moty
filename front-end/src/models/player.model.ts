@@ -4,4 +4,5 @@ export interface Player {
     lastName: string;
     disability: string;
     dateOfBirth: string;
+    note?: string;
 }
