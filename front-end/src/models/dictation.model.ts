@@ -1,9 +1,6 @@
-export class DictationModel {
-  text: string;
-  advancementPercentage: number;
-
-  constructor(text: string) {
-    this.text = text;
-    this.advancementPercentage = 0;
-  }
+export interface Dictation {
+  id: string;
+  difficulty: 'facile' | 'moyen' | 'difficile';
+  theme: string;
+  content: string;
 }
