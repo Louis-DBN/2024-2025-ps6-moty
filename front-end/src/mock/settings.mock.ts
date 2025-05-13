@@ -1,9 +1,9 @@
-import { Race } from "src/models/race.model";
+import { Settings } from "src/models/settings.model";
 import { Vehicles } from "src/global/vehicles_enum";
 import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
 
-export const MOCK_SETTINGS : Race = {
+export const MOCK_SETTINGS : Settings = {
     fontSize: 25,
     fontSpace: 2,
     wordSpace: 2,
@@ -21,6 +21,5 @@ export const MOCK_SETTINGS : Race = {
     stopOpponentsOnError: true,
     rewriteErrors: true,
     stopOpponentOnRewrite: true,
-    dictationContent: "C'était un dragon différent des autres : il détestait le feu. Mais il était incapable de " +
-                        "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui."
+    dictationId: 'mock-dictation-id-123',
 };

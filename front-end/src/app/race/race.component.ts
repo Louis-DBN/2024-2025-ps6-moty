@@ -1,85 +1,101 @@
-import {AfterViewInit, ChangeDetectorRef, Component, Input, ViewChild} from '@angular/core';
-import { CarComponent} from "./concurrent/car/car.component";
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  ViewChild,
+  OnInit,
+} from '@angular/core';
+import { firstValueFrom } from 'rxjs';
+import { CarComponent } from "./concurrent/car/car.component";
 import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
-import {DictationComponent} from "./dictation/dictation.component";
-import {DictationModel} from "../../models/dictation.model";
+import { DictationComponent } from "./dictation/dictation.component";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
-import { RaceService } from 'src/services/race.service';
-import { Race } from 'src/models/race.model';
 import { StartCountdownComponent } from './start-countdown/start-countdown.component';
 import { EndScreenComponent } from './end-screen/end-screen.component';
-import { TimeInterval } from 'rxjs';
+
+import { SettingsService } from 'src/services/settings.service';
+import { Settings } from 'src/models/settings.model';
+import { DictationService } from 'src/services/dictation.service';
+import { Dictation } from 'src/models/dictation.model';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent],
+  imports: [
+    CarComponent,
+    RoadComponent,
+    ConcurrentComponent,
+    DictationComponent,
+    MotyHeaderComponent,
+    StartCountdownComponent,
+    EndScreenComponent
+  ],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
-export class RaceComponent implements AfterViewInit{
-  dict!:string
-
-  @ViewChild("countdown") countdown !: StartCountdownComponent;
-  @ViewChild("endscreen") endscreen !: EndScreenComponent;
-
+export class RaceComponent implements OnInit, AfterViewInit {
+  @ViewChild("countdown") countdown!: StartCountdownComponent;
+  @ViewChild("endscreen") endscreen!: EndScreenComponent;
   @ViewChild("player") concurrentPlayer!: ConcurrentComponent;
   @ViewChild("opponent1") opponent1!: ConcurrentComponent;
   @ViewChild("opponent2") opponent2!: ConcurrentComponent;
-
-  globalTime:number = 0;
-  globalTimeInterval:number = 100
-  interval!:any;
-
-  opponent1time!:number;
-  opponent2time!:number;
-
   @ViewChild("dictation") dictation!: DictationComponent;
 
-  raceSettings!: Race;
+  dictContent: string = '';
+  interval!: any;
+  globalTime: number = 0;
+  globalTimeInterval: number = 100;
 
-  // constructor(private raceService: RaceService) {
-  //   this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
-  //     "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui. Désespéré, il\n" +
-  //     "alla se cacher en haut d'un massif montagneux où la sécheresse avait déjà détruit tout ce\n" +
-  //     "qu'il était possible de détruire. Et il pleura. Il pleura tant que ses larmes formèrent un\n" +
-  //     "ruisseau, puis un fleuve, et finirent par irriguer les terres. Au bout de quelques années, le\n" +
-  //     "massif, autrefois désert, devint la région la plus verte et prospère du pays, grâce aux larmes\n" +
-  //     "du dragon")
-  // }
+  opponent1time!: number;
+  opponent2time!: number;
 
+  raceSettings!: Settings;
 
-  constructor(private raceService: RaceService, private cdr: ChangeDetectorRef) {
-    //this.dict  = //new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
-  }
+  constructor(
+    private settingsService: SettingsService,
+    private dictationService: DictationService,
+    private cdr: ChangeDetectorRef
+  ) {}
 
   ngOnInit(): void {
-    this.raceService.raceSettings$.subscribe((settings: Race) => {
+    this.settingsService.raceSettings$.subscribe(async (settings: Settings) => {
       this.raceSettings = settings;
+
+      // Charger la dictée correspondante via l'ID
+      if (this.raceSettings.dictationId) {
+        try {
+          const dictation: Dictation = await firstValueFrom(this.dictationService.getDictationById(this.raceSettings.dictationId));
+          this.dictContent = dictation.content;
+          this.dictation.setContent(this.dictContent);
+        } catch (error) {
+          console.error("Erreur lors du chargement de la dictée :", error);
+        }
+      }
+
+      this.setupDictation();
+      this.cdr.detectChanges();
     });
   }
 
-
-
   ngAfterViewInit(): void {
-    console.log(this.raceSettings.dictationContent);
-    this.dict = this.raceSettings.dictationContent;
-    this.dictation.setContent(this.dict);
-    this.cdr.detectChanges();
+    if (this.raceSettings) {
+      this.concurrentPlayer.color = this.raceSettings.vehicleColor;
+    }
+  }
 
-    this.concurrentPlayer.color = this.raceSettings.vehicleColor;
+  setupDictation(): void {
+    if (!this.raceSettings || !this.dictContent) return;
 
     this.dictation.setStopOnError(this.raceSettings.stopOnError);
-
-    this.dictation.enableTextFollow(this.raceSettings.enableTextFollow)
-
+    this.dictation.enableTextFollow(this.raceSettings.enableTextFollow);
     this.dictation.setFontStyle(
       this.raceSettings.fontSize,
       this.raceSettings.fontSpace,
       this.raceSettings.wordSpace,
       this.raceSettings.lineSpace,
-      this.raceSettings.fontFamily);
+      this.raceSettings.fontFamily
+    );
 
     this.startCountdown();
   }
@@ -92,20 +108,14 @@ export class RaceComponent implements AfterViewInit{
     this.interval = setInterval(() => {
       this.globalTime += this.globalTimeInterval;
 
-      let opponent1advancement = (this.globalTime / this.opponent1time) * 100
+      const opponent1adv = (this.globalTime / this.opponent1time) * 100;
+      if (opponent1adv < 100) this.opponent1.advanceCar(opponent1adv);
 
-      if (opponent1advancement < 100) {
-        this.opponent1.advanceCar(opponent1advancement);
-      }
-
-      let opponent2advancement = (this.globalTime / this.opponent2time) * 100
-
-      if (opponent2advancement < 100) {
-        this.opponent2.advanceCar(opponent2advancement);
-      }
-    },this.globalTimeInterval)
+      const opponent2adv = (this.globalTime / this.opponent2time) * 100;
+      if (opponent2adv < 100) this.opponent2.advanceCar(opponent2adv);
+    }, this.globalTimeInterval);
   }
-  
+
   pauseGlobalTimer() {
     clearInterval(this.interval);
   }
@@ -113,22 +123,22 @@ export class RaceComponent implements AfterViewInit{
   start(): void {
     this.dictation.start();
 
-    this.opponent1time = ((this.dict.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))
-    this.opponent2time = ((this.dict.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))
+    const wordCount = this.dictContent.split(" ").length;
+    this.opponent1time = (wordCount / this.raceSettings.opponent1Speed) * 60000;
+    this.opponent2time = (wordCount / this.raceSettings.opponent2Speed) * 60000;
 
     this.startGlobalTimer();
-
-    // test
-    // this.endRace();
-    
   }
 
-  secondsToTime(time:number):string {
-    return Math.floor(time/(60*1000)) + ":" + ("00" + Math.floor(time/1000)%60).slice(-2) + "." + ("000" + time%(1000)).slice(-3);
+  secondsToTime(time: number): string {
+    return (
+      Math.floor(time / 60000) + ":" +
+      ("00" + Math.floor((time / 1000) % 60)).slice(-2) + "." +
+      ("000" + (time % 1000)).slice(-3)
+    );
   }
-  
-  getPlayerPosition():string {
-    console.log(this.secondsToTime(this.globalTime), this.secondsToTime(this.opponent1time), this.secondsToTime(this.opponent2time));
+
+  getPlayerPosition(): string {
     if (this.globalTime < this.opponent1time && this.globalTime < this.opponent2time) {
       return "Premier";
     } else if (this.globalTime < this.opponent1time || this.globalTime < this.opponent2time) {
@@ -140,15 +150,19 @@ export class RaceComponent implements AfterViewInit{
 
   endRace() {
     this.pauseGlobalTimer();
-    let position = this.getPlayerPosition();
-    if (position == "Premier") {
-      this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.concurrentPlayer.color, this.opponent1.color, this.opponent2.color);
-    } else if (position == "Deuxième") {
-      this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.opponent1.color, this.concurrentPlayer.color, this.opponent2.color);
+    const position = this.getPlayerPosition();
+
+    const playerColor = this.concurrentPlayer.color;
+    const o1 = this.opponent1.color;
+    const o2 = this.opponent2.color;
+
+    if (position === "Premier") {
+      this.endscreen.displayPage(this.secondsToTime(this.globalTime), position, playerColor, o1, o2);
+    } else if (position === "Deuxième") {
+      this.endscreen.displayPage(this.secondsToTime(this.globalTime), position, o1, playerColor, o2);
     } else {
-      this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.opponent1.color, this.opponent2.color, this.concurrentPlayer.color);
+      this.endscreen.displayPage(this.secondsToTime(this.globalTime), position, o1, o2, playerColor);
     }
-    
   }
 
   advancePlayerCar(advancementPercentage: number): void {
@@ -159,14 +173,10 @@ export class RaceComponent implements AfterViewInit{
   }
 
   onReplayRequested(): void {
-    this.dictation.setContent(this.dict);
+    this.dictation.setContent(this.dictContent);
     this.dictation.reset();
-  
     this.globalTime = 0;
-
     this.endscreen.hidePage();
-
     this.startCountdown();
   }
-  
 }

@@ -6,8 +6,8 @@ import { OpponentSettingsComponent } from '../settings_components/opponent_setti
 import { ErrorSettingsComponent } from '../settings_components/error_settings/error-settings/error-settings.component';
 import { DictationSettingsComponent } from '../settings_components/dictation_settings/dictation-settings/dictation-settings.component';
 import { MotyHeaderComponent } from 'src/app/header/moty-header/moty-header.component';
-import { RaceService } from 'src/services/race.service';
-import { Race } from 'src/models/race.model';
+import { SettingsService } from 'src/services/settings.service';
+import { Settings } from 'src/models/settings.model';
 import { Vehicles } from 'src/global/vehicles_enum';
 import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
@@ -28,47 +28,97 @@ export class RaceSettingsFormComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
 
-  stopOnError:boolean = false;
-  rewriteErrors:boolean = false;
-
-  raceSettingsForm = this.formBuilder.group({    
+  raceSettingsForm = this.formBuilder.group({
     fontSize: [30],
-    fontSpace:[1],
-    wordSpace:[1],
-    lineSpace:[1],
-    fontFamily:[FontFamilies.Arial],
-    vehicleType:[Vehicles.Car],
-    vehicleColor:[VehiclesColors.Blue],
-    swapTextEntryPosition:[false],
-    enableTextFollow:[true],
-    targetSpeed:[20],
-    enableOpponents:[true],
-    opponent1Speed:[20],
-    opponent2Speed:[20],
-    stopOnError:[false],
-    stopOpponentsOnError:[false],
-    rewriteErrors:[false],
-    stopOpponentOnRewrite:[false],
-    dictationContent:[""]
+    fontSpace: [1],
+    wordSpace: [1],
+    lineSpace: [1],
+    fontFamily: [FontFamilies.Arial],
+    vehicleType: [Vehicles.Car],
+    vehicleColor: [VehiclesColors.Blue],
+    swapTextEntryPosition: [false],
+    enableTextFollow: [true],
+    targetSpeed: [20],
+    enableOpponents: [true],
+    opponent1Speed: [20],
+    opponent2Speed: [20],
+    stopOnError: [false],
+    stopOpponentsOnError: [false],
+    rewriteErrors: [false],
+    stopOpponentOnRewrite: [false],
+    dictationId: [''],
+    idPlayer: [undefined],
+    id: [undefined]
   });
 
-  
-
-  constructor(private raceService: RaceService) {}
+  constructor(private settingsService: SettingsService) {}
 
   ngOnInit(): void {
-    // If the service has stored settings, patch the form with them
-    this.raceService.raceSettings$.subscribe((settings: Race) => {
-      this.raceSettingsForm.patchValue(settings);
-    });
-    //console.log('Race settings updated:', this.raceSettingsForm.value);
-    // this.raceService.updateSettings(<Race>this.raceSettingsForm.value);
-  }
-  
-  
-  onSubmit() {     
-    console.warn(this.raceSettingsForm.value);  
+  this.settingsService.raceSettings$.subscribe((settings: Settings) => {
+    if (settings) {
+      const formKeys = Object.keys(this.raceSettingsForm.controls);
+      const filteredSettings: any = {};
+      for (const key of formKeys) {
+        if (key in settings) {
+          filteredSettings[key] = (settings as any)[key];
+        }
+      }
+      this.raceSettingsForm.patchValue(filteredSettings, { emitEvent: false });
+    }
+  });
 
-    this.router.navigate(['/race']);
+  this.raceSettingsForm.valueChanges.subscribe(() => {
+    this.autoSave();
+  });
+}
+
+autoSave(): void {
+  const raw = this.raceSettingsForm.getRawValue();
+  const cleaned = Object.fromEntries(
+    Object.entries(raw).map(([k, v]) => [k, v ?? undefined])
+  );
+  const settings = new Settings(cleaned);
+
+  if (settings.idPlayer) {
+    // joueur : update ou create
+    if (settings.id) {
+      this.settingsService.updateSettings(settings).subscribe();
+    } else {
+      this.settingsService.createSettings(settings).subscribe();
+    }
+  } else {
+    // invité : localStorage
+    this.settingsService.setGuestSettings(settings);
+  }
+}
+
+
+
+
+  onSubmit() {
+    const formRaw = this.raceSettingsForm.getRawValue();
+
+    const cleaned = Object.fromEntries(
+      Object.entries(formRaw).map(([k, v]) => [k, v ?? undefined])
+    );
+
+    const settings = new Settings(cleaned);
+
+    if (settings.idPlayer) {
+      // Mode joueur : écrase l’ancienne config distante
+      if (settings.id) {
+        this.settingsService.updateSettings(settings).subscribe(() => {
+          this.router.navigate(['/race']);
+        });
+      } else {
+        this.settingsService.createSettings(settings).subscribe(() => {
+          this.router.navigate(['/race']);
+        });
+      }
+    } else {
+      // Mode invité : stock local, une seule version
+      this.settingsService.setGuestSettings(settings);
+      this.router.navigate(['/race']);
+    }
   }
 }

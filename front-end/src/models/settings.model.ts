@@ -3,6 +3,7 @@ import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
 
 export class Settings {
+  id?: string;
   fontSize: number;
   fontSpace: number;
   wordSpace: number;
@@ -21,9 +22,10 @@ export class Settings {
   rewriteErrors: boolean;
   stopOpponentOnRewrite: boolean;
   dictationId: string;
-  idPlayer: string;
+  idPlayer?: string;
 
   constructor(options: Partial<Settings> = {}) {
+    this.id = options.id;
     this.fontSize = options.fontSize ?? 20;
     this.fontSpace = options.fontSpace ?? 1;
     this.wordSpace = options.wordSpace ?? 1;
