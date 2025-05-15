@@ -1,5 +1,6 @@
 import { Component, OnInit } from '@angular/core';
 import { PlayerService } from 'src/services/player.service';
+import { SettingsService } from 'src/services/settings.service';
 import { Player } from 'src/models/player.model';
 import { Router } from '@angular/router';
 
@@ -15,6 +16,7 @@ export class PlayerManagerComponent implements OnInit {
 
   constructor(
     private playerService: PlayerService,
+    private settingsService: SettingsService,
     private router: Router
   ) {}
 
@@ -74,7 +76,8 @@ export class PlayerManagerComponent implements OnInit {
     this.editingPlayerId = null;
   }
 
-  goToRaceSettings(): void {
+  goToSettings(playerId: string): void {
+    this.settingsService.loadSettingsForPlayer(playerId);
     this.router.navigate(['/race-settings']);
   }
 

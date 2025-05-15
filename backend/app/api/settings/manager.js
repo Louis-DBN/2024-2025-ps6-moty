@@ -14,14 +14,24 @@ function getByPlayerId(playerId) {
 }
 
 function create(settings) {
+  if (typeof settings.idPlayer === 'string') {
+    settings.idPlayer = Number(settings.idPlayer);
+  }
+  if (typeof settings.dictationId === 'string' && settings.dictationId.trim() === '') {
+    settings.dictationId = null;
+  }
   // Un seul Settings par joueur
   if (getByPlayerId(settings.idPlayer)) {
     throw new Error(`Settings already exist for playerId=${settings.idPlayer}`);
   }
+  console.log('[DEBUG] Création de settings :', settings);
   return settingsModel.create(settings);
 }
 
 function update(id, newSettings) {
+  if (typeof newSettings.dictationId === 'string' && newSettings.dictationId.trim() === '') {
+    newSettings.dictationId = null;
+  }
   return settingsModel.update(id, newSettings);
 }
 

@@ -11,7 +11,7 @@ import { Settings } from 'src/models/settings.model';
 import { Vehicles } from 'src/global/vehicles_enum';
 import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
-import { Router } from '@angular/router';
+import { Router, ActivatedRoute } from '@angular/router';
 import { EntrySettingsComponent } from '../settings_components/entry_settings/entry-settings/entry-settings.component';
 import { VehicleSettingsComponent } from '../settings_components/vehicle_settings/vehicle-settings/vehicle-settings.component';
 
@@ -27,6 +27,7 @@ export class RaceSettingsFormComponent implements OnInit {
 
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
+  private route = inject(ActivatedRoute);
 
   raceSettingsForm = this.formBuilder.group({
     fontSize: [30],
@@ -54,22 +55,30 @@ export class RaceSettingsFormComponent implements OnInit {
   constructor(private settingsService: SettingsService) {}
 
   ngOnInit(): void {
-  this.settingsService.raceSettings$.subscribe((settings: Settings) => {
-    if (settings) {
-      const formKeys = Object.keys(this.raceSettingsForm.controls);
-      const filteredSettings: any = {};
-      for (const key of formKeys) {
-        if (key in settings) {
-          filteredSettings[key] = (settings as any)[key];
-        }
+    this.route.queryParams.subscribe(params => {
+      const playerId = params['playerId'];
+      if (playerId) {
+        console.log('Update settings for:', playerId);
+        this.settingsService.loadSettingsForPlayer(playerId);
       }
-      this.raceSettingsForm.patchValue(filteredSettings, { emitEvent: false });
-    }
-  });
+    });
+    this.settingsService.raceSettings$.subscribe((settings: Settings) => {
+      console.log('Patch form with settings:', settings);
+      if (settings) {
+        const formKeys = Object.keys(this.raceSettingsForm.controls);
+        const filteredSettings: any = {};
+        for (const key of formKeys) {
+          if (key in settings) {
+            filteredSettings[key] = (settings as any)[key];
+          }
+        }
+        this.raceSettingsForm.patchValue(filteredSettings, { emitEvent: false });
+      }
+    });
 
-  this.raceSettingsForm.valueChanges.subscribe(() => {
-    this.autoSave();
-  });
+    this.raceSettingsForm.valueChanges.subscribe(() => {
+      this.autoSave();
+    });
 }
 
 autoSave(): void {
