@@ -31,6 +31,8 @@ export class RaceComponent implements AfterViewInit{
   // @ViewChild("opponent1") opponent1!: ConcurrentComponent;
   // @ViewChild("opponent2") opponent2!: ConcurrentComponent;
 
+  opponenentsEnabled !: boolean;
+
   globalTime:number = 0;
   globalTimeInterval:number = 100
   interval!:any;
@@ -71,11 +73,14 @@ export class RaceComponent implements AfterViewInit{
     this.dictation.setContent(this.dict);
     this.cdr.detectChanges();
 
+    this.opponenentsEnabled = this.raceSettings.enableOpponents;
+    this.racetrack.enableOpponents(this.opponenentsEnabled);
+
     this.racetrack.changePlayerColor(this.raceSettings.vehicleColor);
 
     this.dictation.setStopOnError(this.raceSettings.stopOnError);
 
-    this.dictation.enableTextFollow(this.raceSettings.enableTextFollow)
+    this.dictation.enableTextFollow(this.raceSettings.enableTextFollow);
 
     this.dictation.setFontStyle(
       this.raceSettings.fontSize,
@@ -95,17 +100,21 @@ export class RaceComponent implements AfterViewInit{
     this.interval = setInterval(() => {
       this.globalTime += this.globalTimeInterval;
 
-      let opponent1advancement = (this.globalTime / this.opponent1time) * 100
+      if (this.opponenentsEnabled) {
+        let opponent1advancement = (this.globalTime / this.opponent1time) * 100
 
-      if (opponent1advancement < 100) {
-        this.racetrack.advanceOpponent1Car(opponent1advancement);
+        if (opponent1advancement < 100) {
+          this.racetrack.advanceOpponent1Car(opponent1advancement);
+        }
+
+        let opponent2advancement = (this.globalTime / this.opponent2time) * 100
+
+        if (opponent2advancement < 100) {
+          this.racetrack.advanceOpponent2Car(opponent2advancement);
+        }
       }
 
-      let opponent2advancement = (this.globalTime / this.opponent2time) * 100
-
-      if (opponent2advancement < 100) {
-        this.racetrack.advanceOpponent2Car(opponent2advancement);
-      }
+      
     },this.globalTimeInterval)
   }
   
@@ -144,11 +153,17 @@ export class RaceComponent implements AfterViewInit{
   endRace() {
     this.pauseGlobalTimer();
 
+    if (!this.opponenentsEnabled) {
+      this.endscreen.displayPageSolo(this.secondsToTime(this.globalTime), this.racetrack.getPlayerColor());
+      return;
+    }
+
     let tempArray = [];
+
     let position = this.getPlayerPosition();
     if (position == "Premier") {
 
-      if (this.opponent1time >= this.opponent2time) {
+      if (this.opponent1time <= this.opponent2time) {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent1Color(), this.racetrack.getOpponent2Color());
       } else {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent2Color(), this.racetrack.getOpponent1Color());
@@ -156,7 +171,7 @@ export class RaceComponent implements AfterViewInit{
       
     } else if (position == "Deuxième") {
 
-      if (this.opponent1time >= this.opponent2time) {
+      if (this.opponent1time <= this.opponent2time) {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent1Color(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent2Color());
       } else {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent2Color(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent1Color());
@@ -164,7 +179,7 @@ export class RaceComponent implements AfterViewInit{
       
     } else {
       
-      if (this.opponent1time >= this.opponent2time) {
+      if (this.opponent1time <= this.opponent2time) {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent1Color(), this.racetrack.getOpponent2Color(), this.racetrack.getPlayerColor());
       } else {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent2Color(), this.racetrack.getOpponent1Color(), this.racetrack.getPlayerColor());

@@ -8,19 +8,20 @@
     <app-car di="opp2" #opp2/> -->
     <div class="roads">
         <div class="border-line"></div>
+
         <div class="car-container">
             <app-car #player/>
         </div>
         
-        <div class="line"></div>
+        <div *ngIf="opponentsEnabled" class="line"></div>
 
-        <div class="car-container">
+        <div *ngIf="opponentsEnabled" class="car-container">
             <app-car #opponent1 [color]="'#b33737'"/>
         </div>
         
-        <div class="line"></div>
+        <div *ngIf="opponentsEnabled" class="line"></div>
 
-        <div class="car-container">
+        <div *ngIf="opponentsEnabled" class="car-container">
             <app-car #opponent2 [color]="'#931717'"/>
         </div>
         
