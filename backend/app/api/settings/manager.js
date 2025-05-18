@@ -24,7 +24,7 @@ function create(settings) {
   if (getByPlayerId(settings.idPlayer)) {
     throw new Error(`Settings already exist for playerId=${settings.idPlayer}`);
   }
-  console.log('[DEBUG] Création de settings :', settings);
+  //console.log('[DEBUG] Création de settings :', settings);
   return settingsModel.create(settings);
 }
 
