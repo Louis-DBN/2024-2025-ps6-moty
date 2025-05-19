@@ -1,6 +1,9 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { RouterModule } from '@angular/router';
+import { HttpClientModule } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+
 
 import { AppComponent } from './app.component';
 import { AppRoutingModule } from './app-routing.module';
@@ -12,6 +15,7 @@ import { RaceComponent } from './race/race.component';
 import { RaceSettingsFormComponent } from './race_settings/race-settings-form/race-settings-form.component';
 
 import { StatsPageComponent } from './stats-page/stats-page.component';
+import { PlayerManagerComponent } from './stats-page/player-manager/player-manager.component';
 import { StatsPersonaComponent } from './stats-persona/stats-persona.component';
 import { StatsDicteeDetailComponent } from './stats/stats-dictee-detail/stats-dictee-detail.component';
 
@@ -28,6 +32,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
   declarations: [
     AppComponent,
     StatsPageComponent,
+    PlayerManagerComponent,
     StatsPersonaComponent,
     StatsDicteeDetailComponent,
     StatsHeaderComponent,
@@ -41,6 +46,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     AppRoutingModule,
     RouterModule,
     BrowserAnimationsModule,
+    HttpClientModule,
+    FormsModule,
     MotyHeaderComponent,
     MainMenuComponent,
     RaceComponent,

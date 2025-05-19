@@ -1,0 +1,39 @@
+<div class="player-manager">
+  <h1>👤 Gérer les enfants</h1>
+
+  <form (ngSubmit)="onSubmit()" #playerForm="ngForm">
+    <input type="text" name="firstName" [(ngModel)]="player.firstName" placeholder="Prénom" required>
+    <input type="text" name="lastName" [(ngModel)]="player.lastName" placeholder="Nom" required>
+    <input type="date" name="dateOfBirth" [(ngModel)]="player.dateOfBirth" required>
+    <input type="text" name="disability" [(ngModel)]="player.disability" placeholder="Handicap" required>
+    <textarea [(ngModel)]="player.note" name="note" placeholder="Note ou commentaire (facultatif)"></textarea>
+    <button type="submit">{{ isEditing ? 'Modifier' : 'Créer' }}</button>
+    <button *ngIf="isEditing" type="button" (click)="cancelEdit()">Annuler</button>
+  </form>
+
+  <input
+    type="text"
+    [(ngModel)]="searchTerm"
+    placeholder="🔍 Rechercher"
+    class="search-input"
+  />
+
+  <ul>
+    <li *ngFor="let p of filteredPlayers()" class="player-item">
+      <div class="player-info">
+        {{ p.firstName }} {{ p.lastName }} — {{ p.disability }}
+      </div>
+      <div class="player-actions">
+        <button class="play-btn" (click)="goToRaceSettings()">▶️ Jouer</button>
+        <button class="stats-btn" (click)="goToStats(p.id)">📊 Stats</button>
+        <button class="edit-btn" (click)="editPlayer(p)">✏️ Modifier</button>
+        <div class="delete-confirmation" *ngIf="confirmDeleteId === p.id">
+          <span>Voulez vous supprimer {{ p.firstName }} {{ p.lastName }} — {{ p.disability }} ?</span>
+          <button class="confirm-btn" (click)="confirmDelete(p.id)">Oui</button>
+          <button class="cancel-btn" (click)="cancelDelete()">Non</button>
+        </div>
+        <button *ngIf="confirmDeleteId !== p.id" class="delete-btn" (click)="showDeleteConfirmation(p.id)">🗑️ Supprimer</button>
+      </div>
+    </li>
+  </ul>
+</div>
