@@ -26,6 +26,7 @@ export class CarComponent implements OnInit {
   }
 
   setColor(color:string) {
+    this.color = color;
     this.element.nativeElement.style.setProperty("--car-color", color);
   }
 
@@ -35,6 +36,9 @@ export class CarComponent implements OnInit {
 
   advanceCar(advancementPercentage: number): void {
     // console.log("Advance Car, percentage :" + advancementPercentage);
-    this.element.nativeElement.style.setProperty("--advancement-percentage", advancementPercentage.toString()+"%");
+    // this.element.nativeElement.style.setProperty("--advancement-percentage", advancementPercentage.toString()+"%");
+    // console.log(this.element.nativeElement.style.getPropertyValue("--advancement-percentage"));
+
+    this.element.nativeElement.style.setProperty("left", advancementPercentage.toString()+"%");
   }
 }

@@ -1,0 +1,31 @@
+<div class="viewers">
+</div>
+
+
+<div class="racetrack">
+    <!-- <app-car id="player" #player/>
+    <app-car id="opp1" #opp1/>
+    <app-car di="opp2" #opp2/> -->
+    <div class="roads">
+        <div class="border-line"></div>
+
+        <div class="car-container">
+            <app-car #player/>
+        </div>
+        
+        <div *ngIf="opponentsEnabled" class="line"></div>
+
+        <div *ngIf="opponentsEnabled" class="car-container">
+            <app-car #opponent1 [color]="'#b33737'"/>
+        </div>
+        
+        <div *ngIf="opponentsEnabled" class="line"></div>
+
+        <div *ngIf="opponentsEnabled" class="car-container">
+            <app-car #opponent2 [color]="'#931717'"/>
+        </div>
+        
+        <div class="border-line"></div>
+    </div>
+    <app-finish-line/>
+</div>
