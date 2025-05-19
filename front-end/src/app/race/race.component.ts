@@ -4,12 +4,12 @@ import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
 import {DictationComponent} from "./dictation/dictation.component";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
-import { RaceService } from 'src/services/race.service';
-import { Race } from 'src/models/race.model';
 import { StartCountdownComponent } from './start-countdown/start-countdown.component';
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
+import {Settings} from "../../models/settings.model";
+import {SettingsService} from "../../services/settings.service";
 
 @Component({
   selector: 'app-race',
@@ -41,7 +41,7 @@ export class RaceComponent implements AfterViewInit{
 
   @ViewChild("dictation") dictation!: DictationComponent;
 
-  raceSettings!: Race;
+  raceSettings!: Settings;
 
   // constructor(private raceService: RaceService) {
   //   this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
@@ -54,12 +54,12 @@ export class RaceComponent implements AfterViewInit{
   // }
 
 
-  constructor(private raceService: RaceService, private cdr: ChangeDetectorRef) {
+  constructor(private settingsService: SettingsService, private cdr: ChangeDetectorRef) {
     //this.dict  = //new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
   }
 
   ngOnInit(): void {
-    this.raceService.raceSettings$.subscribe((settings: Race) => {
+    this.settingsService.raceSettings$.subscribe((settings: Settings) => {
       this.raceSettings = settings;
     });
   }
@@ -113,10 +113,10 @@ export class RaceComponent implements AfterViewInit{
         }
       }
 
-      
+
     },this.globalTimeInterval)
   }
-  
+
   pauseGlobalTimer() {
     clearInterval(this.interval);
   }
@@ -131,13 +131,13 @@ export class RaceComponent implements AfterViewInit{
 
     // test
     // this.endRace();
-    
+
   }
 
   secondsToTime(time:number):string {
     return Math.floor(time/(60*1000)) + ":" + ("00" + Math.floor(time/1000)%60).slice(-2) + "." + ("000" + time%(1000)).slice(-3);
   }
-  
+
   getPlayerPosition():string {
     console.log(this.secondsToTime(this.globalTime), this.secondsToTime(this.opponent1time), this.secondsToTime(this.opponent2time));
     if (this.globalTime <= this.opponent1time && this.globalTime <= this.opponent2time) {
@@ -167,7 +167,7 @@ export class RaceComponent implements AfterViewInit{
       } else {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent2Color(), this.racetrack.getOpponent1Color());
       }
-      
+
     } else if (position == "Deuxième") {
 
       if (this.opponent1time <= this.opponent2time) {
@@ -175,9 +175,9 @@ export class RaceComponent implements AfterViewInit{
       } else {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent2Color(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent1Color());
       }
-      
+
     } else {
-      
+
       if (this.opponent1time <= this.opponent2time) {
         this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent1Color(), this.racetrack.getOpponent2Color(), this.racetrack.getPlayerColor());
       } else {
@@ -185,7 +185,7 @@ export class RaceComponent implements AfterViewInit{
       }
 
     }
-    
+
   }
 
   advancePlayerCar(advancementPercentage: number): void {
@@ -198,12 +198,12 @@ export class RaceComponent implements AfterViewInit{
   onReplayRequested(): void {
     this.dictation.setContent(this.dict);
     this.dictation.reset();
-  
+
     this.globalTime = 0;
 
     this.endscreen.hidePage();
 
     this.startCountdown();
   }
-  
+
 }

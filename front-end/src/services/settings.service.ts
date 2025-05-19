@@ -42,7 +42,7 @@ export class SettingsService {
   }
 
   updateSettings(settings: Settings): Observable<Settings> {
-    if (!settings.id) return of(settings);
+    //if (!settings.id) return of(settings);
     return this.http.put<Settings>(`${this.settingsUrl}/${settings.id}`, settings, httpOptionsBase).pipe(
       tap((updated) => this.settingsSubject.next(updated))
     );
