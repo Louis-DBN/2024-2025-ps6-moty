@@ -1,16 +1,11 @@
-import {
-  AfterViewInit,
-  ChangeDetectorRef,
-  Component,
-  ViewChild,
-  OnInit,
-} from '@angular/core';
-import { firstValueFrom } from 'rxjs';
-import { CarComponent } from "./concurrent/car/car.component";
+import {AfterViewInit, ChangeDetectorRef, Component, Input, ViewChild} from '@angular/core';
+import { CarComponent} from "./concurrent/car/car.component";
 import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
-import { DictationComponent } from "./dictation/dictation.component";
+import {DictationComponent} from "./dictation/dictation.component";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
+import { RaceService } from 'src/services/race.service';
+import { Race } from 'src/models/race.model';
 import { StartCountdownComponent } from './start-countdown/start-countdown.component';
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
@@ -46,41 +41,30 @@ export class RaceComponent implements AfterViewInit{
 
   @ViewChild("dictation") dictation!: DictationComponent;
 
-  dictContent: string = '';
-  interval!: any;
-  globalTime: number = 0;
-  globalTimeInterval: number = 100;
+  raceSettings!: Race;
 
-  opponent1time!: number;
-  opponent2time!: number;
+  // constructor(private raceService: RaceService) {
+  //   this.dict  = new DictationModel("C'était un dragon différent des autres : il détestait le feu. Mais il était incapable\n" +
+  //     "s'empêcher d'en cracher, et partout où il allait, il dévastait tout, bien malgré lui. Désespéré, il\n" +
+  //     "alla se cacher en haut d'un massif montagneux où la sécheresse avait déjà détruit tout ce\n" +
+  //     "qu'il était possible de détruire. Et il pleura. Il pleura tant que ses larmes formèrent un\n" +
+  //     "ruisseau, puis un fleuve, et finirent par irriguer les terres. Au bout de quelques années, le\n" +
+  //     "massif, autrefois désert, devint la région la plus verte et prospère du pays, grâce aux larmes\n" +
+  //     "du dragon")
+  // }
 
-  raceSettings!: Settings;
 
-  constructor(
-    private settingsService: SettingsService,
-    private dictationService: DictationService,
-    private cdr: ChangeDetectorRef
-  ) {}
+  constructor(private raceService: RaceService, private cdr: ChangeDetectorRef) {
+    //this.dict  = //new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
+  }
 
   ngOnInit(): void {
-    this.settingsService.raceSettings$.subscribe(async (settings: Settings) => {
+    this.raceService.raceSettings$.subscribe((settings: Race) => {
       this.raceSettings = settings;
-
-      // Charger la dictée correspondante via l'ID
-      if (this.raceSettings.dictationId) {
-        try {
-          const dictation: Dictation = await firstValueFrom(this.dictationService.getDictationById(this.raceSettings.dictationId));
-          this.dictContent = dictation.content;
-          this.dictation.setContent(this.dictContent);
-        } catch (error) {
-          console.error("Erreur lors du chargement de la dictée :", error);
-        }
-      }
-
-      this.setupDictation();
-      this.cdr.detectChanges();
     });
   }
+
+
 
   ngAfterViewInit(): void {
     console.log(this.raceSettings.dictationContent);
@@ -102,8 +86,7 @@ export class RaceComponent implements AfterViewInit{
       this.raceSettings.fontSpace,
       this.raceSettings.wordSpace,
       this.raceSettings.lineSpace,
-      this.raceSettings.fontFamily
-    );
+      this.raceSettings.fontFamily);
 
     this.startCountdown();
   }
@@ -133,7 +116,7 @@ export class RaceComponent implements AfterViewInit{
       
     },this.globalTimeInterval)
   }
-
+  
   pauseGlobalTimer() {
     clearInterval(this.interval);
   }
@@ -141,11 +124,14 @@ export class RaceComponent implements AfterViewInit{
   start(): void {
     this.dictation.start();
 
-    const wordCount = this.dictContent.split(" ").length;
-    this.opponent1time = (wordCount / this.raceSettings.opponent1Speed) * 60000;
-    this.opponent2time = (wordCount / this.raceSettings.opponent2Speed) * 60000;
+    this.opponent1time = ((this.dict.split(" ").length/this.raceSettings.opponent1Speed)*(60*1000))
+    this.opponent2time = ((this.dict.split(" ").length/this.raceSettings.opponent2Speed)*(60*1000))
 
     this.startGlobalTimer();
+
+    // test
+    // this.endRace();
+    
   }
 
   secondsToTime(time:number):string {
@@ -199,6 +185,7 @@ export class RaceComponent implements AfterViewInit{
       }
 
     }
+    
   }
 
   advancePlayerCar(advancementPercentage: number): void {
@@ -209,10 +196,14 @@ export class RaceComponent implements AfterViewInit{
   }
 
   onReplayRequested(): void {
-    this.dictation.setContent(this.dictContent);
+    this.dictation.setContent(this.dict);
     this.dictation.reset();
+  
     this.globalTime = 0;
+
     this.endscreen.hidePage();
+
     this.startCountdown();
   }
+  
 }
