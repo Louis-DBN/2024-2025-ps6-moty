@@ -17,8 +17,8 @@ function create(settings) {
   if (typeof settings.idPlayer === 'string') {
     settings.idPlayer = Number(settings.idPlayer);
   }
-  if (typeof settings.dictationId === 'string' && settings.dictationId.trim() === '') {
-    settings.dictationId = null;
+  if (settings.dictationContent == '') {
+    settings.dictationContent = null;
   }
   // Un seul Settings par joueur
   if (getByPlayerId(settings.idPlayer)) {
