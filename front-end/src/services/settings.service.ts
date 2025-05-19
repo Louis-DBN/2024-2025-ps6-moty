@@ -12,8 +12,8 @@ export class SettingsService {
   private settingsUrl = serverUrl + '/settings';
   private settingsSubject = new BehaviorSubject<Settings | null>(null);
 
-  private guestSettings: Settings = new Settings();
-  public raceSettings$ = new BehaviorSubject<Settings>(this.guestSettings);
+  private settings: Settings = new Settings();
+  public raceSettings$ = new BehaviorSubject<Settings>(this.settings);
 
   constructor(private http: HttpClient) {}
 
@@ -38,13 +38,6 @@ export class SettingsService {
         console.log('Settings created for player:', settings);
       }
     },
-    error: () => {
-      const defaultSettings = new Settings({ idPlayer: String(playerId) });
-      this.createSettings(defaultSettings).subscribe((created) => {
-        this.settingsSubject.next(created);
-        this.raceSettings$.next(created);
-      });
-    }
   });
   }
 
@@ -59,25 +52,5 @@ export class SettingsService {
     return this.http.post<Settings>(this.settingsUrl, settings, httpOptionsBase).pipe(
       tap((created) => this.settingsSubject.next(created))
     );
-  }
-
-  setGuestSettings(settings: Settings) {
-    this.guestSettings = settings;
-    this.raceSettings$.next(settings);
-    localStorage.setItem('guestSettings', JSON.stringify(settings));
-  }
-
-  loadGuestSettings(): void {
-    const raw = localStorage.getItem('guestSettings');
-    if (raw) {
-      const parsed = new Settings(JSON.parse(raw));
-      this.settingsSubject.next(parsed);
-      this.raceSettings$.next(parsed);
-    }
-  }
-
-  clearGuestSettings(): void {
-    localStorage.removeItem('guestSettings');
-    this.settingsSubject.next(null);
   }
 }
