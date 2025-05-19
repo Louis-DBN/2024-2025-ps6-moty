@@ -2,11 +2,12 @@ import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CustomDictationPickerComponent } from '../custom-dictation-picker/custom-dictation-picker.component';
 import { RandomDictationPickerComponent } from '../random-dictation-picker/random-dictation-picker.component';
+import { DictationSelectorComponent } from 'src/app/dictation-selector/dictation-selector.component';
 
 @Component({
   selector: 'app-dictation-settings',
   standalone: true,
-  imports: [ReactiveFormsModule, CustomDictationPickerComponent, RandomDictationPickerComponent],
+  imports: [ReactiveFormsModule, CustomDictationPickerComponent, RandomDictationPickerComponent, DictationSelectorComponent],
   templateUrl: './dictation-settings.component.html',
   styleUrl: './dictation-settings.component.scss'
 })

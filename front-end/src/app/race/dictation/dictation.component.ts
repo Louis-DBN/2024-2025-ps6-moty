@@ -1,5 +1,5 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, SecurityContext, SimpleChanges, ViewChild} from '@angular/core';
-import { DictationModel } from 'src/models/dictation.model';
+import { Dictation } from 'src/models/dictation.model';
 import {FormsModule} from "@angular/forms";
 import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
 import { RaceService } from 'src/services/race.service';

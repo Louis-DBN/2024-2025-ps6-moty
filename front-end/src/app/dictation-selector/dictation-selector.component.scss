@@ -1,0 +1,48 @@
+div#dictation-screen {
+    position: fixed;
+    // visibility: hidden;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.7);
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+div.dictation-container {
+    position: fixed;
+    top: 17vh;
+    background-color: white;
+    border-radius: 20px;
+    height: 80vh;
+    width: 60vw;
+
+    h1 {
+        text-align: center;
+    }
+
+    div.dictation-list {
+        background-color: rgb(82, 82, 82);
+        border-radius: 20px;
+        overflow-y: scroll;
+
+        width: 90%;
+        margin: auto;
+
+        ul {
+            list-style: none;
+        }
+    }
+
+    
+}
+
+
+
+    
+    

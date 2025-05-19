@@ -2,13 +2,15 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Dictation } from 'src/models/dictation.model';
 import { serverUrl, httpOptionsBase } from '../configs/server.config';
-import { Observable } from 'rxjs';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 
 @Injectable({
   providedIn: 'root'
 })
 export class DictationService {
+  private dictations: Dictation[] = [];
+  public dictations$: BehaviorSubject<Dictation[]> = new BehaviorSubject(this.dictations);
   private dictationUrl = serverUrl + '/dictations';
 
   constructor(private http: HttpClient) {}
@@ -16,6 +18,8 @@ export class DictationService {
   getAllDictations() {
     this.http.get<Dictation[]>(this.dictationUrl).subscribe({
       next: (dictations) => {
+        this.dictations = dictations;
+        this.dictations$.next(this.dictations);
       },
     });
   }
