@@ -21,7 +21,7 @@ export class Settings {
   stopOpponentsOnError: boolean;
   rewriteErrors: boolean;
   stopOpponentOnRewrite: boolean;
-  dictationId?: string;
+  dictationContent?: string;
   idPlayer?: string;
 
   constructor(options: Partial<Settings> = {}) {
@@ -43,7 +43,7 @@ export class Settings {
     this.stopOpponentsOnError = options.stopOpponentsOnError ?? false;
     this.rewriteErrors = options.rewriteErrors ?? false;
     this.stopOpponentOnRewrite = options.stopOpponentOnRewrite ?? false;
-    this.dictationId = options.dictationId ?? '';
+    this.dictationContent = options.dictationContent ?? '';
     this.idPlayer = options.idPlayer ?? '';
   }
 }
