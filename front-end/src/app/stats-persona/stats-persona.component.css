@@ -7,6 +7,119 @@
   --shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
 }
 
+body {
+  background-color: var(--bg-color);
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+  overflow-y: hidden;
+}
+
+.stats-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 1.5rem;
+  margin-top: 4vh;
+  padding: 0 2vw;
+  align-items: flex-start;
+}
+
+.bloc-gauche {
+  width: 30%;
+}
+
+.bloc-droite {
+  width: 70%;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 0.5rem;
+}
+
+.photo {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  object-fit: contain; /* Empêche le rognage */
+  background-color: #fff; /* Évite les bords transparents */
+  border: 3px solid var(--accent);
+  box-shadow: var(--shadow);
+  margin: 0 auto 1rem auto;
+  display: block;
+}
+
+.info p {
+  margin: 0.2rem 0;
+  font-size: 0.9rem;
+  line-height: 1.3;
+}
+
+.tests {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+
+.tests a {
+  background-color: #dbe8ff;
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 0.9rem;
+  color: var(--text-dark);
+  box-shadow: var(--shadow);
+  transition: transform 0.2s ease;
+}
+
+.tests a:hover {
+  transform: translateY(-2px);
+}
+
+.global-stats {
+  background-color: var(--card-bg);
+  padding: 1rem;
+  border-radius: 8px;
+  box-shadow: var(--shadow);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.global-stats h3 {
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+}
+
+ul {
+  padding-left: 1.2rem;
+  margin-top: 0.4rem;
+}
+
+ul li {
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+}
+
+.graphes-horizontaux {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.graph-container {
+  flex: 1;
+  background: #fff;
+  padding: 0.5rem;
+  border-radius: 10px;
+  box-shadow: var(--shadow);
+}
+
+canvas {
+  height: 140px !important;
+  width: 100% !important;
+}
+
 .btn-retour {
   position: sticky;
   top: 14vh;
@@ -16,121 +129,18 @@
   padding: 8px 12px;
   border-radius: 5px;
   cursor: pointer;
+  font-size: 0.9rem;
 }
+
 .btn-retour:hover {
   transform: translateY(-2px);
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
   transition: all 0.2s ease;
 }
 
-.main-personna {
-  padding: 0 5rem;
-  margin-top: 5rem;
-}
-
-/* Header */
-.header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.photo {
-  width: 120px;
-  height: 120px;
-  border-radius: 50%;
-  object-fit: cover;
-  box-shadow: var(--shadow);
-  border: 3px solid var(--accent);
-  margin-bottom: 1rem;
-}
-
-.info {
-  text-align: center;
-  line-height: 1.5;
-}
-
-/* Dictées */
-.tests {
-  margin-top: 2rem;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 1rem;
-}
-
-.tests a {
-  display: inline-block;
-  padding: 0.7rem 1.2rem;
-  background-color: #dbe8ff;
-  color: var(--text-dark);
-  border-radius: 6px;
-  text-decoration: none;
-  font-weight: 500;
-  box-shadow: var(--shadow);
-  transition: transform 0.3s ease, background-color 0.3s ease;
-}
-.tests a:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
-}
-
-/* Statistiques */
-.global-stats {
-  margin-top: 3rem;
-  padding: 1.5rem;
-  background-color: var(--card-bg);
-  border-radius: 10px;
-  box-shadow: var(--shadow);
-  animation: fadeInUp 0.6s ease-out forwards;
-  opacity: 0;
-  transform: translateY(10px);
-  animation-delay: 0.3s;
-}
-.global-stats h2 {
-  margin-bottom: 1rem;
-  font-size: 1.4rem;
-  color: var(--accent);
-}
-.global-stats p {
-  margin: 0.4rem 0;
-  font-size: 1rem;
-}
-ul {
-  margin-top: 0.5rem;
-  padding-left: 1.5rem;
-}
-ul li {
-  margin-bottom: 0.3rem;
-}
-
-/* GRAPHS */
-.graph-container {
-  max-width: 650px;
-  width: 100%;
-  margin: 2rem auto;
-  background: #ffffff;
-  padding: 1rem 1.5rem;
-  border-radius: 12px;
-  box-shadow: var(--shadow);
-}
-.graph-container h3 {
-  margin-bottom: 1rem;
-  font-size: 1.3rem;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-canvas {
-  width: 100% !important;
-  height: 280px !important;
-}
-
-/* Animation */
-@keyframes fadeInUp {
-  to {
-    opacity: 1;
-    transform: translateY(0);
+/* Zoom-out doux pour grands écrans */
+@media (min-height: 800px) {
+  body {
+    zoom: 0.87;
   }
 }

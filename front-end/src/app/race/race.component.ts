@@ -11,6 +11,7 @@ import { StartCountdownComponent } from './start-countdown/start-countdown.compo
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
+import { DictationStatsService } from 'src/services/dictation-stats.service';
 
 @Component({
   selector: 'app-race',
@@ -55,9 +56,11 @@ export class RaceComponent implements AfterViewInit{
   // }
 
 
-  constructor(private raceService: RaceService, private cdr: ChangeDetectorRef) {
-    //this.dict  = //new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
-  }
+  constructor(
+    private raceService: RaceService,
+    private cdr: ChangeDetectorRef,
+    private dictationStatsService: DictationStatsService 
+  ) {}
 
   ngOnInit(): void {
     this.raceService.raceSettings$.subscribe((settings: Race) => {
@@ -152,6 +155,24 @@ export class RaceComponent implements AfterViewInit{
 
   endRace() {
     this.pauseGlobalTimer();
+    // ENREGISTRER LA STATISTIQUE
+    const stat = {
+      userId: 'clemence10',
+      dicteeId: this.raceSettings.dictationId || 'd1',
+      nom: this.raceSettings.dictationTitle || 'Dictée test',
+      date: new Date().toISOString().slice(0, 10),
+      difficulte: this.raceSettings.difficulty || 'Moyen',
+      tempsReel: this.globalTime,
+      tempsParfait: this.opponent1time,
+      erreurs: this.dictation.getErrorCount(),       
+      motsDifficiles: this.dictation.getWrongWords() 
+    };
+    
+
+this.dictationStatsService.saveDictationStats(stat).subscribe(() => {
+  console.log('✅ Stat enregistrée dans le back-end !');
+});
+
 
     if (!this.opponenentsEnabled) {
       this.endscreen.displayPageSolo(this.secondsToTime(this.globalTime), this.racetrack.getPlayerColor());
@@ -205,6 +226,8 @@ export class RaceComponent implements AfterViewInit{
     this.endscreen.hidePage();
 
     this.startCountdown();
+    
+
   }
   
 }

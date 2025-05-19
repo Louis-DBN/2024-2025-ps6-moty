@@ -2,6 +2,26 @@ import { Vehicles } from "src/global/vehicles_enum";
 import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
 
+export interface Race {
+  dictationId: string;
+  dictationTitle: string;
+  difficulty: string;
+  dictationContent: string;
+
+  vehicleColor: VehiclesColors;
+  enableOpponents: boolean;
+  stopOnError: boolean;
+  enableTextFollow: boolean;
+
+  fontSize: number;
+  fontSpace: number;
+  wordSpace: number;
+  lineSpace: number;
+  fontFamily: FontFamilies;
+
+  opponent1Speed: number;
+  opponent2Speed: number;
+}
 export class Race {
     fontSize: number;
     fontSpace: number;
@@ -43,4 +63,8 @@ export class Race {
       this.dictationContent = options.dictationContent ?? "No dictation";
     }
   }
+    
+    
+      
+
   
