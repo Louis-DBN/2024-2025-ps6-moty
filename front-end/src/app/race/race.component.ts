@@ -13,33 +13,37 @@ import { DictationComponent } from "./dictation/dictation.component";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
 import { StartCountdownComponent } from './start-countdown/start-countdown.component';
 import { EndScreenComponent } from './end-screen/end-screen.component';
-
-import { SettingsService } from 'src/services/settings.service';
-import { Settings } from 'src/models/settings.model';
-import { DictationService } from 'src/services/dictation.service';
-import { Dictation } from 'src/models/dictation.model';
+import { TimeInterval } from 'rxjs';
+import { RacetrackComponent } from './racetrack/racetrack.component';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [
-    CarComponent,
-    RoadComponent,
-    ConcurrentComponent,
-    DictationComponent,
-    MotyHeaderComponent,
-    StartCountdownComponent,
-    EndScreenComponent
-  ],
+  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
-export class RaceComponent implements OnInit, AfterViewInit {
-  @ViewChild("countdown") countdown!: StartCountdownComponent;
-  @ViewChild("endscreen") endscreen!: EndScreenComponent;
-  @ViewChild("player") concurrentPlayer!: ConcurrentComponent;
-  @ViewChild("opponent1") opponent1!: ConcurrentComponent;
-  @ViewChild("opponent2") opponent2!: ConcurrentComponent;
+export class RaceComponent implements AfterViewInit{
+  dict!:string
+
+  @ViewChild("countdown") countdown !: StartCountdownComponent;
+  @ViewChild("endscreen") endscreen !: EndScreenComponent;
+
+  @ViewChild("racetrack") racetrack!: RacetrackComponent;
+
+  // @ViewChild("player") concurrentPlayer!: ConcurrentComponent;
+  // @ViewChild("opponent1") opponent1!: ConcurrentComponent;
+  // @ViewChild("opponent2") opponent2!: ConcurrentComponent;
+
+  opponenentsEnabled !: boolean;
+
+  globalTime:number = 0;
+  globalTimeInterval:number = 100
+  interval!:any;
+
+  opponent1time!:number;
+  opponent2time!:number;
+
   @ViewChild("dictation") dictation!: DictationComponent;
 
   dictContent: string = '';
@@ -79,16 +83,20 @@ export class RaceComponent implements OnInit, AfterViewInit {
   }
 
   ngAfterViewInit(): void {
-    if (this.raceSettings) {
-      this.concurrentPlayer.color = this.raceSettings.vehicleColor;
-    }
-  }
+    console.log(this.raceSettings.dictationContent);
+    this.dict = this.raceSettings.dictationContent;
+    this.dictation.setContent(this.dict);
+    this.cdr.detectChanges();
 
-  setupDictation(): void {
-    if (!this.raceSettings || !this.dictContent) return;
+    this.opponenentsEnabled = this.raceSettings.enableOpponents;
+    this.racetrack.enableOpponents(this.opponenentsEnabled);
+
+    this.racetrack.changePlayerColor(this.raceSettings.vehicleColor);
 
     this.dictation.setStopOnError(this.raceSettings.stopOnError);
+
     this.dictation.enableTextFollow(this.raceSettings.enableTextFollow);
+
     this.dictation.setFontStyle(
       this.raceSettings.fontSize,
       this.raceSettings.fontSpace,
@@ -108,12 +116,22 @@ export class RaceComponent implements OnInit, AfterViewInit {
     this.interval = setInterval(() => {
       this.globalTime += this.globalTimeInterval;
 
-      const opponent1adv = (this.globalTime / this.opponent1time) * 100;
-      if (opponent1adv < 100) this.opponent1.advanceCar(opponent1adv);
+      if (this.opponenentsEnabled) {
+        let opponent1advancement = (this.globalTime / this.opponent1time) * 100
 
-      const opponent2adv = (this.globalTime / this.opponent2time) * 100;
-      if (opponent2adv < 100) this.opponent2.advanceCar(opponent2adv);
-    }, this.globalTimeInterval);
+        if (opponent1advancement < 100) {
+          this.racetrack.advanceOpponent1Car(opponent1advancement);
+        }
+
+        let opponent2advancement = (this.globalTime / this.opponent2time) * 100
+
+        if (opponent2advancement < 100) {
+          this.racetrack.advanceOpponent2Car(opponent2advancement);
+        }
+      }
+
+      
+    },this.globalTimeInterval)
   }
 
   pauseGlobalTimer() {
@@ -130,18 +148,15 @@ export class RaceComponent implements OnInit, AfterViewInit {
     this.startGlobalTimer();
   }
 
-  secondsToTime(time: number): string {
-    return (
-      Math.floor(time / 60000) + ":" +
-      ("00" + Math.floor((time / 1000) % 60)).slice(-2) + "." +
-      ("000" + (time % 1000)).slice(-3)
-    );
+  secondsToTime(time:number):string {
+    return Math.floor(time/(60*1000)) + ":" + ("00" + Math.floor(time/1000)%60).slice(-2) + "." + ("000" + time%(1000)).slice(-3);
   }
-
-  getPlayerPosition(): string {
-    if (this.globalTime < this.opponent1time && this.globalTime < this.opponent2time) {
+  
+  getPlayerPosition():string {
+    console.log(this.secondsToTime(this.globalTime), this.secondsToTime(this.opponent1time), this.secondsToTime(this.opponent2time));
+    if (this.globalTime <= this.opponent1time && this.globalTime <= this.opponent2time) {
       return "Premier";
-    } else if (this.globalTime < this.opponent1time || this.globalTime < this.opponent2time) {
+    } else if (this.globalTime <= this.opponent1time || this.globalTime <= this.opponent2time) {
       return "Deuxième";
     } else {
       return "Troisième";
@@ -150,23 +165,44 @@ export class RaceComponent implements OnInit, AfterViewInit {
 
   endRace() {
     this.pauseGlobalTimer();
-    const position = this.getPlayerPosition();
 
-    const playerColor = this.concurrentPlayer.color;
-    const o1 = this.opponent1.color;
-    const o2 = this.opponent2.color;
+    if (!this.opponenentsEnabled) {
+      this.endscreen.displayPageSolo(this.secondsToTime(this.globalTime), this.racetrack.getPlayerColor());
+      return;
+    }
 
-    if (position === "Premier") {
-      this.endscreen.displayPage(this.secondsToTime(this.globalTime), position, playerColor, o1, o2);
-    } else if (position === "Deuxième") {
-      this.endscreen.displayPage(this.secondsToTime(this.globalTime), position, o1, playerColor, o2);
+    let tempArray = [];
+
+    let position = this.getPlayerPosition();
+    if (position == "Premier") {
+
+      if (this.opponent1time <= this.opponent2time) {
+        this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent1Color(), this.racetrack.getOpponent2Color());
+      } else {
+        this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent2Color(), this.racetrack.getOpponent1Color());
+      }
+      
+    } else if (position == "Deuxième") {
+
+      if (this.opponent1time <= this.opponent2time) {
+        this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent1Color(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent2Color());
+      } else {
+        this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent2Color(), this.racetrack.getPlayerColor(), this.racetrack.getOpponent1Color());
+      }
+      
     } else {
-      this.endscreen.displayPage(this.secondsToTime(this.globalTime), position, o1, o2, playerColor);
+      
+      if (this.opponent1time <= this.opponent2time) {
+        this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent1Color(), this.racetrack.getOpponent2Color(), this.racetrack.getPlayerColor());
+      } else {
+        this.endscreen.displayPage(this.secondsToTime(this.globalTime), this.getPlayerPosition(), this.racetrack.getOpponent2Color(), this.racetrack.getOpponent1Color(), this.racetrack.getPlayerColor());
+      }
+
     }
   }
 
   advancePlayerCar(advancementPercentage: number): void {
-    this.concurrentPlayer.advanceCar(advancementPercentage);
+    this.racetrack.advancePlayerCar(advancementPercentage);
     if (advancementPercentage >= 100) {
       this.endRace();
     }
