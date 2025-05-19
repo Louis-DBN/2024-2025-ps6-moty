@@ -1,5 +1,5 @@
 export enum Vehicles {
-    Car,
-    Boat,
-    Plane
+    Car = "Car",
+    Boat = "Boat",
+    Plane = "Plane"
   }

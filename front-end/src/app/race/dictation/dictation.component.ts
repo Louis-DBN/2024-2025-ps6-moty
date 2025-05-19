@@ -2,8 +2,8 @@ import {AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, Secur
 import { Dictation } from 'src/models/dictation.model';
 import {FormsModule} from "@angular/forms";
 import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
-import { RaceService } from 'src/services/race.service';
-import { Race } from 'src/models/race.model';
+import { SettingsService } from 'src/services/settings.service';
+import { Settings } from 'src/models/settings.model';
 
 @Component({
   selector: 'app-dictation',
