@@ -1,9 +1,6 @@
-export class DictationModel {
-  text: string;
-  advancementPercentage: number;
-
-  constructor(text: string) {
-    this.text = text;
-    this.advancementPercentage = 0;
-  }
+export interface Dictation {
+  id: string;
+  // difficulty: "aucune" | "ponctuation" | "accents" | "caractères spéciaux" | "mots compliqués";
+  title: string;
+  content: string;
 }
