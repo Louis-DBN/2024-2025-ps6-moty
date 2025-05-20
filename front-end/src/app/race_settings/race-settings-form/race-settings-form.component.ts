@@ -14,6 +14,8 @@ import { FontFamilies } from "src/global/font_families_enum";
 import { Router } from '@angular/router';
 import { EntrySettingsComponent } from '../settings_components/entry_settings/entry-settings/entry-settings.component';
 import { VehicleSettingsComponent } from '../settings_components/vehicle_settings/vehicle-settings/vehicle-settings.component';
+import { DictationService } from 'src/services/dictation.service';
+import { Dictation } from 'src/models/dictation.model';
 
 @Component({
   selector: 'app-race-settings-form',
@@ -26,10 +28,11 @@ import { VehicleSettingsComponent } from '../settings_components/vehicle_setting
 export class RaceSettingsFormComponent implements OnInit {
 
   private formBuilder = inject(FormBuilder);
-  private router = inject(Router);
+  //private router = inject(Router);
 
   stopOnError:boolean = false;
   rewriteErrors:boolean = false;
+  dictations!:Dictation[]
 
   raceSettingsForm = this.formBuilder.group({    
     fontSize: [30],
@@ -54,13 +57,26 @@ export class RaceSettingsFormComponent implements OnInit {
 
   
 
-  constructor(private raceService: RaceService) {}
+  constructor(
+    private raceService: RaceService,
+    private dictationService: DictationService,
+    private router: Router
+  ) {}
+
 
   ngOnInit(): void {
     // If the service has stored settings, patch the form with them
     this.raceService.raceSettings$.subscribe((settings: Race) => {
       this.raceSettingsForm.patchValue(settings);
     });
+
+    this.dictationService.retrieveDictations();
+
+    this.dictationService.dictations$.subscribe(dictations => {
+      this.dictations = dictations;
+      
+    });
+    console.log("dictations from settings : " + this.dictations);
     //console.log('Race settings updated:', this.raceSettingsForm.value);
     // this.raceService.updateSettings(<Race>this.raceSettingsForm.value);
   }

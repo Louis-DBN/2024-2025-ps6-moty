@@ -14,6 +14,10 @@ div.dictation-slot {
         width: 60%;
     }
 
+    textarea{
+      resize: none;
+    }
+
     input[type="button"].delete {
         border-radius: 5px;
 
@@ -45,4 +49,6 @@ div.dictation-slot {
   .delete:hover {
     background-color: #820c18;
   }
+
+  
 }

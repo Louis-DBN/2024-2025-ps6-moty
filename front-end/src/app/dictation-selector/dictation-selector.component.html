@@ -9,7 +9,7 @@
                 <li>
                     <app-dictation-slot [id]="'2'" [title]="'test2'" [content]="'testtext2'"/>
                 </li>
-                <li *ngFor="let d of dictations" class="player-item">
+                <li *ngFor="let d of dictations">
                     <app-dictation-slot [id]="d.id" [title]="d.title" [content]="d.content"/>
                 </li>
             </ul>

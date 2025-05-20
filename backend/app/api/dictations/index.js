@@ -5,6 +5,7 @@ const manager = require('./manager');
 
 router.get('/', (req, res, next) => {
   try {
+    //res.status(200).json(manager.getAll());
     res.json(manager.getAll());
   } catch (err) {
     manageAllErrors(res, err);

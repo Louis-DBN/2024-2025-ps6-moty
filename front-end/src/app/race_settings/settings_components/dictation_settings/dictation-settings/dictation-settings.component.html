@@ -4,13 +4,12 @@
         <app-custom-dictation-picker (newDictation)="updateCurrentDictation($event)"/>
     </div>
 
-    <!-- <app-dictation-selector/> -->
+    <app-dictation-selector [dictations]="dictations"/>
     
 
     <fieldset>
         <legend>Dictée sélectionée</legend>
         <p>Titre : {{currentDictationTitle}}</p>
-        <p>Thème : {{currentDictationTheme}}</p>
         <textarea readonly>{{currentDictationContent}}</textarea>
     </fieldset>
 </div>

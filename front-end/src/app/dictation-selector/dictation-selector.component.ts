@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { Dictation } from 'src/models/dictation.model';
 import { DictationService } from 'src/services/dictation.service';
@@ -12,17 +12,19 @@ import { CommonModule, NgFor } from '@angular/common';
   templateUrl: './dictation-selector.component.html',
   styleUrl: './dictation-selector.component.scss'
 })
-export class DictationSelectorComponent {
+export class DictationSelectorComponent implements OnInit{
+  @Input()
   dictations:Dictation[] = [];
 
-  constructor(
-      private dictationService: DictationService,
-      private router: Router
-    ) {}
+  // constructor(
+  //     private dictationService: DictationService,
+  //     private router: Router
+  //   ) {}
 
   ngOnInit(): void {
-    this.dictationService.dictations$.subscribe(dictations => {
-      this.dictations = dictations;
-    });
+    // this.dictationService.dictations$.subscribe(dictations => {
+    //   this.dictations = dictations;
+    // });
+    console.log("dictations : " + this.dictations);
   }
 }

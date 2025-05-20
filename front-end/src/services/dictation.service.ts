@@ -11,11 +11,12 @@ import { BehaviorSubject, Observable } from 'rxjs';
 export class DictationService {
   private dictations: Dictation[] = [];
   public dictations$: BehaviorSubject<Dictation[]> = new BehaviorSubject(this.dictations);
+
   private dictationUrl = serverUrl + '/dictations';
 
   constructor(private http: HttpClient) {}
 
-  getAllDictations() {
+  retrieveDictations() {
     this.http.get<Dictation[]>(this.dictationUrl).subscribe({
       next: (dictations) => {
         this.dictations = dictations;
@@ -32,13 +33,20 @@ export class DictationService {
   createDictation(Dictation: Omit<Dictation, 'id'>) {
     this.http.post<Dictation>(this.dictationUrl, Dictation, httpOptionsBase).subscribe({
       next: (newDictation) => {
+        this.dictations.push(newDictation);
+        this.dictations$.next(this.dictations);
       },
     });
   }
 
-  updateDictation(id: string, Dictation: Dictation) {
-    this.http.put<Dictation>(`${this.dictationUrl}/${id}`, Dictation, httpOptionsBase).subscribe({
+  updateDictation(id: string, updatedDictation: Dictation) {
+    this.http.put<Dictation>(`${this.dictationUrl}/${id}`, updatedDictation, httpOptionsBase).subscribe({
       next: (updatedDictation) => {
+        const index = this.dictations.findIndex(d => d.id === id);
+        if (index > -1) {
+          this.dictations[index] = updatedDictation;
+          this.dictations$.next(this.dictations);
+        }
       },
     });
   }
@@ -46,6 +54,8 @@ export class DictationService {
   deleteDictation(id: string) {
     this.http.delete<void>(`${this.dictationUrl}/${id}`, httpOptionsBase).subscribe({
       next: () => {
+        this.dictations = this.dictations.filter(d => d.id !== id);
+        this.dictations$.next(this.dictations);
       },
     });
   }

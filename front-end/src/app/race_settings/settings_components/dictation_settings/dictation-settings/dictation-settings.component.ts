@@ -3,6 +3,7 @@ import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CustomDictationPickerComponent } from '../custom-dictation-picker/custom-dictation-picker.component';
 import { RandomDictationPickerComponent } from '../random-dictation-picker/random-dictation-picker.component';
 import { DictationSelectorComponent } from 'src/app/dictation-selector/dictation-selector.component';
+import { Dictation } from 'src/models/dictation.model';
 
 @Component({
   selector: 'app-dictation-settings',
@@ -18,8 +19,10 @@ export class DictationSettingsComponent{
     @Input() 
     public form!: FormGroup;
 
+    @Input()
+    dictations:Dictation[] = [];
+
     currentDictationTitle:string="Aucun"
-    currentDictationTheme:string="Aucun"
     currentDictationContent:string="Aucune Dictée Sélectionnée";
 
     updateCurrentDictation(dictation:string) {
