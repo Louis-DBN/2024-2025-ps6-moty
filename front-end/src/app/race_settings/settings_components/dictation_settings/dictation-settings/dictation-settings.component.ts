@@ -82,13 +82,32 @@ export class DictationSettingsComponent implements OnInit{
       }
     }
 
-    createDictation() {
+    updateDictationObject() {
       this.dictation.title = this.currentDictationTitle;
       this.dictation.content = this.currentDictationContent;
-      this.dictationService.createDictation(this.dictation);
+    }
 
-      //this.currentDictation = this.dictation;
+    createDictation() {
+      this.updateDictationObject();
+
+      this.dictationService.createDictation(this.dictation).subscribe({
+        next: (newDictation) => {
+          this.currentDictation = newDictation;
+          // optionally update the UI or form
+        }
+      });
 
       this.dictation = this.emptyDictation();
+    }
+
+    editDictation() {
+      if (this.currentDictation == undefined) {
+        console.error("NO DICTATION TO EDIT");
+      } else {
+        this.currentDictation.title = this.currentDictationTitle;
+        this.currentDictation.content = this.currentDictationContent;
+        this.dictationService.updateDictation(this.currentDictation.id, this.currentDictation);
+      }
+      
     }
 }

@@ -2,7 +2,7 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Dictation } from 'src/models/dictation.model';
 import { serverUrl, httpOptionsBase } from '../configs/server.config';
-import { BehaviorSubject, Observable } from 'rxjs';
+import { BehaviorSubject, Observable, tap } from 'rxjs';
 
 
 @Injectable({
@@ -30,14 +30,14 @@ export class DictationService {
   }
 
 
-  createDictation(Dictation: Omit<Dictation, 'id'>) {
-    this.http.post<Dictation>(this.dictationUrl, Dictation, httpOptionsBase).subscribe({
-      next: (newDictation) => {
-        this.dictations.push(newDictation);
-        this.dictations$.next(this.dictations);
-      },
-    });
-  }
+  createDictation(dictation: Omit<Dictation, 'id'>): Observable<Dictation> {
+  return this.http.post<Dictation>(this.dictationUrl, dictation, httpOptionsBase).pipe(
+    tap(newDictation => {
+      this.dictations.push(newDictation);
+      this.dictations$.next(this.dictations);
+    })
+  );
+}
 
   updateDictation(id: string, updatedDictation: Dictation) {
     this.http.put<Dictation>(`${this.dictationUrl}/${id}`, updatedDictation, httpOptionsBase).subscribe({

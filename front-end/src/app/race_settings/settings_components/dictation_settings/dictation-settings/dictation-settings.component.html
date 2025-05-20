@@ -32,6 +32,6 @@
         <!-- <app-random-dictation-picker (newRandomDictation)="updateCurrentDictation($event)"/>
         <app-custom-dictation-picker (newDictation)="updateCurrentDictation($event)"/> -->
         <input class="create" (click)="createDictation()" type="button" value="Enregistrer la recopie" />
-        <input class="edit" (click)="chooseDictation()" type="button" value="Enregistrer les modifications" />
+        <input class="edit" (click)="editDictation()" type="button" value="Enregistrer les modifications" [disabled]="this.currentDictation == undefined"/>
     </div>
 </div>
