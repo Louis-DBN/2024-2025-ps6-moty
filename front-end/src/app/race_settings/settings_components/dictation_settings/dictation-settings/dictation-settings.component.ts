@@ -22,6 +22,8 @@ export class DictationSettingsComponent{
     @Input()
     dictations:Dictation[] = [];
 
+    currentDictation?:Dictation;
+
     @ViewChild("dictationsPopup") dictationsPopup !: DictationSelectorComponent
 
     currentDictationTitle:string="Aucun"
@@ -36,8 +38,15 @@ export class DictationSettingsComponent{
       this.dictationsPopup.displayPage();
     }
 
-    updateCurrentDictation(dictation:string) {
-      this.form.get(this.control)?.setValue(dictation);
-      this.currentDictationContent = dictation;
+    // updateCurrentDictation(dictation:string) {
+    //   this.form.get(this.control)?.setValue(dictation);
+    //   this.currentDictationContent = dictation;
+    // }
+
+    updateDictation(d:Dictation) {
+      this.currentDictation = d;
+      this.form.get(this.control)?.setValue(d.content);
+      this.currentDictationTitle = d.title
+      this.currentDictationContent = d.content;
     }
 }

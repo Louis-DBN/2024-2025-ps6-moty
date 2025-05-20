@@ -1,4 +1,4 @@
-import { Component, Input } from '@angular/core';
+import { Component, EventEmitter, Input, Output } from '@angular/core';
 
 @Component({
   selector: 'app-dictation-slot',
@@ -8,6 +8,8 @@ import { Component, Input } from '@angular/core';
   styleUrl: './dictation-slot.component.scss'
 })
 export class DictationSlotComponent {
+  @Output() dictationSelected: EventEmitter<any> = new EventEmitter();
+
   @Input()
   id!:string;
 
@@ -16,4 +18,12 @@ export class DictationSlotComponent {
 
   @Input()
   content!:string;
+
+  getDictation() {
+    this.dictationSelected.emit();
+  }
+
+  deleteDictation() {
+
+  }
 }

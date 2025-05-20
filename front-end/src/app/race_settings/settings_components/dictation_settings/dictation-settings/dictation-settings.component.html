@@ -7,7 +7,7 @@
         <input class="choose" (click)="chooseDictation()" type="button" value="Choisir une dictée parmis la liste" />
     </div>
 
-    <app-dictation-selector [dictations]="dictations" #dictationsPopup/>
+    <app-dictation-selector [dictations]="dictations" #dictationsPopup (dictationSelected)="updateDictation($event)"/>
     
 
     <fieldset>

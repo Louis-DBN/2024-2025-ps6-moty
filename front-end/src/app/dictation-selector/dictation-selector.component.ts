@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { Router } from '@angular/router';
 import { Dictation } from 'src/models/dictation.model';
 import { DictationService } from 'src/services/dictation.service';
@@ -34,6 +34,9 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
 export class DictationSelectorComponent implements OnInit{
   @Input()
   dictations:Dictation[] = [];
+
+  @Output() dictationSelected: EventEmitter<Dictation> = new EventEmitter();
+
   state: 'hidden' | 'visible' = 'hidden';
 
   // constructor(
@@ -44,9 +47,21 @@ export class DictationSelectorComponent implements OnInit{
   displayPage() {
     this.state = 'visible';
   }
+  
 
   hidePage() {
     this.state = 'hidden';
+  }
+
+  getSelectedDictation(d:Dictation) {
+    // for (let d of this.dictations) {
+    //   if (id == d.id) {
+    //     this.dictationSelected.emit(d);
+    //   }
+    // }
+    // console.error("NO DICTATION FOUND FOR ID");
+    this.dictationSelected.emit(d);
+    this.hidePage();
   }
 
   ngOnInit(): void {

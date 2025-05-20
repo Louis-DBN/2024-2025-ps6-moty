@@ -4,14 +4,8 @@
         <input class="close" type="button" value="X" (click)="hidePage()"/>
         <div class="dictation-list">
             <ul>
-                <li>
-                    <app-dictation-slot [id]="'1'" [title]="'test'" [content]="'testtext'"/>
-                </li>
-                <li>
-                    <app-dictation-slot [id]="'2'" [title]="'test2'" [content]="'testtext2'"/>
-                </li>
                 <li *ngFor="let d of dictations">
-                    <app-dictation-slot [id]="d.id" [title]="d.title" [content]="d.content"/>
+                    <app-dictation-slot [id]="d.id" [title]="d.title" [content]="d.content" (dictationSelected)="getSelectedDictation(d)"/>
                 </li>
             </ul>
         </div>
