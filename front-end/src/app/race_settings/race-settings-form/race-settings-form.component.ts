@@ -32,7 +32,7 @@ export class RaceSettingsFormComponent implements OnInit {
 
   stopOnError:boolean = false;
   rewriteErrors:boolean = false;
-  dictations!:Dictation[]
+  // dictations!:Dictation[]
 
   raceSettingsForm = this.formBuilder.group({    
     fontSize: [30],
@@ -59,7 +59,7 @@ export class RaceSettingsFormComponent implements OnInit {
 
   constructor(
     private raceService: RaceService,
-    private dictationService: DictationService,
+    // private dictationService: DictationService,
     private router: Router
   ) {}
 
@@ -70,13 +70,13 @@ export class RaceSettingsFormComponent implements OnInit {
       this.raceSettingsForm.patchValue(settings);
     });
 
-    this.dictationService.retrieveDictations();
+    // this.dictationService.retrieveDictations();
 
-    this.dictationService.dictations$.subscribe(dictations => {
-      this.dictations = dictations;
+    // this.dictationService.dictations$.subscribe(dictations => {
+    //   this.dictations = dictations;
       
-    });
-    console.log("dictations from settings : " + this.dictations);
+    // });
+    // console.log("dictations from settings : " + this.dictations);
     //console.log('Race settings updated:', this.raceSettingsForm.value);
     // this.raceService.updateSettings(<Race>this.raceSettingsForm.value);
   }

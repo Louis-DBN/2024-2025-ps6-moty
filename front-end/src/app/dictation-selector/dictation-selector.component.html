@@ -5,7 +5,7 @@
         <div class="dictation-list">
             <ul>
                 <li *ngFor="let d of dictations">
-                    <app-dictation-slot [id]="d.id" [title]="d.title" [content]="d.content" (dictationSelected)="getSelectedDictation(d)"/>
+                    <app-dictation-slot [id]="d.id" [title]="d.title" [content]="d.content" (dictationSelected)="getSelectedDictation(d)" (dictationDeleted)="deleteDictation(d)"/>
                 </li>
             </ul>
         </div>

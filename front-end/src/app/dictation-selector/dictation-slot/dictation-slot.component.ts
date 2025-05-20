@@ -9,6 +9,7 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 })
 export class DictationSlotComponent {
   @Output() dictationSelected: EventEmitter<any> = new EventEmitter();
+  @Output() dictationDeleted: EventEmitter<any> = new EventEmitter();
 
   @Input()
   id!:string;
@@ -24,6 +25,6 @@ export class DictationSlotComponent {
   }
 
   deleteDictation() {
-
+    this.dictationDeleted.emit();
   }
 }

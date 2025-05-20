@@ -36,6 +36,7 @@ export class DictationSelectorComponent implements OnInit{
   dictations:Dictation[] = [];
 
   @Output() dictationSelected: EventEmitter<Dictation> = new EventEmitter();
+  @Output() dictationDeleted: EventEmitter<Dictation> = new EventEmitter();
 
   state: 'hidden' | 'visible' = 'hidden';
 
@@ -62,6 +63,10 @@ export class DictationSelectorComponent implements OnInit{
     // console.error("NO DICTATION FOUND FOR ID");
     this.dictationSelected.emit(d);
     this.hidePage();
+  }
+
+  deleteDictation(d:Dictation) {
+    this.dictationDeleted.emit(d);
   }
 
   ngOnInit(): void {
