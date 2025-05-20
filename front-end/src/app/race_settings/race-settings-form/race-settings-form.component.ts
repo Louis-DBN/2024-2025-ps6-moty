@@ -6,8 +6,6 @@ import { OpponentSettingsComponent } from '../settings_components/opponent_setti
 import { ErrorSettingsComponent } from '../settings_components/error_settings/error-settings/error-settings.component';
 import { DictationSettingsComponent } from '../settings_components/dictation_settings/dictation-settings/dictation-settings.component';
 import { MotyHeaderComponent } from 'src/app/header/moty-header/moty-header.component';
-import { RaceService } from 'src/services/race.service';
-import { Race } from 'src/models/race.model';
 import { Vehicles } from 'src/global/vehicles_enum';
 import { VehiclesColors } from "src/global/vehicle_colors_enum";
 import { FontFamilies } from "src/global/font_families_enum";
@@ -16,6 +14,8 @@ import { EntrySettingsComponent } from '../settings_components/entry_settings/en
 import { VehicleSettingsComponent } from '../settings_components/vehicle_settings/vehicle-settings/vehicle-settings.component';
 import { DictationService } from 'src/services/dictation.service';
 import { Dictation } from 'src/models/dictation.model';
+import {SettingsService} from "../../../services/settings.service";
+import {Settings} from "../../../models/settings.model";
 
 @Component({
   selector: 'app-race-settings-form',
@@ -28,13 +28,13 @@ import { Dictation } from 'src/models/dictation.model';
 export class RaceSettingsFormComponent implements OnInit {
 
   private formBuilder = inject(FormBuilder);
-  //private router = inject(Router);
+  private router = inject(Router);
 
   stopOnError:boolean = false;
   rewriteErrors:boolean = false;
   // dictations!:Dictation[]
 
-  raceSettingsForm = this.formBuilder.group({    
+  raceSettingsForm = this.formBuilder.group({
     fontSize: [30],
     fontSpace:[1],
     wordSpace:[1],
@@ -55,36 +55,23 @@ export class RaceSettingsFormComponent implements OnInit {
     dictationContent:[""]
   });
 
-  
 
-  constructor(
-    private raceService: RaceService,
-    // private dictationService: DictationService,
-    private router: Router
-  ) {}
 
+  constructor(private settingService: SettingsService) {}
 
   ngOnInit(): void {
     // If the service has stored settings, patch the form with them
-    this.raceService.raceSettings$.subscribe((settings: Race) => {
+    this.settingService.raceSettings$.subscribe((settings: Settings) => {
       this.raceSettingsForm.patchValue(settings);
     });
-
-    // this.dictationService.retrieveDictations();
-
-    // this.dictationService.dictations$.subscribe(dictations => {
-    //   this.dictations = dictations;
-      
-    // });
-    // console.log("dictations from settings : " + this.dictations);
-    //console.log('Race settings updated:', this.raceSettingsForm.value);
-    // this.raceService.updateSettings(<Race>this.raceSettingsForm.value);
   }
-  
-  
-  onSubmit() {     
-    console.warn(this.raceSettingsForm.value);  
 
+
+  onSubmit() {
+    console.warn(this.raceSettingsForm.value);
+
+    console.log('Race settings updated:', this.raceSettingsForm.value);
+    this.settingService.updateSettings(<Settings>this.raceSettingsForm.value);
     this.router.navigate(['/race']);
   }
 }
