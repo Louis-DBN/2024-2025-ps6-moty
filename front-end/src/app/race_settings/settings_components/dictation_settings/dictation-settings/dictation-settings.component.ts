@@ -1,16 +1,17 @@
 import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { FormGroup, NgModel, ReactiveFormsModule } from '@angular/forms';
 import { CustomDictationPickerComponent } from '../custom-dictation-picker/custom-dictation-picker.component';
 import { RandomDictationPickerComponent } from '../random-dictation-picker/random-dictation-picker.component';
 import { DictationSelectorComponent } from 'src/app/dictation-selector/dictation-selector.component';
 import { Dictation } from 'src/models/dictation.model';
 import { Router } from '@angular/router';
 import { DictationService } from 'src/services/dictation.service';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-dictation-settings',
   standalone: true,
-  imports: [ReactiveFormsModule, CustomDictationPickerComponent, RandomDictationPickerComponent, DictationSelectorComponent],
+  imports: [ReactiveFormsModule, CustomDictationPickerComponent, RandomDictationPickerComponent, DictationSelectorComponent, FormsModule, ReactiveFormsModule],
   templateUrl: './dictation-settings.component.html',
   styleUrl: './dictation-settings.component.scss'
 })
@@ -24,6 +25,8 @@ export class DictationSettingsComponent implements OnInit{
     dictations:Dictation[] = [];
 
     currentDictation?:Dictation;
+
+    dictation: Omit<Dictation, 'id'> = this.emptyDictation();
 
     @ViewChild("dictationsPopup") dictationsPopup !: DictationSelectorComponent
 
@@ -44,7 +47,12 @@ export class DictationSettingsComponent implements OnInit{
       });
     }
 
-    
+    emptyDictation(): Omit<Dictation, 'id'> {
+        return {
+          title: '',
+          content: '',
+        };
+      }
 
     pickRandomDictation() {
       console.log("pick random dictations")
@@ -72,5 +80,15 @@ export class DictationSettingsComponent implements OnInit{
       if (confirm("Êtes-vous sûre de vouloir supprimer cette recopie? \n\nTitre : " + d.title + "\n\nContenu : " + preview)) {
         this.dictationService.deleteDictation(d.id);
       }
+    }
+
+    createDictation() {
+      this.dictation.title = this.currentDictationTitle;
+      this.dictation.content = this.currentDictationContent;
+      this.dictationService.createDictation(this.dictation);
+
+      //this.currentDictation = this.dictation;
+
+      this.dictation = this.emptyDictation();
     }
 }
