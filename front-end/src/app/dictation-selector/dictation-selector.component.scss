@@ -22,12 +22,33 @@ div.dictation-container {
     height: 80vh;
     width: 60vw;
 
+
+        
+
+    .close {
+        width: 6%;
+        height: 6%;
+        position: absolute;
+        color: white;
+        size: 40px;
+        right: 0;
+        top: 0;
+        background-color: #dc3545;
+        border-radius: 20px;
+    }
+
+    .close:hover {
+        background-color: #820c18;
+    }
+    
+
     h1 {
         text-align: center;
     }
 
     div.dictation-list {
         display: block;
+        position: relative;
         background-color: rgb(82, 82, 82);
         border-radius: 20px;
         overflow-y: scroll;

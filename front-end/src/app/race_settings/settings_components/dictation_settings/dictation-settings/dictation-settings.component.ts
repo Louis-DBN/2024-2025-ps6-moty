@@ -1,4 +1,4 @@
-import { Component, Input, OnInit } from '@angular/core';
+import { Component, Input, OnInit, ViewChild } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { CustomDictationPickerComponent } from '../custom-dictation-picker/custom-dictation-picker.component';
 import { RandomDictationPickerComponent } from '../random-dictation-picker/random-dictation-picker.component';
@@ -22,8 +22,19 @@ export class DictationSettingsComponent{
     @Input()
     dictations:Dictation[] = [];
 
+    @ViewChild("dictationsPopup") dictationsPopup !: DictationSelectorComponent
+
     currentDictationTitle:string="Aucun"
     currentDictationContent:string="Aucune Dictée Sélectionnée";
+
+    pickRandomDictation() {
+      console.log("pick random dictations")
+    }
+
+    chooseDictation() {
+      console.log("show dictations")
+      this.dictationsPopup.displayPage();
+    }
 
     updateCurrentDictation(dictation:string) {
       this.form.get(this.control)?.setValue(dictation);
