@@ -55,11 +55,21 @@ export class DictationSettingsComponent implements OnInit{
       }
 
     pickRandomDictation() {
-      console.log("pick random dictations")
+      if (this.dictations.length == 0) {
+        console.error("NO RANDOM DICTATION TO PICK");
+        return;
+      }
+
+      const rand = Math.floor(Math.random()*(this.dictations.length))
+      const randomDict = this.dictations[rand];
+      console.log(rand);
+      console.log(this.dictations)
+      this.updateDictationField(randomDict);
+
+      
     }
 
     chooseDictation() {
-      console.log("show dictations")
       this.dictationsPopup.displayPage();
     }
 
@@ -68,7 +78,7 @@ export class DictationSettingsComponent implements OnInit{
     //   this.currentDictationContent = dictation;
     // }
 
-    updateDictation(d:Dictation) {
+    updateDictationField(d:Dictation) {
       this.currentDictation = d;
       this.form.get(this.control)?.setValue(d.content);
       this.currentDictationTitle = d.title
