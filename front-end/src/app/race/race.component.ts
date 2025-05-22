@@ -3,6 +3,7 @@ import { CarComponent} from "./concurrent/car/car.component";
 import { RoadComponent } from "./concurrent/road/road.component";
 import { ConcurrentComponent } from "./concurrent/concurrent.component";
 import {DictationComponent} from "./dictation/dictation.component";
+import {Dictation} from "../../models/dictation.model";
 import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
 import { StartCountdownComponent } from './start-countdown/start-countdown.component';
 import { EndScreenComponent } from './end-screen/end-screen.component';

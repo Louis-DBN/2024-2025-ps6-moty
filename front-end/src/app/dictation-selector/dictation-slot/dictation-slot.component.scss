@@ -1,0 +1,54 @@
+div.dictation-slot {
+    display: flex;
+    background-color: rgb(182, 182, 182);
+    border-radius: 5px;
+    margin: 5px;
+    padding: 5px;
+
+    .title {
+        width: 20%;
+        text-align: center;
+    }
+
+    .content {
+        width: 60%;
+    }
+
+    textarea{
+      resize: none;
+    }
+
+    input[type="button"].delete {
+        border-radius: 5px;
+
+    }
+
+    input[type="button"].select {
+        border-radius: 5px;
+
+    }
+
+
+    
+  .select {
+    margin: 5px;
+    width: 8%;
+    background-color: #28a745;
+  }
+
+  .select:hover {
+    background-color: #218838;
+  }
+
+  .delete {
+    margin: 5px;
+    width: 8%;
+    background-color: #dc3545;
+  }
+
+  .delete:hover {
+    background-color: #820c18;
+  }
+
+  
+}

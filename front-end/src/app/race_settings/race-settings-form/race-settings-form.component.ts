@@ -12,6 +12,8 @@ import { FontFamilies } from "src/global/font_families_enum";
 import { Router } from '@angular/router';
 import { EntrySettingsComponent } from '../settings_components/entry_settings/entry-settings/entry-settings.component';
 import { VehicleSettingsComponent } from '../settings_components/vehicle_settings/vehicle-settings/vehicle-settings.component';
+import { DictationService } from 'src/services/dictation.service';
+import { Dictation } from 'src/models/dictation.model';
 import {SettingsService} from "../../../services/settings.service";
 import {Settings} from "../../../models/settings.model";
 
@@ -30,6 +32,7 @@ export class RaceSettingsFormComponent implements OnInit {
 
   stopOnError:boolean = false;
   rewriteErrors:boolean = false;
+  // dictations!:Dictation[]
 
   raceSettingsForm = this.formBuilder.group({
     fontSize: [30],
