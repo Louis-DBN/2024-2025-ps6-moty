@@ -63,19 +63,20 @@ constructor(private settingService: SettingsService, private playerService: Play
   ngOnInit(): void {
     this.currentPlayerId = this.playerService.currentPlayerId;
 
+    console.log("Current player Id : "+this.currentPlayerId)
+
     this.settingService.raceSettings$.subscribe((settings: Settings) => {
       this.raceSettingsForm.patchValue(settings);
       this.currentSettingsId = settings.id;
-      
     });
 
-    this.raceSettingsForm.valueChanges.subscribe(value => {
-      this.settingService.updateSettings({
-        ...value,
-        id: this.currentSettingsId,
-        idPlayer: this.currentPlayerId 
-      } as Settings).subscribe();
-    });
+    // this.raceSettingsForm.valueChanges.subscribe(value => {
+    //   this.settingService.updateSettings({
+    //     ...value,
+    //     id: this.currentSettingsId,
+    //     idPlayer: this.currentPlayerId 
+    //   } as Settings).subscribe();
+    // });
   }
 
   currentSettingsId?: string;

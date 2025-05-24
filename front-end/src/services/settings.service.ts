@@ -44,13 +44,19 @@ export class SettingsService {
   updateSettings(settings: Settings): Observable<Settings> {
     //if (!settings.id) return of(settings);
     return this.http.put<Settings>(`${this.settingsUrl}/${settings.id}`, settings, httpOptionsBase).pipe(
-      tap((updated) => this.settingsSubject.next(updated))
-    );
+      tap(updated =>  {
+        this.settingsSubject.next(updated);
+        this.raceSettings$.next(updated);
+      })
+    )
   }
 
   createSettings(settings: Settings): Observable<Settings> {
     return this.http.post<Settings>(this.settingsUrl, settings, httpOptionsBase).pipe(
-      tap((created) => this.settingsSubject.next(created))
-    );
+      tap(created => {
+        this.settingsSubject.next(created);
+        this.raceSettings$.next(created);
+      })
+    )
   }
 }
