@@ -77,6 +77,7 @@ export class PlayerManagerComponent implements OnInit {
   }
 
   goToSettings(playerId: string): void {
+    this.playerService.currentPlayerId = playerId;
     this.settingsService.loadSettingsForPlayer(playerId);
     this.router.navigate(['/race-settings']);
   }

@@ -11,6 +11,7 @@ import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
 import {Settings} from "../../models/settings.model";
 import {SettingsService} from "../../services/settings.service";
+import { PlayerService } from 'src/services/player.service';
 
 @Component({
   selector: 'app-race',
@@ -55,13 +56,22 @@ export class RaceComponent implements AfterViewInit{
   // }
 
 
-  constructor(private settingsService: SettingsService, private cdr: ChangeDetectorRef) {
-    //this.dict  = //new DictationModel("C'était un dragon différent des autres il détestait le feu. Mais il C'était un dragon différent des autres il détestait le feu. Mais il");
-  }
+  constructor(
+    private settingsService: SettingsService,
+    private cdr: ChangeDetectorRef,
+    private playerService: PlayerService
+  ) {}
 
   ngOnInit(): void {
+    const playerId = this.playerService.currentPlayerId;
+    if (playerId) {
+      this.settingsService.loadSettingsForPlayer(playerId);
+    }
+
     this.settingsService.raceSettings$.subscribe((settings: Settings) => {
-      this.raceSettings = settings;
+      if (settings) {
+        this.raceSettings = settings;
+      }
     });
   }
 
