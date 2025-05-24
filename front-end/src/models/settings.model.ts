@@ -43,7 +43,7 @@ export class Settings {
     this.stopOpponentsOnError = options.stopOpponentsOnError ?? false;
     this.rewriteErrors = options.rewriteErrors ?? false;
     this.stopOpponentOnRewrite = options.stopOpponentOnRewrite ?? false;
-    this.dictationContent = options.dictationContent ?? '';
+    this.dictationContent = options.dictationContent ?? 'ERREUR: Aucun texte entré';
     this.idPlayer = options.idPlayer ?? '';
   }
 }
