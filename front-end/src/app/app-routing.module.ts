@@ -12,7 +12,7 @@ import { StatsDicteeDetailComponent } from './stats/stats-dictee-detail/stats-di
 const routes: Routes = [
   { path: '', component: MainMenuComponent },
   { path: 'race-settings', component: RaceSettingsFormComponent },
-  { path: 'race', component: RaceComponent },
+  { path: 'race/:id', component: RaceComponent },
   { path: 'stats', component: StatsPageComponent },
   { path: 'stats/persona/:id', component: StatsPersonaComponent },
   { path: 'stats/persona/:id/test/:testId', component: StatsDicteeDetailComponent }

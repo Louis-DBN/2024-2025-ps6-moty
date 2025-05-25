@@ -15,6 +15,7 @@ import { VehicleSettingsComponent } from '../settings_components/vehicle_setting
 import { DictationService } from 'src/services/dictation.service';
 import { Dictation } from 'src/models/dictation.model';
 import {SettingsService} from "../../../services/settings.service";
+import { PlayerService } from 'src/services/player.service';
 import {Settings} from "../../../models/settings.model";
 
 @Component({
@@ -57,21 +58,38 @@ export class RaceSettingsFormComponent implements OnInit {
 
 
 
-  constructor(private settingService: SettingsService) {}
+constructor(private settingService: SettingsService, private playerService: PlayerService) {}
 
   ngOnInit(): void {
-    // If the service has stored settings, patch the form with them
+    this.currentPlayerId = this.playerService.currentPlayerId;
+
+    console.log("Current player Id : "+this.currentPlayerId)
+
     this.settingService.raceSettings$.subscribe((settings: Settings) => {
       this.raceSettingsForm.patchValue(settings);
+      this.currentSettingsId = settings.id;
     });
+
+    // this.raceSettingsForm.valueChanges.subscribe(value => {
+    //   this.settingService.updateSettings({
+    //     ...value,
+    //     id: this.currentSettingsId,
+    //     idPlayer: this.currentPlayerId 
+    //   } as Settings).subscribe();
+    // });
   }
 
+  currentSettingsId?: string;
+  currentPlayerId?: string;
 
   onSubmit() {
-    console.warn(this.raceSettingsForm.value);
-
-    console.log('Race settings updated:', this.raceSettingsForm.value);
-    this.settingService.updateSettings(<Settings>this.raceSettingsForm.value);
-    this.router.navigate(['/race']);
+    const value = this.raceSettingsForm.value;
+    this.settingService.updateSettings({
+      ...value,
+      id: this.currentSettingsId,
+      idPlayer: this.currentPlayerId
+    } as Settings).subscribe(() => {
+      this.router.navigate(['/race', this.currentPlayerId]);
+    });
   }
 }

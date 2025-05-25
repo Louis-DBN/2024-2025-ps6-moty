@@ -13,6 +13,8 @@ export class PlayerService {
 
   private playerUrl = serverUrl + '/players';
 
+  public currentPlayerId?: string;
+
   constructor(private http: HttpClient) {
     this.retrievePlayers();
   }

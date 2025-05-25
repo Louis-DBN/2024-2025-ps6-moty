@@ -24,7 +24,7 @@
         
         <div class="content">
             <p>Contenu : </p>
-            <textarea [(ngModel)]="currentDictationContent" [ngModelOptions]="{standalone: true}"></textarea>
+            <textarea [(ngModel)]="currentDictationContent" (ngModelChange)="updateDictationContent()" [ngModelOptions]="{standalone: true}"></textarea>
         </div>
     </fieldset>
 

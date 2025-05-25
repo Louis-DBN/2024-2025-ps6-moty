@@ -43,8 +43,11 @@ export class DictationSettingsComponent implements OnInit{
 
       this.dictationService.dictations$.subscribe(dictations => {
         this.dictations = dictations;
-        
       });
+    }
+
+    updateDictationContent() {
+      this.form.get(this.control)?.setValue(this.currentDictationContent);
     }
 
     emptyDictation(): Omit<Dictation, 'id'> {

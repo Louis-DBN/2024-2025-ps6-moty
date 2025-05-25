@@ -19,6 +19,6 @@ module.exports = new BaseModel('Settings', {
   stopOpponentsOnError: Joi.boolean().required(),
   rewriteErrors: Joi.boolean().required(),
   stopOpponentOnRewrite: Joi.boolean().required(),
-  dictationContent: Joi.string().allow(null).optional(),
+  dictationContent: Joi.string().required(),
   idPlayer: Joi.number().required(),
 })
