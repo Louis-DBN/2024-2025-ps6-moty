@@ -10,6 +10,8 @@ import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
 import { PlayerService } from 'src/services/player.service';
+import { SettingsService } from 'src/services/settings.service';
+import { Settings } from 'src/models/settings.model';
 
 @Component({
   selector: 'app-race',
@@ -163,10 +165,10 @@ export class RaceComponent implements AfterViewInit{
     // ENREGISTRER LA STATISTIQUE
     const stat = {
       userId: 'clemence10',
-      dicteeId: this.raceSettings.dictationId || 'd1',
-      nom: this.raceSettings.dictationTitle || 'Dictée test',
-      date: new Date().toISOString().slice(0, 10),
-      difficulte: this.raceSettings.difficulty || 'Moyen',
+      //dicteeId: this.raceSettings.dictationId || 'd1',
+      //nom: this.raceSettings.dictationTitle || 'Dictée test',
+      //date: new Date().toISOString().slice(0, 10),
+      //difficulte: this.raceSettings.difficulty || 'Moyen',
       tempsReel: this.globalTime,
       tempsParfait: this.opponent1time,
       erreurs: this.dictation.getErrorCount(),       
@@ -174,9 +176,9 @@ export class RaceComponent implements AfterViewInit{
     };
     
 
-this.dictationStatsService.saveDictationStats(stat).subscribe(() => {
-  console.log('✅ Stat enregistrée dans le back-end !');
-});
+//    this.dictationStatsService.saveDictationStats(stat).subscribe(() => {
+  //    console.log('✅ Stat enregistrée dans le back-end !');
+    //});
 
 
     if (!this.opponenentsEnabled) {

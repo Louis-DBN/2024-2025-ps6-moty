@@ -1,9 +1,25 @@
 const { Router } = require('express');
-const { getByUser, createStat, updateStat, deleteStat } = require('./manager');
+const {
+  getAll,
+  getByUser,
+  createStat,
+  updateStat,
+  deleteStat
+} = require('./manager');
 const manageAllErrors = require('../../utils/routes/error-management');
 
 const router = new Router();
 
+// GET toutes les stats
+router.get('/', (req, res) => {
+  try {
+    res.status(200).json(getAll());
+  } catch (err) {
+    manageAllErrors(res, err);
+  }
+});
+
+// GET stats d'un utilisateur
 router.get('/user/:userId', (req, res) => {
   try {
     res.status(200).json(getByUser(req.params.userId));
@@ -12,6 +28,7 @@ router.get('/user/:userId', (req, res) => {
   }
 });
 
+// POST nouvelle stat
 router.post('/', (req, res) => {
   try {
     res.status(201).json(createStat(req.body));
@@ -20,7 +37,7 @@ router.post('/', (req, res) => {
   }
 });
 
-// Modifier 
+// PUT modifier stat
 router.put('/:id', (req, res) => {
   try {
     res.status(200).json(updateStat(req.params.id, req.body));
@@ -29,7 +46,7 @@ router.put('/:id', (req, res) => {
   }
 });
 
-//  Supprimer 
+// DELETE une stat
 router.delete('/:id', (req, res) => {
   try {
     deleteStat(req.params.id);
