@@ -41,6 +41,8 @@ div#startscreen {
         }
 
         .legend {
+            padding-left: 20px;
+            text-align: left;
             width: 60%;
             margin: auto;
             border-radius: 20px;
@@ -49,6 +51,7 @@ div#startscreen {
         }
     
         .action-button {
+            margin-top: 20px;
             padding: 0.8rem;
             font-size: 1.1rem;
             background-color: #00aaff;
