@@ -234,4 +234,8 @@ export class RaceComponent implements AfterViewInit{
 
   }
 
+  ngOnDestroy(): void {
+    this.endRace();
+  }
+
 }
