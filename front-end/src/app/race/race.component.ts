@@ -9,10 +9,10 @@ import { StartCountdownComponent } from './start-countdown/start-countdown.compo
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
-import {Settings} from "../../models/settings.model";
-import {SettingsService} from "../../services/settings.service";
 import { PlayerService } from 'src/services/player.service';
 import { StartScreenComponent } from './start-screen/start-screen.component';
+import { SettingsService } from 'src/services/settings.service';
+import { Settings } from 'src/models/settings.model';
 
 @Component({
   selector: 'app-race',
@@ -166,6 +166,21 @@ export class RaceComponent implements AfterViewInit{
 
   endRace() {
     this.pauseGlobalTimer();
+    // ENREGISTRER LA STATISTIQUE
+    const stat = {
+      userId: 'clemence10',
+      //dicteeId: this.raceSettings.dictationId || 'd1',
+      //nom: this.raceSettings.dictationTitle || 'Dictée test',
+      //date: new Date().toISOString().slice(0, 10),
+      //difficulte: this.raceSettings.difficulty || 'Moyen',
+      tempsReel: this.globalTime,
+      tempsParfait: this.opponent1time,
+      erreurs: this.dictation.getErrorCount(),       
+      motsDifficiles: this.dictation.getWrongWords() 
+    };
+    
+
+
 
     if (!this.opponenentsEnabled) {
       this.endscreen.displayPageSolo(this.secondsToTime(this.globalTime), this.racetrack.getPlayerColor());
@@ -219,6 +234,12 @@ export class RaceComponent implements AfterViewInit{
     this.endscreen.hidePage();
 
     this.startCountdown();
+    
+
+  }
+
+  ngOnDestroy(): void {
+    this.endRace();
   }
 
 }

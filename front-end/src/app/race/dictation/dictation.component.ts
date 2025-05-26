@@ -33,6 +33,9 @@ export class DictationComponent implements AfterViewInit{
   swapTextEntryPosition: boolean = false;
 
   dictationStarted: boolean = false;
+  totalErrors: number = 0;
+  wrongWords: string[] = [];
+
 
   constructor(private el: ElementRef) {}
   
@@ -58,7 +61,7 @@ export class DictationComponent implements AfterViewInit{
   getContent():string {
     return this.display.getContent();
   }
-
+  
 
   setFontStyle(fontSize:number, fontSpace:number, wordSpace:number, lineSpace:number, fontFamily:string) {
     this.input.nativeElement.style.fontSize = `${fontSize}px`;
@@ -126,5 +129,12 @@ export class DictationComponent implements AfterViewInit{
   
     this.percentageUpdate.emit(0);
   }
-  
+  // Méthodes nécessaires au back-end
+  getErrorCount(): number {
+    return this.totalErrors;
+  }
+
+  getWrongWords(): string[] {
+    return this.wrongWords;
+  }
 }

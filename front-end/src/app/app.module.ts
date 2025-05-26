@@ -50,7 +50,6 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     FormsModule,
     MotyHeaderComponent,
     MainMenuComponent,
-    RaceComponent,
     RaceSettingsFormComponent,
   ],
   providers: [

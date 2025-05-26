@@ -1,4 +1,6 @@
 import { Injectable } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
+import { Observable } from 'rxjs';
 import { DictationStatsDetail } from '../models/dictation-stats-detail.model';
 import { dictationStatsDetailMock } from '../mock/dictation-stats-detail.mock';
 
@@ -6,10 +8,14 @@ import { dictationStatsDetailMock } from '../mock/dictation-stats-detail.mock';
   providedIn: 'root'
 })
 export class DictationStatsService {
-  constructor() {}
+  constructor(private http: HttpClient) {}
 
   getDictationStatsDetail(dictationId: number): DictationStatsDetail {
-    // Pour l'instant, on renvoie toujours le même mock
     return dictationStatsDetailMock;
+  }
+
+  saveDictationStats(stat: any): Observable<any> {
+    const apiUrl = 'http://localhost:9428/api/statistiques';
+    return this.http.post<any>(apiUrl, stat);
   }
 }
