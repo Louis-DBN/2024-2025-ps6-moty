@@ -2,28 +2,32 @@
 
 <button routerLink="/stats" class="btn-retour">⬅ Retour</button>
 
-<div class="main-personna">
+<div class="stats-layout">
 
-  <div *ngIf="enfant" class="header">
-    <img [src]="enfant.photo" alt="Photo" class="photo">
-    <div class="info">
-      <h2>{{ enfant.nom }}</h2>
-      <p><strong>Âge :</strong> {{ enfant.age }} ans</p>
-      <p><strong>Classe :</strong> {{ enfant.classe }}</p>
-      <p><strong>Troubles :</strong> {{ enfant.troubles }}</p>
-      <p><em>"{{ enfant.citation }}"</em></p>
-      <p>🎯 <strong>But :</strong> {{ enfant.but }}</p>
+  <!-- Colonne gauche : Profil + dictées -->
+  <div class="bloc-gauche">
+    <div *ngIf="enfant" class="header">
+      <img [src]="enfant.photo" alt="Photo" class="photo">
+      <div class="info">
+        <h2>{{ enfant.nom }}</h2>
+        <p><strong>Âge :</strong> {{ enfant.age }} ans</p>
+        <p><strong>Classe :</strong> {{ enfant.classe }}</p>
+        <p><strong>Troubles :</strong> {{ enfant.troubles }}</p>
+        <p><em>"{{ enfant.citation }}"</em></p>
+        <p>🎯 <strong>But :</strong> {{ enfant.but }}</p>
+      </div>
+
+      <h3>📚 Dictées passées</h3>
+      <div class="tests">
+        <a *ngFor="let test of enfant.tests" [routerLink]="['/stats/persona', enfant.id, 'test', test.id]">
+          📄 {{ test.nom }} ({{ test.date }})
+        </a>
+      </div>
     </div>
+  </div>
 
-    
-    <h3>📚 Dictées passées</h3>
-    <div class="tests">
-      <a *ngFor="let test of enfant.tests" [routerLink]="['/stats/persona', enfant.id, 'test', test.id]">
-        📄 {{ test.nom }} ({{ test.date }})
-      </a>
-    </div>
-
-  
+  <!-- Colonne droite : Stats + Graphs -->
+  <div class="bloc-droite">
     <div class="global-stats">
       <h3>📊 Statistiques globales</h3>
       <p>🕒 <strong>Temps total passé :</strong> {{ totalTemps }} minutes</p>
@@ -36,16 +40,15 @@
       </ul>
     </div>
 
-    
-    <div class="chart-section">
-      <h3>📈 Évolution des erreurs</h3>
-      <canvas #erreurCanvas></canvas>
-    </div>
-
-    
-    <div class="chart-section">
-      <h3>⏱️ Temps réel vs Temps parfait</h3>
-      <canvas #tempsCanvas></canvas>
+    <div class="graphes-horizontaux">
+      <div class="graph-container">
+        <h3>📈 Évolution des erreurs</h3>
+        <canvas #erreurCanvas></canvas>
+      </div>
+      <div class="graph-container">
+        <h3>⏱️ Temps réel vs Temps parfait</h3>
+        <canvas #tempsCanvas></canvas>
+      </div>
     </div>
   </div>
 </div>

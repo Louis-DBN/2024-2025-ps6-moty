@@ -1,0 +1,15 @@
+<div id="dictation-screen" (click)="hidePage()" [@popupAnimation]="state">
+    <div class="dictation-container" (click)="$event.stopPropagation()">
+        <h1>Choisissez une dictée</h1>
+        <input class="close" type="button" value="X" (click)="hidePage()"/>
+        <div class="dictation-list">
+            <ul>
+                <li *ngFor="let d of dictations">
+                    <app-dictation-slot [id]="d.id" [title]="d.title" [content]="d.content" (dictationSelected)="getSelectedDictation(d)" (dictationDeleted)="deleteDictation(d)"/>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+</div>
+

@@ -1,16 +1,19 @@
 import {AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, SecurityContext, SimpleChanges, ViewChild} from '@angular/core';
-import { DictationModel } from 'src/models/dictation.model';
+import { Dictation } from 'src/models/dictation.model';
 import {FormsModule} from "@angular/forms";
 import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
-import { RaceService } from 'src/services/race.service';
-import { Race } from 'src/models/race.model';
+import { SettingsService } from 'src/services/settings.service';
+import { Settings } from 'src/models/settings.model';
+import { CommonModule, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-dictation',
   standalone: true,
   imports: [
     FormsModule,
-    DictationDisplayComponent
+    DictationDisplayComponent,
+    NgIf,
+    CommonModule
   ],
   templateUrl: './dictation.component.html',
   styleUrl: './dictation.component.scss'
@@ -27,8 +30,12 @@ export class DictationComponent implements AfterViewInit{
   stopOnError: boolean = false;
   textFollowEnabled: boolean = false;
   hasError: boolean = false;
+  swapTextEntryPosition: boolean = false;
 
   dictationStarted: boolean = false;
+  totalErrors: number = 0;
+  wrongWords: string[] = [];
+
 
   constructor(private el: ElementRef) {}
   
@@ -42,6 +49,11 @@ export class DictationComponent implements AfterViewInit{
     });
   }
 
+  // Used by the race componenet to swap the position of the entry
+  initDisplay(swapTextEntryPosition:boolean) {
+    this.swapTextEntryPosition = swapTextEntryPosition;
+  }
+
   setContent(content:string) {
     this.display.setContent(content);
   }
@@ -49,7 +61,7 @@ export class DictationComponent implements AfterViewInit{
   getContent():string {
     return this.display.getContent();
   }
-
+  
 
   setFontStyle(fontSize:number, fontSpace:number, wordSpace:number, lineSpace:number, fontFamily:string) {
     this.input.nativeElement.style.fontSize = `${fontSize}px`;
@@ -117,5 +129,12 @@ export class DictationComponent implements AfterViewInit{
   
     this.percentageUpdate.emit(0);
   }
-  
+  // Méthodes nécessaires au back-end
+  getErrorCount(): number {
+    return this.totalErrors;
+  }
+
+  getWrongWords(): string[] {
+    return this.wrongWords;
+  }
 }

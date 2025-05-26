@@ -1,12 +1,9 @@
 <app-moty-header></app-moty-header>
 <main class = "game-race-main">
+    <app-start-screen #startscreen (startRequested)="startCountdown()"/>
     <app-start-countdown (countdownOver)="start()" #countdown/>
     <app-end-screen #endscreen (replayRequested)="onReplayRequested()"/>
-    <div class="race">
-        <app-concurrent #player [color]="raceSettings.vehicleColor"/>
-        <app-concurrent #opponent1 [color]="'#b33737'"/>
-        <app-concurrent #opponent2 [color]="'#931717'"/>
-    </div>
+    <app-racetrack #racetrack/>
 
     <app-dictation #dictation (percentageUpdate)="advancePlayerCar($event)"/>
 </main>
