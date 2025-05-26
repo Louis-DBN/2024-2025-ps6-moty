@@ -176,9 +176,6 @@ export class RaceComponent implements AfterViewInit{
     };
     
 
-//    this.dictationStatsService.saveDictationStats(stat).subscribe(() => {
-  //    console.log('✅ Stat enregistrée dans le back-end !');
-    //});
 
 
     if (!this.opponenentsEnabled) {
