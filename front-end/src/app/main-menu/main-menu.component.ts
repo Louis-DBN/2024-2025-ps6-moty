@@ -1,21 +1,23 @@
 import { Component } from '@angular/core';
-import { CommonModule } from '@angular/common';
-import { GameCardComponent } from './game-card/game-card.component';
-import { MotyHeaderComponent } from '../header/moty-header/moty-header.component';
+import { PlayerService } from 'src/services/player.service';
 
 @Component({
   selector: 'app-main-menu',
-  standalone: true,
-  imports: [CommonModule, GameCardComponent, MotyHeaderComponent],
   templateUrl: './main-menu.component.html',
-  styleUrls: ['./main-menu.component.scss']
+  styleUrls: ['./main-menu.component.css']
 })
 export class MainMenuComponent {
-  games = [
-    { 
-      title: 'Course', 
-      link: '/race-settings',
-      imageUrl: 'assets/images/course.png',
-    },
+
+  constructor(
+      private playerService: PlayerService,
+    ) {}
+
+  ngOnInit(): void {
+  this.playerService.retrievePlayers();
+}
+
+  enfants = [
+    { id: 'clemence', nom: 'Clémence', citation: "Si c’est pas amusant, j’en veux pas !", photo: 'assets/images/clemence.png' },
+    { id: 'bastien', nom: 'Bastien', citation: "J’aime jouer, mais c’est mieux quand on m’explique bien !", photo: 'assets/images/bastien.png' }
   ];
 }
