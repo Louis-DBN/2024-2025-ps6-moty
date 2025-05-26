@@ -4,13 +4,16 @@ import {FormsModule} from "@angular/forms";
 import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
+import { CommonModule, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-dictation',
   standalone: true,
   imports: [
     FormsModule,
-    DictationDisplayComponent
+    DictationDisplayComponent,
+    NgIf,
+    CommonModule
   ],
   templateUrl: './dictation.component.html',
   styleUrl: './dictation.component.scss'
@@ -27,6 +30,7 @@ export class DictationComponent implements AfterViewInit{
   stopOnError: boolean = false;
   textFollowEnabled: boolean = false;
   hasError: boolean = false;
+  swapTextEntryPosition: boolean = false;
 
   dictationStarted: boolean = false;
 
@@ -40,6 +44,11 @@ export class DictationComponent implements AfterViewInit{
     this.display.inputErrorEvent.subscribe((value: boolean) => {
       this.hasError = value;
     });
+  }
+
+  // Used by the race componenet to swap the position of the entry
+  initDisplay(swapTextEntryPosition:boolean) {
+    this.swapTextEntryPosition = swapTextEntryPosition;
   }
 
   setContent(content:string) {

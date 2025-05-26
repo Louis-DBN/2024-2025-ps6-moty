@@ -37,7 +37,7 @@ export class RaceComponent implements AfterViewInit{
   opponenentsEnabled !: boolean;
 
   globalTime:number = 0;
-  globalTimeInterval:number = 100
+  globalTimeInterval:number = 100;
   interval!:any;
 
   opponent1time!:number;
@@ -100,6 +100,8 @@ export class RaceComponent implements AfterViewInit{
       this.raceSettings.wordSpace,
       this.raceSettings.lineSpace,
       this.raceSettings.fontFamily);
+
+    this.dictation.initDisplay(this.raceSettings.swapTextEntryPosition);
 
     this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
   }
