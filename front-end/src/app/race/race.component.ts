@@ -10,13 +10,14 @@ import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
 import { PlayerService } from 'src/services/player.service';
+import { StartScreenComponent } from './start-screen/start-screen.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent],
+  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent, StartScreenComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
@@ -25,6 +26,7 @@ export class RaceComponent implements AfterViewInit{
 
   @ViewChild("countdown") countdown !: StartCountdownComponent;
   @ViewChild("endscreen") endscreen !: EndScreenComponent;
+  @ViewChild("startscreen") startscreen !: StartScreenComponent;
 
   @ViewChild("racetrack") racetrack!: RacetrackComponent;
 
@@ -35,7 +37,7 @@ export class RaceComponent implements AfterViewInit{
   opponenentsEnabled !: boolean;
 
   globalTime:number = 0;
-  globalTimeInterval:number = 100
+  globalTimeInterval:number = 100;
   interval!:any;
 
   opponent1time!:number;
@@ -99,7 +101,9 @@ export class RaceComponent implements AfterViewInit{
       this.raceSettings.lineSpace,
       this.raceSettings.fontFamily);
 
-    this.startCountdown();
+    this.dictation.initDisplay(this.raceSettings.swapTextEntryPosition);
+
+    this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
   }
 
   startCountdown(): void {
