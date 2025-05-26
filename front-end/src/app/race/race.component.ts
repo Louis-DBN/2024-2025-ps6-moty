@@ -12,11 +12,12 @@ import { RacetrackComponent } from './racetrack/racetrack.component';
 import {Settings} from "../../models/settings.model";
 import {SettingsService} from "../../services/settings.service";
 import { PlayerService } from 'src/services/player.service';
+import { StartScreenComponent } from './start-screen/start-screen.component';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent],
+  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent, StartScreenComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
@@ -25,6 +26,7 @@ export class RaceComponent implements AfterViewInit{
 
   @ViewChild("countdown") countdown !: StartCountdownComponent;
   @ViewChild("endscreen") endscreen !: EndScreenComponent;
+  @ViewChild("startscreen") startscreen !: StartScreenComponent;
 
   @ViewChild("racetrack") racetrack!: RacetrackComponent;
 
@@ -99,7 +101,7 @@ export class RaceComponent implements AfterViewInit{
       this.raceSettings.lineSpace,
       this.raceSettings.fontFamily);
 
-    this.startCountdown();
+    this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
   }
 
   startCountdown(): void {

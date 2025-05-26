@@ -1,0 +1,23 @@
+<div id="startscreen" #startscreen [@popupAnimation]="state">
+    <div class="popup">
+        <h1 id="title">🏁 Jeu de la Course 🏁</h1>
+        <p>Objectif : réécrire le texte affiché le plus rapidement possible</p>
+        <p *ngIf="stopOnError">
+            ! Attention ! Un paramètre à été activé qui empêche la voiture d'avancer en cas d'erreur.<br>
+            Faites donc attention aux erreurs et corrigez les pour pouvoir continuer !
+        </p>
+
+        <h2 class="legend-title">- Légende des couleurs du texte -</h2>
+        <div class="legend" *ngIf="showAdvancement">
+            
+            <p ><span class="current">Exemple</span> : mot en cours d'écriture</p>
+            <p ><span class="correct">Exemple</span> : mot en écrit correctement</p>
+            <p ><span class="error">Exemple</span> : mot mal écrit</p>
+            <p ><span class="too-long">Exemple</span> : mot avec des lettres en trop</p>
+            <p ><span class="missing">Exemple</span> : mot avec des lettres manquantes</p>
+
+        </div>
+        
+        <input type="button" class="action-button" value="Commencer" (click)="startGame()" /> 
+    </div>
+</div>

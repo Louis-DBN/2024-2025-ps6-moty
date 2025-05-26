@@ -1,5 +1,6 @@
 <app-moty-header></app-moty-header>
 <main class = "game-race-main">
+    <app-start-screen #startscreen (startRequested)="startCountdown()"/>
     <app-start-countdown (countdownOver)="start()" #countdown/>
     <app-end-screen #endscreen (replayRequested)="onReplayRequested()"/>
     <app-racetrack #racetrack/>

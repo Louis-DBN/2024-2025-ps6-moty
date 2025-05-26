@@ -19,35 +19,34 @@ span {
     display: inline-block;
 }
 
-
-#dictation-display .current{
+.current{
     background-color: white;
     text-decoration: underline;
     font-weight: bold;
 }
 
-#dictation-display .correct {
+.correct {
     color: #28a745;
     font-weight: bold;
     text-shadow: 0 0 10px rgba(0, 204, 0, 0.5);
 }
 
-#dictation-display .error {
+.error {
     color: #dc3545;
 }
 
-#dictation-display .new-error {
+.new-error {
     color: #dc3545;
     animation: horizontal-shaking 0.35s 1;
 }
 
-#dictation-display .too-long {
+.too-long {
     background-color: #f1c40f;
     color: white;
     box-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
 }
 
-#dictation-display .missing {
+.missing {
     color: #9b59b6;
     text-decoration: underline dotted;
 }
