@@ -1,16 +1,11 @@
 :host {
   --car-color: red;
+  --headlight-color: #fff59d;
   --advancement-percentage: 0%;
 }
 
 .car {
   position: relative;
-  
-  // left: var(--advancement-percentage);
-  // left: 100%;
-  // transform: translateX(var(--advancement-percentage));
-  // transform: translateX(50%);
-  
   z-index: 1;
 
   .base {
@@ -23,6 +18,18 @@
 
     border-radius: 10px 10px 0px 0px;
     // margin-block: 5px;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 3px;
+      right: -3px;
+      width: 8px;
+      height: 8px;
+      background-color: var(--headlight-color);
+      border-radius: 50%;
+      box-shadow: 0 0 5px var(--headlight-color);
+    }
 
     .wheel {
       position: absolute;
