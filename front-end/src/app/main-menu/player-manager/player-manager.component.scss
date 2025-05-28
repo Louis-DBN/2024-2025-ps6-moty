@@ -1,8 +1,10 @@
+@import "../../../styles/variables.scss";
+
 .player-manager {
   max-width: 75vw;
   margin: 2vh auto;
   padding: 32px;
-  background-color: #f9f9f9;
+  background-color: $app-menu-color;
   border-radius: 12px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
   font-family: 'Segoe UI', sans-serif;
@@ -12,7 +14,7 @@
   text-align: center;
   margin-bottom: 24px;
   font-size: 24px;
-  color: #333;
+  color: $app-menu-text-color;
 }
 
 form {
@@ -44,7 +46,7 @@ form {
     border: none;
     border-radius: 8px;
     cursor: pointer;
-    background-color: #007bff;
+    background-color: $app-menu-button-color;
     color: white;
     transition: background-color 0.3s ease;
   }
@@ -54,7 +56,7 @@ form {
   }
 
   button:hover {
-    background-color: #0056b3;
+    background-color: $app-menu-button-hover-color;
   }
 
   button[type="button"]:hover {

@@ -10,7 +10,7 @@
 }
 
 form.settings_form {
-    background-color: rgba(255, 255, 255, 0.4);
+    background-color: $app-menu-color;
     width: 60vw;
     max-width: 90vw;
     padding: 20px;
@@ -20,6 +20,8 @@ form.settings_form {
     margin-bottom: 120px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
     border-radius: 10px;
+
+    color: $app-menu-text-color;
 
     display: flex;
     flex-direction: column;
@@ -32,7 +34,7 @@ form.settings_form {
 
     input {
         accent-color: #333;
-        
+
     }
 
     input[type="range"] {
@@ -40,7 +42,7 @@ form.settings_form {
     }
 
     input[type="submit"] {
-        background-color: #333;
+        background-color: $app-menu-button-color;
         color: white;
         border: none;
         margin-top: 15px;
@@ -50,8 +52,8 @@ form.settings_form {
         font-size: 20px;
         transition: background 0.3s;
     }
-    
+
     input[type="submit"]:hover {
-        background-color: #1f1e1e;
+        background-color: $app-menu-button-hover-color;
     }
 }
