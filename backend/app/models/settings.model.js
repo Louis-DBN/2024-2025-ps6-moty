@@ -11,7 +11,6 @@ module.exports = new BaseModel('Settings', {
   vehicleColor: Joi.string().required(),
   swapTextEntryPosition: Joi.boolean().required(),
   enableTextFollow: Joi.boolean().required(),
-  targetSpeed: Joi.number().required(),
   enableOpponents: Joi.boolean().required(),
   opponent1Speed: Joi.number().required(),
   opponent2Speed: Joi.number().required(),

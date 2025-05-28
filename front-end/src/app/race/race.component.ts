@@ -96,8 +96,10 @@ export class RaceComponent implements AfterViewInit{
 
     this.dictation.initDisplay(this.raceSettings.swapTextEntryPosition);
 
-    this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
-  }
+    setTimeout(() => {
+        this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
+      }); 
+ }
 
   startCountdown(): void {
     this.countdown.startCountdown();

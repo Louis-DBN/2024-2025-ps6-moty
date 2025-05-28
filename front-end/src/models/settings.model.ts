@@ -13,7 +13,6 @@ export class Settings {
   vehicleColor: VehiclesColors;
   swapTextEntryPosition: boolean;
   enableTextFollow: boolean;
-  targetSpeed: number;
   enableOpponents: boolean;
   opponent1Speed: number;
   opponent2Speed: number;
@@ -35,7 +34,6 @@ export class Settings {
     this.vehicleColor = options.vehicleColor ?? VehiclesColors.Red;
     this.swapTextEntryPosition = options.swapTextEntryPosition ?? false;
     this.enableTextFollow = options.enableTextFollow ?? true;
-    this.targetSpeed = options.targetSpeed ?? 10;
     this.enableOpponents = options.enableOpponents ?? true;
     this.opponent1Speed = options.opponent1Speed ?? 10;
     this.opponent2Speed = options.opponent2Speed ?? 10;

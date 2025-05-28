@@ -45,7 +45,6 @@ export class RaceSettingsFormComponent implements OnInit {
     vehicleColor:[VehiclesColors.Blue],
     swapTextEntryPosition:[false],
     enableTextFollow:[true],
-    targetSpeed:[20],
     enableOpponents:[true],
     opponent1Speed:[20],
     opponent2Speed:[20],
