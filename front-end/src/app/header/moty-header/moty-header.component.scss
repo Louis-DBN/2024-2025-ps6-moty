@@ -1,24 +1,27 @@
 @import '../../../styles/variables.scss';
 
 .moty-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 14vh;
-    display: flex;
-    align-items: center;
-    background-color: $app-header-color;
-    color: white;
-    padding: 0 20px;
-    z-index: 1000;
-    box-sizing: border-box;
-    overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: $app-header-size;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+
+  background-color: $app-header-color;
+  color: white;
+  padding: 0 20px;
+  z-index: 1000;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
 h1 {
-    display: inline-block;
-    margin-left: 20px;
+  @extend %fugaz-one-regular;
+  cursor: pointer;
 }
 
 app-profile-logo {
