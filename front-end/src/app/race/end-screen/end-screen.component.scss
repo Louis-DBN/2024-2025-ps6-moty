@@ -24,6 +24,7 @@ div#endscreen {
       width: 90%;
       max-width: 50vw;
       animation: pop-in 0.5s ease-out;
+      margin-top: calc($app-header-size + 1vh);
 
       h1 {
         @extend %fugaz-one-regular;
