@@ -1,14 +1,14 @@
 <fieldset [formGroup]="form">
     <legend>{{title}}</legend>
     <div>
-        <input id="ce1" type="button" value="CE1" (click)="updateDifficulty(0)"/>
-        <input id="ce2" type="button" value="CE2" (click)="updateDifficulty(1)"/>
-        <input id="cm1" type="button" value="CM1" (click)="updateDifficulty(2)"/>
-        <input id="cm2" type="button" value="CM2" (click)="updateDifficulty(3)"/>
-        <input id="6e" type="button" value="6ème" (click)="updateDifficulty(4)"/>
-        <input id="5e" type="button" value="5ème" (click)="updateDifficulty(5)"/>
-        <input id="4e" type="button" value="4ème" (click)="updateDifficulty(6)"/>
-        <input id="3e" type="button" value="3ème" (click)="updateDifficulty(7)"/>
+        <input id="ce1" type="button" value="CE1" (click)="updateDifficulty(0)" [disabled]="isDisabled"/>
+        <input id="ce2" type="button" value="CE2" (click)="updateDifficulty(1)" [disabled]="isDisabled"/>
+        <input id="cm1" type="button" value="CM1" (click)="updateDifficulty(2)" [disabled]="isDisabled"/>
+        <input id="cm2" type="button" value="CM2" (click)="updateDifficulty(3)" [disabled]="isDisabled"/>
+        <input id="6e" type="button" value="6ème" (click)="updateDifficulty(4)" [disabled]="isDisabled"/>
+        <input id="5e" type="button" value="5ème" (click)="updateDifficulty(5)" [disabled]="isDisabled"/>
+        <input id="4e" type="button" value="4ème" (click)="updateDifficulty(6)" [disabled]="isDisabled"/>
+        <input id="3e" type="button" value="3ème" (click)="updateDifficulty(7)" [disabled]="isDisabled"/>
     </div>
 
     <div>

@@ -21,7 +21,7 @@ export class Settings {
   rewriteErrors: boolean;
   stopOpponentOnRewrite: boolean;
   dictationContent: string;
-  idPlayer?: string;
+  idPlayer: string;
 
   constructor(options: Partial<Settings> = {}) {
     this.id = options.id;

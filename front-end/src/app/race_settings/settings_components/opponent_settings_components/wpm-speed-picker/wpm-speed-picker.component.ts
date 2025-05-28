@@ -22,6 +22,10 @@ export class WpmSpeedPickerComponent implements OnInit{
 
   difficultyValues:Array<number> =[5,7,9,10,14,15,17,18];
 
+  get isDisabled(): boolean {
+    return this.form.get(this.control)?.disabled ?? false;
+  }
+
   updateDifficulty(index:number) {
     // this.form.patchValue({
     //   control: this.difficultyValues[index],
