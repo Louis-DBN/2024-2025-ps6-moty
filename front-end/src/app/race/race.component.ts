@@ -99,6 +99,8 @@ export class RaceComponent implements AfterViewInit{
     setTimeout(() => {
         this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
       }); 
+      
+    this.cdr.detectChanges();
  }
 
   startCountdown(): void {
