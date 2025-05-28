@@ -95,18 +95,12 @@ export class PlayerManagerComponent implements OnInit {
     );
   }
 
-  confirmDeleteId: string | null = null;
-
-  showDeleteConfirmation(id: string) {
-    this.confirmDeleteId = id;
-  }
-
-  cancelDelete() {
-    this.confirmDeleteId = null;
-  }
-
   confirmDelete(id: string) {
-    this.deletePlayer(id);
-    this.confirmDeleteId = null;
+    const player = this.players.find(p => p.id === id);
+    if (!player) return;
+    const msg = `Êtes-vous sûr de vouloir supprimer ${player.firstName} ${player.lastName} — ${player.disability} ?`;
+    if (confirm(msg)) {
+      this.deletePlayer(id);
+    }
   }
 }

@@ -9,7 +9,6 @@ import { StartCountdownComponent } from './start-countdown/start-countdown.compo
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
-import { PlayerService } from 'src/services/player.service';
 import { StartScreenComponent } from './start-screen/start-screen.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
@@ -60,16 +59,10 @@ export class RaceComponent implements AfterViewInit{
 
   constructor(
     private settingsService: SettingsService,
-    private cdr: ChangeDetectorRef,
-    private playerService: PlayerService
+    private cdr: ChangeDetectorRef
   ) {}
 
   ngOnInit(): void {
-    const playerId = this.playerService.currentPlayerId;
-    if (playerId) {
-      this.settingsService.loadSettingsForPlayer(playerId);
-    }
-
     this.settingsService.raceSettings$.subscribe((settings: Settings) => {
       if (settings) {
         this.raceSettings = settings;
@@ -234,9 +227,22 @@ export class RaceComponent implements AfterViewInit{
     this.endscreen.hidePage();
 
     this.startCountdown();
-    
-
   }
+
+  applyDictationToSettings(dictation: Dictation) {
+    this.raceSettings.dictationContent = dictation.content;
+    this.dict = dictation.content;
+    this.settingsService.updateSettings(this.raceSettings).subscribe({
+      next: (updated) => {
+        console.log('Settings updated with new dictation:', updated);
+      },
+      error: (err) => {
+        console.error('Failed to update settings with new dictation:', err);
+      }
+    });
+  }
+
+
 
   ngOnDestroy(): void {
     this.endRace();
