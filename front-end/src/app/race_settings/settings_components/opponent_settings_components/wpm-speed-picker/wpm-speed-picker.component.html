@@ -5,15 +5,15 @@
         <input id="ce2" type="button" value="CE2" (click)="updateDifficulty(1)" [disabled]="isDisabled"/>
         <input id="cm1" type="button" value="CM1" (click)="updateDifficulty(2)" [disabled]="isDisabled"/>
         <input id="cm2" type="button" value="CM2" (click)="updateDifficulty(3)" [disabled]="isDisabled"/>
-        <input id="6e" type="button" value="6ème" (click)="updateDifficulty(4)" [disabled]="isDisabled"/>
-        <input id="5e" type="button" value="5ème" (click)="updateDifficulty(5)" [disabled]="isDisabled"/>
-        <input id="4e" type="button" value="4ème" (click)="updateDifficulty(6)" [disabled]="isDisabled"/>
-        <input id="3e" type="button" value="3ème" (click)="updateDifficulty(7)" [disabled]="isDisabled"/>
+        <input id="6e" type="button" value="6ᵉ" (click)="updateDifficulty(4)" [disabled]="isDisabled"/>
+        <input id="5e" type="button" value="5ᵉ" (click)="updateDifficulty(5)" [disabled]="isDisabled"/>
+        <input id="4e" type="button" value="4ᵉ" (click)="updateDifficulty(6)" [disabled]="isDisabled"/>
+        <input id="3e" type="button" value="3ᵉ" (click)="updateDifficulty(7)" [disabled]="isDisabled"/>
     </div>
 
     <div>
         <input type="range" name="font_size" formControlName="{{control}}" min="2" max="30" value={{wordsPerMinute}} />
-        <label for="difficulty">{{wordsPerMinute}} mots par minutes</label>
+        <label for="difficulty">{{wordsPerMinute}} mots par minute</label>
     </div>
     <app-wpm-visualizer
         [wpm]="form.get(control)?.value"

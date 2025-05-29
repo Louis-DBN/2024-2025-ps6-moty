@@ -56,8 +56,11 @@
             </app-setting-container>
             
         
-            <input type="submit" value="Démarrer la partie" [disabled]="!raceSettingsForm.value.dictationContent"/>        </form>
-        
+            <input type="submit" value="Démarrer la partie" [disabled]="!raceSettingsForm.get('dictationContent')?.value"/>
+            <div *ngIf="!raceSettingsForm.get('dictationContent')?.value || raceSettingsForm.get('dictationContent')?.value === ''" class="help-text">
+                Veuillez choisir une course pour pouvoir démarrer la partie.
+            </div>
+        </form>
     </main>
 </div>
 

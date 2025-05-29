@@ -1,7 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormGroup, NgModel, ReactiveFormsModule } from '@angular/forms';
-import { CustomDictationPickerComponent } from '../custom-dictation-picker/custom-dictation-picker.component';
-import { RandomDictationPickerComponent } from '../random-dictation-picker/random-dictation-picker.component';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DictationSelectorComponent } from 'src/app/dictation-selector/dictation-selector.component';
 import { Dictation } from 'src/models/dictation.model';
 import { Router } from '@angular/router';
@@ -11,7 +9,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-dictation-settings',
   standalone: true,
-  imports: [ReactiveFormsModule, CustomDictationPickerComponent, RandomDictationPickerComponent, DictationSelectorComponent, FormsModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DictationSelectorComponent, FormsModule, ReactiveFormsModule],
   templateUrl: './dictation-settings.component.html',
   styleUrl: './dictation-settings.component.scss'
 })
@@ -21,6 +19,8 @@ export class DictationSettingsComponent implements OnInit{
   
     @Input() 
     public form!: FormGroup;
+
+    @ViewChild('autoResize') autoResizeTextArea!: ElementRef<HTMLTextAreaElement>;
 
     dictations:Dictation[] = [];
 
@@ -129,8 +129,19 @@ export class DictationSettingsComponent implements OnInit{
 
     resetDictation() {
       this.currentDictation = undefined;
-      this.currentDictationTitle = 'Nouvelle dictée';
+      this.currentDictationTitle = 'Nouvelle course';
       this.currentDictationContent = '';
       this.form.get(this.control)?.setValue('');
+      // Remet la hauteur du textarea à l'état initial
+      setTimeout(() => {
+        if (this.autoResizeTextArea) {
+          this.autoResizeTextArea.nativeElement.style.height = 'auto';
+        }
+      });
+    }
+
+    autoGrowTextArea(textArea: HTMLTextAreaElement) {
+      textArea.style.height = 'auto';
+      textArea.style.height = textArea.scrollHeight + 'px';
     }
 }

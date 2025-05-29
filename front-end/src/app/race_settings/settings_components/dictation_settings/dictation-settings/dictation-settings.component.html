@@ -14,7 +14,7 @@
 
     <fieldset>
         <legend>
-            {{ currentDictation == undefined ? 'Nouvelle dictée' : 'Dictée sélectionnée' }}
+            {{ currentDictation == undefined ? 'Nouvelle course' : 'Course sélectionnée' }}
         </legend>
         <div class="title">
             <p>Titre : </p>
@@ -24,7 +24,12 @@
         
         <div class="content">
             <p>Contenu : </p>
-            <textarea [(ngModel)]="currentDictationContent" (ngModelChange)="updateDictationContent()" [ngModelOptions]="{standalone: true}"></textarea>
+            <textarea
+                #autoResize
+                [(ngModel)]="currentDictationContent"
+                (ngModelChange)="updateDictationContent(); autoGrowTextArea(autoResize)"
+                [ngModelOptions]="{standalone: true}">
+            </textarea>
         </div>
     </fieldset>
 
