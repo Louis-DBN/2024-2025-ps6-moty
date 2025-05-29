@@ -30,8 +30,8 @@ export class DictationSettingsComponent implements OnInit{
 
     @ViewChild("dictationsPopup") dictationsPopup !: DictationSelectorComponent
 
-    currentDictationTitle:string="Aucun"
-    currentDictationContent:string="Aucune Dictée Sélectionnée";
+    currentDictationTitle: string = "Nouvelle course";
+    currentDictationContent: string = "";
 
     constructor(
       private dictationService: DictationService,
@@ -82,6 +82,7 @@ export class DictationSettingsComponent implements OnInit{
     // }
 
     updateDictationField(d:Dictation) {
+      if (!d || !d.content) return;
       this.currentDictation = d;
       this.form.get(this.control)?.setValue(d.content);
       this.currentDictationTitle = d.title
@@ -92,6 +93,9 @@ export class DictationSettingsComponent implements OnInit{
       let preview = d.content.length > 99 ? d.content.substring(0, 100) + "..." : d.content;
       if (confirm("Êtes-vous sûre de vouloir supprimer cette recopie? \n\nTitre : " + d.title + "\n\nContenu : " + preview)) {
         this.dictationService.deleteDictation(d.id);
+        if (this.currentDictation && this.currentDictation.id === d.id) {
+          this.resetDictation();
+        }
       }
     }
 
@@ -121,6 +125,12 @@ export class DictationSettingsComponent implements OnInit{
         this.currentDictation.content = this.currentDictationContent;
         this.dictationService.updateDictation(this.currentDictation.id, this.currentDictation);
       }
-      
+    }
+
+    resetDictation() {
+      this.currentDictation = undefined;
+      this.currentDictationTitle = 'Nouvelle dictée';
+      this.currentDictationContent = '';
+      this.form.get(this.control)?.setValue('');
     }
 }

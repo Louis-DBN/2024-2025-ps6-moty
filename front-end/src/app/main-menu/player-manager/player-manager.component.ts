@@ -62,6 +62,14 @@ export class PlayerManagerComponent implements OnInit {
       note: player.note,
     };
     this.editingPlayerId = player.id;
+
+    // Scroll to the form
+    setTimeout(() => {
+      const form = document.getElementById('player-edit-form');
+      if (form) {
+        form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 0);
   }
 
   deletePlayer(id: string): void {

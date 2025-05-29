@@ -33,3 +33,23 @@ div.content {
     }
 }
 
+.dictation-config {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  .reset {
+    margin-left: auto;
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .reset:hover {
+    background-color: #c0392b;
+  }
+}

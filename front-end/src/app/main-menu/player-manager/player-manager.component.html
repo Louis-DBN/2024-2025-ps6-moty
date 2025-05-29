@@ -24,13 +24,19 @@
 </div>
 
 <div class="player-manager">
-  <h1>👤 Ajouter, modifier ou supprimer un enfant</h1>
+  <h1>
+    👤
+    <ng-container *ngIf="isEditing; else addTitle">
+      Modifier {{ player.firstName }} {{ player.lastName }} — {{ player.disability }}
+    </ng-container>
+    <ng-template #addTitle>Ajouter un enfant</ng-template>
+  </h1>
 
-  <form (ngSubmit)="onSubmit()" #playerForm="ngForm">
+  <form id="player-edit-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
     <input type="text" name="firstName" [(ngModel)]="player.firstName" placeholder="Prénom" required>
     <input type="text" name="lastName" [(ngModel)]="player.lastName" placeholder="Nom" required>
     <input type="date" name="dateOfBirth" [(ngModel)]="player.dateOfBirth" required>
-    <input type="text" name="disability" [(ngModel)]="player.disability" placeholder="Handicap" required>
+    <input type="text" name="disability" [(ngModel)]="player.disability" placeholder="Trouble" required>
     <textarea [(ngModel)]="player.note" name="note" placeholder="Note ou commentaire (facultatif)"></textarea>
     <button type="submit">{{ isEditing ? 'Modifier' : 'Créer' }}</button>
     <button *ngIf="isEditing" type="button" (click)="cancelEdit()">Annuler</button>

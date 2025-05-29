@@ -56,7 +56,7 @@ constructor(private settingService: SettingsService, private playerService: Play
     console.log("Current player Id : "+this.currentPlayerId)
 
     this.settingService.raceSettings$.subscribe((settings: Settings) => {
-      this.raceSettingsForm.patchValue(settings);
+      this.raceSettingsForm.patchValue({...settings, dictationContent: ""});
       this.currentSettingsId = settings.id;
     });
 
