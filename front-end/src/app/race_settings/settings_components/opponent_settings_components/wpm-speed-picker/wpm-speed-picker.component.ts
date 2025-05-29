@@ -1,10 +1,11 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
+import { WpmVisualizerComponent } from '../wpm-visualizer/wpm-visualizer.component';
 
 @Component({
   selector: 'app-wpm-speed-picker',
   standalone: true,
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, WpmVisualizerComponent],
   templateUrl: './wpm-speed-picker.component.html',
   styleUrl: './wpm-speed-picker.component.scss'
 })

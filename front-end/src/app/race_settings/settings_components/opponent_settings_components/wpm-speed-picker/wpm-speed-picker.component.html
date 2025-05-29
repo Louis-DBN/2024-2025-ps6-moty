@@ -15,5 +15,8 @@
         <input type="range" name="font_size" formControlName="{{control}}" min="2" max="30" value={{wordsPerMinute}} />
         <label for="difficulty">{{wordsPerMinute}} mots par minutes</label>
     </div>
-    
+    <app-wpm-visualizer
+        [wpm]="form.get(control)?.value"
+        [disabled]="isDisabled">
+    </app-wpm-visualizer>
 </fieldset>
