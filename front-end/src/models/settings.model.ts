@@ -17,9 +17,6 @@ export class Settings {
   opponent1Speed: number;
   opponent2Speed: number;
   stopOnError: boolean;
-  stopOpponentsOnError: boolean;
-  rewriteErrors: boolean;
-  stopOpponentOnRewrite: boolean;
   dictationContent: string;
   idPlayer: string;
 
@@ -38,9 +35,6 @@ export class Settings {
     this.opponent1Speed = options.opponent1Speed ?? 10;
     this.opponent2Speed = options.opponent2Speed ?? 10;
     this.stopOnError = options.stopOnError ?? false;
-    this.stopOpponentsOnError = options.stopOpponentsOnError ?? false;
-    this.rewriteErrors = options.rewriteErrors ?? false;
-    this.stopOpponentOnRewrite = options.stopOpponentOnRewrite ?? false;
     this.dictationContent = options.dictationContent ?? 'ERREUR: Aucun texte entré';
     this.idPlayer = options.idPlayer ?? '';
   }
