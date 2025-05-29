@@ -47,6 +47,12 @@ export class DictationSettingsComponent implements OnInit{
     }
 
     updateDictationContent() {
+      let cleaned = this.currentDictationContent
+        .replace(/[\r\n]+/g, '')    // supprime tous les sauts de ligne
+        .replace(/ {2,}/g, ' ');    // remplace 2+ espaces par 1 espace
+      if (cleaned !== this.currentDictationContent) {
+        this.currentDictationContent = cleaned;
+      }
       this.form.get(this.control)?.setValue(this.currentDictationContent);
     }
 

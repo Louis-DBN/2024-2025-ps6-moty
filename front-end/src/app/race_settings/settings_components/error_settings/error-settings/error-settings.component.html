@@ -1,7 +1,7 @@
-
 <div [formGroup]="form">
     <div class="main">
         <input type="checkbox" id="error-stop-writing" formControlName="{{errorStopControl}}" />
         <label for="error-stop-writing">Empêcher la progression tant que l'erreur n'est pas corrigée</label>
     </div>  
 </div>
+<app-error-preview [errorOnStop]="form.get(errorStopControl)?.value"></app-error-preview>
