@@ -25,6 +25,7 @@ export class SettingsService {
           this.raceSettings$.next(settings);
         } else {
           const defaultSettings = new Settings({ idPlayer: String(playerId) });
+          console.log("defaultSettings", defaultSettings);
           this.createSettings(defaultSettings).subscribe((created) => {
             this.raceSettings$.next(created);
           });

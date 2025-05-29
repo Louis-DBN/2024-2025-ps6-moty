@@ -54,19 +54,28 @@ export class EndScreenComponent implements AfterViewInit {
   dictations: Dictation[] = [];
 
 
-  displayPage(time:string, position:string, first:string, second:string, third:string) {
+  displayPage(time: string, position: string, first: string, second: string, third: string) {
     this.state = 'visible';
     this.opponentsEnabled = true;
-    this.podium.setPositionColors(first,second,third);
-    this.time.nativeElement.textContent = time;
-    this.position.nativeElement.textContent = position;
+    this.podium?.setPositionColors(first, second, third);
+    if (this.time?.nativeElement) {
+      this.time.nativeElement.textContent = time;
+    }
+    if (this.position?.nativeElement) {
+      this.position.nativeElement.textContent = position;
+      this.position.nativeElement.style.display = "";
+    }
   }
 
-  displayPageSolo(time:string, player:string) {
+  displayPageSolo(time: string, player: string) {
     this.state = 'visible';
     this.opponentsEnabled = false;
-    this.time.nativeElement.textContent = time;
-    this.position.nativeElement.style.display = "none";
+    if (this.time?.nativeElement) {
+      this.time.nativeElement.textContent = time;
+    }
+    if (this.position?.nativeElement) {
+      this.position.nativeElement.style.display = "none";
+    }
   }
 
   hidePage() {

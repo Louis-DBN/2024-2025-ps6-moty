@@ -1,7 +1,5 @@
-import { Component, EventEmitter, Input, OnInit, Output, ViewChild } from '@angular/core';
-import { FormGroup, NgModel, ReactiveFormsModule } from '@angular/forms';
-import { CustomDictationPickerComponent } from '../custom-dictation-picker/custom-dictation-picker.component';
-import { RandomDictationPickerComponent } from '../random-dictation-picker/random-dictation-picker.component';
+import { Component, ElementRef, Input, OnInit, ViewChild } from '@angular/core';
+import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { DictationSelectorComponent } from 'src/app/dictation-selector/dictation-selector.component';
 import { Dictation } from 'src/models/dictation.model';
 import { Router } from '@angular/router';
@@ -11,7 +9,7 @@ import { FormsModule } from '@angular/forms';
 @Component({
   selector: 'app-dictation-settings',
   standalone: true,
-  imports: [ReactiveFormsModule, CustomDictationPickerComponent, RandomDictationPickerComponent, DictationSelectorComponent, FormsModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DictationSelectorComponent, FormsModule, ReactiveFormsModule],
   templateUrl: './dictation-settings.component.html',
   styleUrl: './dictation-settings.component.scss'
 })
@@ -22,6 +20,8 @@ export class DictationSettingsComponent implements OnInit{
     @Input() 
     public form!: FormGroup;
 
+    @ViewChild('autoResize') autoResizeTextArea!: ElementRef<HTMLTextAreaElement>;
+
     dictations:Dictation[] = [];
 
     currentDictation?:Dictation;
@@ -30,8 +30,8 @@ export class DictationSettingsComponent implements OnInit{
 
     @ViewChild("dictationsPopup") dictationsPopup !: DictationSelectorComponent
 
-    currentDictationTitle:string="Aucun"
-    currentDictationContent:string="Aucune Dictée Sélectionnée";
+    currentDictationTitle: string = "Nouvelle course";
+    currentDictationContent: string = "";
 
     constructor(
       private dictationService: DictationService,
@@ -47,6 +47,12 @@ export class DictationSettingsComponent implements OnInit{
     }
 
     updateDictationContent() {
+      let cleaned = this.currentDictationContent
+        .replace(/[\r\n]+/g, '')    // supprime tous les sauts de ligne
+        .replace(/ {2,}/g, ' ');    // remplace 2+ espaces par 1 espace
+      if (cleaned !== this.currentDictationContent) {
+        this.currentDictationContent = cleaned;
+      }
       this.form.get(this.control)?.setValue(this.currentDictationContent);
     }
 
@@ -82,6 +88,7 @@ export class DictationSettingsComponent implements OnInit{
     // }
 
     updateDictationField(d:Dictation) {
+      if (!d || !d.content) return;
       this.currentDictation = d;
       this.form.get(this.control)?.setValue(d.content);
       this.currentDictationTitle = d.title
@@ -92,6 +99,9 @@ export class DictationSettingsComponent implements OnInit{
       let preview = d.content.length > 99 ? d.content.substring(0, 100) + "..." : d.content;
       if (confirm("Êtes-vous sûre de vouloir supprimer cette recopie? \n\nTitre : " + d.title + "\n\nContenu : " + preview)) {
         this.dictationService.deleteDictation(d.id);
+        if (this.currentDictation && this.currentDictation.id === d.id) {
+          this.resetDictation();
+        }
       }
     }
 
@@ -121,6 +131,23 @@ export class DictationSettingsComponent implements OnInit{
         this.currentDictation.content = this.currentDictationContent;
         this.dictationService.updateDictation(this.currentDictation.id, this.currentDictation);
       }
-      
+    }
+
+    resetDictation() {
+      this.currentDictation = undefined;
+      this.currentDictationTitle = 'Nouvelle course';
+      this.currentDictationContent = '';
+      this.form.get(this.control)?.setValue('');
+      // Remet la hauteur du textarea à l'état initial
+      setTimeout(() => {
+        if (this.autoResizeTextArea) {
+          this.autoResizeTextArea.nativeElement.style.height = 'auto';
+        }
+      });
+    }
+
+    autoGrowTextArea(textArea: HTMLTextAreaElement) {
+      textArea.style.height = 'auto';
+      textArea.style.height = textArea.scrollHeight + 'px';
     }
 }

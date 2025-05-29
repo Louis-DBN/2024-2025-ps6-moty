@@ -1,10 +1,8 @@
 <div [formGroup]="form">
     <div class="dictation-picker">
-        <!-- <app-random-dictation-picker (newRandomDictation)="updateCurrentDictation($event)"/>
-        <app-custom-dictation-picker (newDictation)="updateCurrentDictation($event)"/> -->
-        <input class="random" (click)="pickRandomDictation()" type="button" value="Choisir une dictée aléatoire" [disabled]="this.dictations.length == 0"/>
+        <input class="random" (click)="pickRandomDictation()" type="button" value="Choisir une course aléatoire" />
         <p>OU</p>
-        <input class="choose" (click)="chooseDictation()" type="button" value="Choisir une dictée parmis la liste" />
+        <input class="choose" (click)="chooseDictation()" type="button" value="Parcourir la liste des courses" />
     </div>
 
     <app-dictation-selector 
@@ -15,7 +13,9 @@
     
 
     <fieldset>
-        <legend>Dictée sélectionée</legend>
+        <legend>
+            {{ currentDictation == undefined ? 'Nouvelle course' : 'Course sélectionnée' }}
+        </legend>
         <div class="title">
             <p>Titre : </p>
             <input type="text" [(ngModel)]="currentDictationTitle" [ngModelOptions]="{standalone: true}"/>
@@ -24,14 +24,19 @@
         
         <div class="content">
             <p>Contenu : </p>
-            <textarea [(ngModel)]="currentDictationContent" (ngModelChange)="updateDictationContent()" [ngModelOptions]="{standalone: true}"></textarea>
+            <textarea
+                #autoResize
+                [(ngModel)]="currentDictationContent"
+                (ngModelChange)="updateDictationContent(); autoGrowTextArea(autoResize)"
+                [ngModelOptions]="{standalone: true}">
+            </textarea>
         </div>
     </fieldset>
 
     <div class="dictation-config">
-        <!-- <app-random-dictation-picker (newRandomDictation)="updateCurrentDictation($event)"/>
-        <app-custom-dictation-picker (newDictation)="updateCurrentDictation($event)"/> -->
-        <input class="create" (click)="createDictation()" type="button" value="Enregistrer la recopie" />
+        <input class="create" (click)="createDictation()" type="button" value="Créer une course" />
         <input class="edit" (click)="editDictation()" type="button" value="Enregistrer les modifications" [disabled]="this.currentDictation == undefined"/>
+        <input class="reset" (click)="resetDictation()" type="button" value="Réinitialiser" />
+
     </div>
 </div>

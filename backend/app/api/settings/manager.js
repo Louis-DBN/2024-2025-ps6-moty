@@ -17,9 +17,6 @@ function create(settings) {
   if (typeof settings.idPlayer === 'string') {
     settings.idPlayer = Number(settings.idPlayer);
   }
-  if (settings.dictationContent == '') {
-    settings.dictationContent = null;
-  }
   // Un seul Settings par joueur
   if (getByPlayerId(settings.idPlayer)) {
     throw new Error(`Settings already exist for playerId=${settings.idPlayer}`);

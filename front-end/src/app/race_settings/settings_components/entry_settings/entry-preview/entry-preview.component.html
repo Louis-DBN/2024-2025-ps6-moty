@@ -1,0 +1,13 @@
+<div class="preview-layout" [ngClass]="{'reverse': swapTextEntryPosition}">
+  <div class="preview-text">
+    <div *ngIf="color; else plainText" class="legend">
+      <span class="correct">Exemple d</span> <span class="error">e t</span> <span class="correct">ex</span> <span>te</span>
+    </div>
+    <ng-template #plainText>
+      <pre class="plain-preview">{{ previewText }}</pre>
+    </ng-template>
+  </div>
+  <div class="preview-input">
+    <div class="fake-input">Exemple de text|</div>
+  </div>
+</div>
