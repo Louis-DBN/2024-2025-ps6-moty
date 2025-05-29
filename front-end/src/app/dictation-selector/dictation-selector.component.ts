@@ -1,7 +1,5 @@
 import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
-import { Router } from '@angular/router';
 import { Dictation } from 'src/models/dictation.model';
-import { DictationService } from 'src/services/dictation.service';
 import { DictationSlotComponent } from './dictation-slot/dictation-slot.component';
 import { CommonModule, NgFor } from '@angular/common';
 import { trigger, state, style, transition, animate } from '@angular/animations';
