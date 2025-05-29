@@ -30,21 +30,22 @@ export class RaceSettingsFormComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
 
+  public defaultSettings = new Settings();
   raceSettingsForm = this.formBuilder.group({
-    fontSize: [30],
-    fontSpace:[1],
-    wordSpace:[1],
-    lineSpace:[1],
-    fontFamily:[FontFamilies.Arial],
-    vehicleType:[Vehicles.Car],
-    vehicleColor:[VehiclesColors.Blue],
-    swapTextEntryPosition:[false],
-    enableTextFollow:[true],
-    enableOpponents:[true],
-    opponent1Speed:[20],
-    opponent2Speed:[20],
-    stopOnError:[false],
-    dictationContent:[""]
+    fontSize: [this.defaultSettings.fontSize],
+    fontSpace: [this.defaultSettings.fontSpace],
+    wordSpace: [this.defaultSettings.wordSpace],
+    lineSpace: [this.defaultSettings.lineSpace],
+    fontFamily: [this.defaultSettings.fontFamily],
+    vehicleType: [this.defaultSettings.vehicleType],
+    vehicleColor: [this.defaultSettings.vehicleColor],
+    swapTextEntryPosition: [this.defaultSettings.swapTextEntryPosition],
+    enableTextFollow: [this.defaultSettings.enableTextFollow],
+    enableOpponents: [this.defaultSettings.enableOpponents],
+    opponent1Speed: [this.defaultSettings.opponent1Speed],
+    opponent2Speed: [this.defaultSettings.opponent2Speed],
+    stopOnError: [this.defaultSettings.stopOnError],
+    dictationContent: [this.defaultSettings.dictationContent]
   });
 
 

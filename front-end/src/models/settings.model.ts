@@ -22,7 +22,7 @@ export class Settings {
 
   constructor(options: Partial<Settings> = {}) {
     this.id = options.id;
-    this.fontSize = options.fontSize ?? 20;
+    this.fontSize = options.fontSize ?? 30;
     this.fontSpace = options.fontSpace ?? 1;
     this.wordSpace = options.wordSpace ?? 1;
     this.lineSpace = options.lineSpace ?? 1;
@@ -34,8 +34,8 @@ export class Settings {
     this.enableOpponents = options.enableOpponents ?? true;
     this.opponent1Speed = options.opponent1Speed ?? 10;
     this.opponent2Speed = options.opponent2Speed ?? 10;
-    this.stopOnError = options.stopOnError ?? false;
-    this.dictationContent = options.dictationContent ?? 'ERREUR: Aucun texte entré';
+    this.stopOnError = options.stopOnError ?? true;
+    this.dictationContent = options.dictationContent ?? '';
     this.idPlayer = options.idPlayer ?? '';
   }
 }

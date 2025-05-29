@@ -15,6 +15,6 @@ module.exports = new BaseModel('Settings', {
   opponent1Speed: Joi.number().when('enableOpponents', { is: true, then: Joi.required(), otherwise: Joi.optional() }),
   opponent2Speed: Joi.number().when('enableOpponents', { is: true, then: Joi.required(), otherwise: Joi.optional() }),
   stopOnError: Joi.boolean().required(),
-  dictationContent: Joi.string().required(),
+  dictationContent: Joi.string().allow("").required(),
   idPlayer: Joi.number().required(),
 })
