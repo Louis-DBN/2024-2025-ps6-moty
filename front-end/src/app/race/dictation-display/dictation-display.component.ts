@@ -14,6 +14,7 @@ export class DictationDisplayComponent{
   content!:string;
 
   @Output() inputErrorEvent: EventEmitter<boolean> = new EventEmitter();
+  @Output() nextStepEvent: EventEmitter<number> = new EventEmitter();
 
   processedHtml!: SafeHtml;
 
@@ -21,15 +22,47 @@ export class DictationDisplayComponent{
 
   completedWords:number = 0;
 
+  currentStep:number = 0;
+
+  stepsError: number[] = [0,0,0,0];
+  stepsIndex: number[] = [0,0,0,0];
+  misspelledWords: string[] = [];
+
   constructor(private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
     
   }
 
+  updateCurrentStep() {
+    if (this.currentStep == 3) {
+      return;
+    }
+    if (this.completedWords > this.stepsIndex[this.currentStep+1]) {
+      this.nextStepEvent.emit(this.currentStep);
+      this.currentStep++;
+    }
+  }
+
+  initStepsIndex() {
+    if (!this.content) {
+      console.error("PAS DE CONTENT");
+      return;
+    }
+
+    let split:number = Math.floor(this.content.length/4);
+
+    for (let i =0; i < 4 ; i++) {
+      this.stepsIndex[i] = split*i;
+    }
+    this.stepsIndex[3] += this.content.length - split*3
+  }
+
   setContent(content:string) {
     this.content = content
     this.updateProcessedHtml(this.content);
+
+    this.initStepsIndex();
   }
 
   getContent():string {
@@ -93,6 +126,11 @@ export class DictationDisplayComponent{
       this.updateProcessedHtml(finalString + contentWords.slice(i,contentWords.length).join(" "));
     }
 
+    this.updateCurrentStep();
+
+    if (this.hasError) {
+      this.stepsError[this.currentStep]++;
+    }
     this.inputErrorEvent.emit(this.hasError);
     return this.completedWords;
   }

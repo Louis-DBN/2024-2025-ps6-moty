@@ -8,7 +8,7 @@ module.exports = new BaseModel('RaceStatistics', {
   objectiveWpm: Joi.number().integer().required(),
   minimumWpm: Joi.number().integer().required(),
   date: Joi.date().iso().required(),
-  misspelledWords: Joi.array().items(Joi.string()).required(),
+  misspelledWords: Joi.array().items(Joi.string()).required().default([]),
   steps: Joi.array().items(
     Joi.object({
       stepNumber: Joi.number().integer().required(),

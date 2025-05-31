@@ -20,6 +20,7 @@ import { CommonModule, NgIf } from '@angular/common';
 })
 export class DictationComponent implements AfterViewInit{
   @Output() percentageUpdate: EventEmitter<number> = new EventEmitter();
+  @Output() newStepEvent: EventEmitter<number> = new EventEmitter();
 
   @ViewChild('display') display!: DictationDisplayComponent;
   @ViewChild('input') input!: ElementRef;
@@ -38,6 +39,8 @@ export class DictationComponent implements AfterViewInit{
 
 
   constructor(private el: ElementRef) {}
+
+  
   
   ngOnInit(): void {
     
@@ -46,6 +49,10 @@ export class DictationComponent implements AfterViewInit{
   ngAfterViewInit(): void {
     this.display.inputErrorEvent.subscribe((value: boolean) => {
       this.hasError = value;
+    });
+
+    this.display.nextStepEvent.subscribe((value: number) => {
+      this.newStepEvent.emit(value);
     });
   }
 
@@ -102,9 +109,12 @@ export class DictationComponent implements AfterViewInit{
       } else {
         completedWords = written.split(" ").length-1;
       }
-      
     }
-    this.percentageUpdate.emit((completedWords / this.display.getContent().split(" ").length) * 100)
+    let newPercentage:number = (completedWords / this.display.getContent().split(" ").length) * 100
+    if (newPercentage >= 100) {
+      this.newStepEvent.emit(3);
+    }
+    this.percentageUpdate.emit(newPercentage);
   }
 
   start() {
