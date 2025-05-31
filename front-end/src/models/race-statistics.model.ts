@@ -3,8 +3,8 @@ export interface RaceStatistics {
     playerId: string;
     raceContent: string;
     playerContent: string;
-    objectiveTimerMs: number;
-    minimumTimerMs: number;
+    objectiveWpm: number;
+    minimumWpm: number;
     date: Date;
     misspelledWords: string[];
     steps: RaceStep[];

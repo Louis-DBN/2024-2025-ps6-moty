@@ -74,6 +74,7 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
     this.updateMeanAccuracy();
     this.updateMostFrequentlyMisspelled();
     this.createAccuracyGraph(5);
+    this.createSpeedGraph(5);
   }
 
 
@@ -117,7 +118,7 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
     return this.computeTotalNbWords(rs) / (this.computeTotalTimeMs(rs)/(1000*60)) // We put the time in minutes
   }
 
-  computeAverageWpmSpeed():number {
+  computeAverageTotalWpmSpeed():number {
     if (!this.playerStats) return 0;
 
     let speedSum:number = 0;
@@ -150,7 +151,7 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   }
 
   updateAverageTotalWpmSpeed() {
-    this.averageTotalWpmSpeed = Math.round(this.computeAverageWpmSpeed() * 10)/10 ;
+    this.averageTotalWpmSpeed = Math.round(this.computeAverageTotalWpmSpeed() * 10)/10 ;
   }
 
   computeMostFrequentlyMisspelled() {
@@ -200,15 +201,24 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   // }
   generateLabels(n:number):string[] {
     const mostRecentStats: string[] = [...this.playerStats]
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
       .slice(0, n)
-      .map(stat => new Date(stat.date).toLocaleDateString());
+      .map(stat => 
+      new Date(stat.date).toLocaleString('fr-FR', 
+        {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        })
+      );
     return mostRecentStats;
   }
 
   generateAccuracyData(n:number):number[] {
     const mostRecentStats: number[] = [...this.playerStats]
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
       .slice(0, n)
       .map(stat => this.computeAccuracy(stat));
 
@@ -236,41 +246,67 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
     });
   }
 
-  generateObjectiveTimerData(n:number):number[] {
+  generateObjectiveWpmData(n:number):number[] {
     const mostRecentStats: number[] = [...this.playerStats]
-      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
       .slice(0, n)
-      .map(stat => stat.objectiveTimerMs);
-
+      .map(stat => stat.objectiveWpm);
     console.log(mostRecentStats);
     return mostRecentStats;
   }
 
-  // creerGraphiqueTemps(n:number) {
-  //   const ctx = this.speedCanvas.nativeElement.getContext('2d');
-  //   this.tempsChart = new Chart(ctx!, {
-  //     type: 'line',
-  //     data: {
-  //       labels: this.generateLabels(n),
-  //       datasets: [
-  //         {
-  //           label: 'Temps réel (s)',
-  //           data: this.enfant.tests.map((t: any) => t.tempsReel),
-  //           borderColor: '#60a5fa',
-  //           backgroundColor: 'rgba(96,165,250,0.2)',
-  //           fill: true,
-  //           tension: 0.4
-  //         },
-  //         {
-  //           label: 'Temps parfait (s)',
-  //           data: this.enfant.tests.map((t: any) => t.tempsParfait || 0),
-  //           borderColor: '#10b981',
-  //           backgroundColor: 'rgba(16,185,129,0.2)',
-  //           fill: true,
-  //           tension: 0.4
-  //         }
-  //       ]
-  //     }
-  //   });
-  // }
+  generateMinimumWpmData(n:number):number[] {
+    const mostRecentStats: number[] = [...this.playerStats]
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .slice(0, n)
+      .map(stat => stat.minimumWpm);
+    console.log(mostRecentStats);
+    return mostRecentStats;
+  }
+
+  generatePlayerWpmData(n:number):number[] {
+    const mostRecentStats: number[] = [...this.playerStats]
+      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .slice(0, n)
+      .map(stat => this.computeTotalWpmSpeed(stat));
+    console.log(mostRecentStats);
+    return mostRecentStats;
+  }
+
+  createSpeedGraph(n:number) {
+    const ctx = this.speedCanvas.nativeElement.getContext('2d');
+    this.tempsChart = new Chart(ctx!, {
+      type: 'line',
+      data: {
+        labels: this.generateLabels(n),
+        datasets: [
+          {
+            label: 'Vitesse du joueur',
+            data: this.generatePlayerWpmData(n),
+            borderColor: '#F59E0B',
+            backgroundColor: 'rgba(245, 158, 11, 0.2)',
+            fill: true,
+            tension: 0.2
+          },
+          {
+            label: 'Vitesse objectif',
+            data: this.generateObjectiveWpmData(n),
+            borderColor: '#3B82F6',
+            backgroundColor: 'rgba(59, 130, 246, 0.2)',
+            fill: true,
+            tension: 0.2
+          },
+          {
+            label: 'Vitesse minimum',
+            data: this.generateMinimumWpmData(n),
+            borderColor: '#EF4444',
+            backgroundColor: 'rgba(239, 68, 68, 0.2)',
+            fill: true,
+            tension: 0.2
+          }
+          
+        ]
+      }
+    });
+  }
 }
