@@ -12,6 +12,7 @@ import { RacetrackComponent } from './racetrack/racetrack.component';
 import { StartScreenComponent } from './start-screen/start-screen.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
+import { StatsService } from 'src/services/stats.service';
 
 @Component({
   selector: 'app-race',
@@ -59,7 +60,9 @@ export class RaceComponent implements AfterViewInit{
 
   constructor(
     private settingsService: SettingsService,
-    private cdr: ChangeDetectorRef
+    private cdr: ChangeDetectorRef,
+    private playerService: PlayerService,
+    private statsService : StatsService 
   ) {}
 
   ngOnInit(): void {
@@ -175,8 +178,12 @@ export class RaceComponent implements AfterViewInit{
       erreurs: this.dictation.getErrorCount(),       
       motsDifficiles: this.dictation.getWrongWords() 
     };
-    
 
+    this.statsService.createStat(stat).subscribe({
+    next: () => console.log('Stat enregistrée dans le backend ✅'),
+    error: (err) => console.error('Erreur enregistrement stats ❌', err),
+    
+});
 
 
     if (!this.opponenentsEnabled) {
