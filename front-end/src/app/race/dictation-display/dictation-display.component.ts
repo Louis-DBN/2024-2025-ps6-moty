@@ -189,6 +189,8 @@ export class DictationDisplayComponent{
     this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(this.content);
     this.hasError = false;
     this.completedWords = 0;
+    this.stepsError = [0,0,0,0];
+    this.stepsIndex = [0,0,0,0];
   }
   
 }
