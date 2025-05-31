@@ -12,6 +12,7 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 })
 export class DictationDisplayComponent{
   content!:string;
+  contentWords: number = 0;
 
   @Output() inputErrorEvent: EventEmitter<boolean> = new EventEmitter();
   @Output() nextStepEvent: EventEmitter<number> = new EventEmitter();
@@ -34,11 +35,13 @@ export class DictationDisplayComponent{
     
   }
 
+  // Changes step value depending on the player's advancment
   updateCurrentStep() {
     if (this.currentStep == 3) {
       return;
     }
-    if (this.completedWords > this.stepsIndex[this.currentStep+1]) {
+    if (this.completedWords >= this.stepsIndex[this.currentStep+1]) {
+      console.log("NEXT STEP");
       this.nextStepEvent.emit(this.currentStep);
       this.currentStep++;
     }
@@ -50,19 +53,21 @@ export class DictationDisplayComponent{
       return;
     }
 
-    let split:number = Math.floor(this.content.length/4);
+    let split:number = Math.floor(this.contentWords/4);
 
     for (let i =0; i < 4 ; i++) {
       this.stepsIndex[i] = split*i;
     }
-    this.stepsIndex[3] += this.content.length - split*3
+    this.stepsIndex[3] += this.contentWords - split*3 - 1
   }
 
   setContent(content:string) {
     this.content = content
+    this.contentWords = content.split(" ").length;
     this.updateProcessedHtml(this.content);
 
     this.initStepsIndex();
+    console.log("Init steps : "+ this.stepsIndex)
   }
 
   getContent():string {
@@ -129,6 +134,7 @@ export class DictationDisplayComponent{
     this.updateCurrentStep();
 
     if (this.hasError) {
+      console.log("+1 error for step : " + this.currentStep)
       this.stepsError[this.currentStep]++;
     }
     this.inputErrorEvent.emit(this.hasError);

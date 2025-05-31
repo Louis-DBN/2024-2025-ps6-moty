@@ -24,17 +24,17 @@ export class RacetrackComponent {
   }
 
   advancePlayerCar(advancementPercentage: number): void {
-    console.log("Player advancement : "+advancementPercentage+"%");
+    // console.log("Player advancement : "+advancementPercentage+"%");
     this.player.advanceCar(advancementPercentage);
   }
 
   advanceOpponent1Car(advancementPercentage: number): void {
-    console.log("Opponent1 advancement : "+advancementPercentage+"%");
+    // console.log("Opponent1 advancement : "+advancementPercentage+"%");
     this.opponent1.advanceCar(advancementPercentage);
   }
 
   advanceOpponent2Car(advancementPercentage: number): void {
-    console.log("Opponent2 advancement : "+advancementPercentage+"%");
+    // console.log("Opponent2 advancement : "+advancementPercentage+"%");
     this.opponent2.advanceCar(advancementPercentage);
   }
 
