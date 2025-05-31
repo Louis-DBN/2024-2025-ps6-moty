@@ -67,6 +67,12 @@ export class RaceComponent implements AfterViewInit{
   ) {}
 
   ngOnInit(): void {
+    const playerId = this.playerService.currentPlayerId;
+
+    if (playerId) {
+      this.settingsService.loadSettingsForPlayer(playerId);
+    }
+
     this.settingsService.raceSettings$.subscribe((settings: Settings) => {
       if (settings) {
         this.raceSettings = settings;
