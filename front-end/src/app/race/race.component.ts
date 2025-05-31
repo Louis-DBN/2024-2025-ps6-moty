@@ -13,6 +13,7 @@ import { StartScreenComponent } from './start-screen/start-screen.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
 import { StatsService } from 'src/services/stats.service';
+import { PlayerService } from 'src/services/player.service';
 
 @Component({
   selector: 'app-race',
@@ -181,7 +182,7 @@ export class RaceComponent implements AfterViewInit{
 
     this.statsService.createStat(stat).subscribe({
     next: () => console.log('Stat enregistrée dans le backend ✅'),
-    error: (err) => console.error('Erreur enregistrement stats ❌', err),
+    error: (err:Error) => console.error('Erreur enregistrement stats ❌', err),
     
 });
 
