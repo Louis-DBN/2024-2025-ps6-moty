@@ -1,9 +1,9 @@
 const { Router } = require('express');
 const {
   getAll,
-  getByUser,
+  getByPlayer,
   createStat,
-  updateStat,
+  // updateStat,
   deleteStat
 } = require('./manager');
 const manageAllErrors = require('../../utils/routes/error-management');
@@ -22,7 +22,7 @@ router.get('/', (req, res) => {
 // GET stats d'un utilisateur
 router.get('/user/:userId', (req, res) => {
   try {
-    res.status(200).json(getByUser(req.params.userId));
+    res.status(200).json(getByPlayer(req.params.userId));
   } catch (err) {
     manageAllErrors(res, err);
   }
