@@ -28,6 +28,10 @@ export class PlayerService {
     });
   }
 
+  getPlayerById(playerId: string) {
+    return this.http.get<Player>(this.playerUrl + '/' + playerId, httpOptionsBase);
+  }
+
   createPlayer(player: Omit<Player, 'id'>) {
     this.http.post<Player>(this.playerUrl, player, httpOptionsBase).subscribe({
       next: (newPlayer) => {

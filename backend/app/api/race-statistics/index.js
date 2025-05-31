@@ -1,7 +1,7 @@
 const { Router } = require('express');
 const {
   getAll,
-  getByPlayer,
+  getStatsByPlayerId,
   createStat,
   // updateStat,
   deleteStat
@@ -20,13 +20,15 @@ router.get('/', (req, res) => {
 });
 
 // GET stats d'un utilisateur
-router.get('/user/:userId', (req, res) => {
+router.get('/player/:playerId', (req, res) => {
   try {
-    res.status(200).json(getByPlayer(req.params.userId));
+    const stats = getStatsByPlayerId(req.params.playerId);
+    res.status(200).json(stats);
   } catch (err) {
+    console.error("Error getting stats by player ID:", err);
     manageAllErrors(res, err);
   }
-});
+})
 
 // POST nouvelle stat
 router.post('/', (req, res) => {

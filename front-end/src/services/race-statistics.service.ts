@@ -24,8 +24,12 @@ export class RaceStatisticsService {
     });
   }
 
-  getDictationById(id: string): Observable<RaceStatistics> {
+  getStatisticsById(id: string): Observable<RaceStatistics> {
     return this.http.get<RaceStatistics>(`${this.statsUrl}/${id}`);
+  }
+
+  getStatisticsByPlayerId(playerId: string): Observable<RaceStatistics[]> {
+    return this.http.get<RaceStatistics[]>(`${this.statsUrl}/player/${playerId}`);
   }
 
 

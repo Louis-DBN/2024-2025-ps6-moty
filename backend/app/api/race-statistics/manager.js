@@ -4,8 +4,20 @@ function getAll() {
   return raceStatistics.get();
 }
 
-function getByPlayer(userId) {
-  return raceStatistics.get().filter(stat => stat.playerId === playerId);
+function getStatsByPlayerId(playerId) {
+  try {
+    const stats = raceStatistics.get();
+    console.log('Stats loaded:', stats.length);
+    const filtered = stats.filter(stat => {
+      // console.log('Checking stat:', stat.playerId);
+      console.log(String(stat.playerId) +"  "+ String(playerId));
+      return String(stat.playerId) == String(playerId);
+    });
+    return filtered;
+  } catch (e) {
+    console.error('Error in getStatsByPlayerId:', e.stack || e);
+    throw e;
+  }
 }
 
 function createStat(data) {
@@ -22,7 +34,7 @@ function deleteStat(id) {
 
 module.exports = {
   getAll,
-  getByPlayer,
+  getStatsByPlayerId,
   createStat,
   updateStat,
   deleteStat

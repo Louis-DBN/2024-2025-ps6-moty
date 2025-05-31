@@ -1,6 +1,6 @@
 export interface RaceStatistics {
     id: string;
-    playerId: number;
+    playerId: string;
     raceContent: string;
     playerContent: string;
     objectiveTimerMs: number;

@@ -2,8 +2,7 @@ const Joi = require('joi');
 const BaseModel = require('../utils/base-model.js');
 
 module.exports = new BaseModel('RaceStatistics', {
-  id: Joi.string().required(),
-  playerId: Joi.number().integer().required(),
+  playerId: Joi.string().required(),
   raceContent: Joi.string().required(),
   playerContent: Joi.string().required(),
   objectiveTimerMs: Joi.number().integer().required(),
