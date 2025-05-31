@@ -108,6 +108,8 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   }
 
   computeAverageWpmSpeed():number {
+    if (!this.playerStats) return 0;
+
     let speedSum:number = 0;
     
     for (let rs of this.playerStats) {
@@ -118,10 +120,12 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   }
 
   computeAccuracy(rs:RaceStatistics):number {
-    return (rs.misspelledWords.length / this.computeTotalNbWords(rs)) * 100;
+    return ((this.computeTotalNbWords(rs) - rs.misspelledWords.length)/ this.computeTotalNbWords(rs)) * 100;
   }
 
   computeMeanAccuracy():number {
+    if (!this.playerStats) return 0;
+    
     let accuracySum:number = 0;
     
     for (let rs of this.playerStats) {
@@ -132,11 +136,11 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   }
 
   updateMeanAccuracy() {
-    this.meanAccuracy = this.computeMeanAccuracy();
+    this.meanAccuracy = Math.round(this.computeMeanAccuracy() * 10)/10;
   }
 
   updateAverageTotalWpmSpeed() {
-    this.averageTotalWpmSpeed = this.computeAverageWpmSpeed();
+    this.averageTotalWpmSpeed = Math.round(this.computeAverageWpmSpeed() * 10)/10 ;
   }
 
   updateUI() {
