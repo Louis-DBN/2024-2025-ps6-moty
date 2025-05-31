@@ -12,7 +12,7 @@ import { RacetrackComponent } from './racetrack/racetrack.component';
 import { StartScreenComponent } from './start-screen/start-screen.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
-import { StatsService } from 'src/services/stats.service';
+import { RaceStatisticsService } from 'src/services/race-statistics.service';
 import { PlayerService } from 'src/services/player.service';
 
 @Component({
@@ -63,7 +63,7 @@ export class RaceComponent implements AfterViewInit{
     private settingsService: SettingsService,
     private cdr: ChangeDetectorRef,
     private playerService: PlayerService,
-    private statsService : StatsService 
+    private raceStatisticsService : RaceStatisticsService 
   ) {}
 
   ngOnInit(): void {
@@ -174,23 +174,22 @@ export class RaceComponent implements AfterViewInit{
   endRace() {
     this.pauseGlobalTimer();
     // ENREGISTRER LA STATISTIQUE
-    const stat = {
-      userId: 'clemence10',
-      //dicteeId: this.raceSettings.dictationId || 'd1',
-      //nom: this.raceSettings.dictationTitle || 'Dictée test',
-      //date: new Date().toISOString().slice(0, 10),
-      //difficulte: this.raceSettings.difficulty || 'Moyen',
-      tempsReel: this.globalTime,
-      tempsParfait: this.opponent1time,
-      erreurs: this.dictation.getErrorCount(),       
-      motsDifficiles: this.dictation.getWrongWords() 
-    };
+    // const stat = {
+    //   userId: 'clemence10',
+    //   //dicteeId: this.raceSettings.dictationId || 'd1',
+    //   //nom: this.raceSettings.dictationTitle || 'Dictée test',
+    //   //date: new Date().toISOString().slice(0, 10),
+    //   //difficulte: this.raceSettings.difficulty || 'Moyen',
+    //   tempsReel: this.globalTime,
+    //   tempsParfait: this.opponent1time,
+    //   erreurs: this.dictation.getErrorCount(),       
+    //   motsDifficiles: this.dictation.getWrongWords() 
+    // };
 
-    this.statsService.createStat(stat).subscribe({
-    next: () => console.log('Stat enregistrée dans le backend ✅'),
-    error: (err:Error) => console.error('Erreur enregistrement stats ❌', err),
-    
-});
+    // this.raceStatisticsService.createStatistics(stat).subscribe({
+    //     next: () => console.log('Stat enregistrée dans le backend ✅'),
+    //     error: (err:Error) => console.error('Erreur enregistrement stats ❌', err), 
+    // });
 
 
     if (!this.opponenentsEnabled) {

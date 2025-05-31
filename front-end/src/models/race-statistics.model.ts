@@ -1,5 +1,5 @@
-export interface DictationStatsDetail {
-    id: number;
+export interface RaceStatistics {
+    id: string;
     playerId: number;
     raceContent: string;
     playerContent: string;
