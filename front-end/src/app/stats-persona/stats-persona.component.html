@@ -34,7 +34,7 @@
 
       <p>🧠 <strong>Mots les plus souvent mal orthographiés :</strong></p>
       <ul>
-        <li *ngFor="let mot of motsFrequents">{{ mot.mot }}</li>
+        <li *ngFor="let mot of mostFrequentMisspellDisplay.slice(0,5)">{{ mot[0] }} x{{ mot[1] }}</li>
       </ul>
     </div>
 

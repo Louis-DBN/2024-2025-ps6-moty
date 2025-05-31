@@ -19,8 +19,8 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
   averageTotalWpmSpeed: number = 0;
   meanAccuracy: number = 0;
-  moyenneErreurs: number = 0;
-  motsFrequents: { mot: string, count: number }[] = [];
+  mostFrequentlyMisspelled: Map<string,number> = new Map<string, number>();
+  mostFrequentMisspellDisplay: [string,number][] = [];
 
   @ViewChild('erreurCanvas') erreurCanvas!: ElementRef<HTMLCanvasElement>;
   @ViewChild('tempsCanvas') tempsCanvas!: ElementRef<HTMLCanvasElement>;
@@ -67,6 +67,13 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
     private playerService: PlayerService,
     private raceStatisticsService: RaceStatisticsService
   ) {}
+
+   updateUI() {
+    console.log("STARTS INIT VIEW")
+    this.updateAverageTotalWpmSpeed();
+    this.updateMeanAccuracy();
+    this.updateMostFrequentlyMisspelled();
+  }
 
 
   ngOnInit(): void {
@@ -143,13 +150,18 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
     this.averageTotalWpmSpeed = Math.round(this.computeAverageWpmSpeed() * 10)/10 ;
   }
 
-  updateUI() {
-    console.log("STARTS INIT VIEW")
-    this.updateAverageTotalWpmSpeed();
-    this.updateMeanAccuracy();
+  computeMostFrequentlyMisspelled() {
+    for (let rs of this.playerStats) {
+      for (let word of rs.misspelledWords) {
+        this.mostFrequentlyMisspelled.set(word, (this.mostFrequentlyMisspelled.get(word) ?? 0) + 1)
+      }
+    }
   }
 
-
+  updateMostFrequentlyMisspelled() {
+    this.computeMostFrequentlyMisspelled();
+    this.mostFrequentMisspellDisplay = Array.from(this.mostFrequentlyMisspelled).sort((a, b) =>b[1] - a[1]);
+  }
 
     // if (this.player && this.player.tests) {
     //   const motsCounter: Record<string, number> = {};
