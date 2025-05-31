@@ -201,11 +201,11 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   // }
   generateLabels(n:number):string[] {
     const mostRecentStats: string[] = [...this.playerStats]
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       .slice(0, n)
-      .map(stat => 
-      new Date(stat.date).toLocaleString('fr-FR', 
-        {
+      .reverse()
+      .map(stat =>
+        new Date(stat.date).toLocaleString('fr-FR', {
           day: '2-digit',
           month: '2-digit',
           year: 'numeric',
@@ -218,8 +218,9 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
   generateAccuracyData(n:number):number[] {
     const mostRecentStats: number[] = [...this.playerStats]
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       .slice(0, n)
+      .reverse()
       .map(stat => this.computeAccuracy(stat));
 
     console.log(mostRecentStats);
@@ -248,8 +249,9 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
   generateObjectiveWpmData(n:number):number[] {
     const mostRecentStats: number[] = [...this.playerStats]
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       .slice(0, n)
+      .reverse()
       .map(stat => stat.objectiveWpm);
     console.log(mostRecentStats);
     return mostRecentStats;
@@ -257,8 +259,9 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
   generateMinimumWpmData(n:number):number[] {
     const mostRecentStats: number[] = [...this.playerStats]
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       .slice(0, n)
+      .reverse()
       .map(stat => stat.minimumWpm);
     console.log(mostRecentStats);
     return mostRecentStats;
@@ -266,8 +269,9 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
   generatePlayerWpmData(n:number):number[] {
     const mostRecentStats: number[] = [...this.playerStats]
-      .sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime())
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
       .slice(0, n)
+      .reverse()
       .map(stat => this.computeTotalWpmSpeed(stat));
     console.log(mostRecentStats);
     return mostRecentStats;
