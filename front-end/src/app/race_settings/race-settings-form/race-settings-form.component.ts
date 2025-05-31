@@ -1,4 +1,5 @@
 import { Component, inject, OnInit, ViewEncapsulation } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { FormBuilder, FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { SettingContainerComponent } from '../settings_components/setting-container/setting-container.component';
 import { FontSettingsComponent } from '../settings_components/font_settings_components/font-settings/font-settings.component';
@@ -12,8 +13,6 @@ import { FontFamilies } from "src/global/font_families_enum";
 import { Router } from '@angular/router';
 import { EntrySettingsComponent } from '../settings_components/entry_settings/entry-settings/entry-settings.component';
 import { VehicleSettingsComponent } from '../settings_components/vehicle_settings/vehicle-settings/vehicle-settings.component';
-import { DictationService } from 'src/services/dictation.service';
-import { Dictation } from 'src/models/dictation.model';
 import {SettingsService} from "../../../services/settings.service";
 import { PlayerService } from 'src/services/player.service';
 import {Settings} from "../../../models/settings.model";
@@ -21,7 +20,7 @@ import {Settings} from "../../../models/settings.model";
 @Component({
   selector: 'app-race-settings-form',
   standalone: true,
-  imports: [ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent, VehicleSettingsComponent ],
+  imports: [CommonModule, ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent, VehicleSettingsComponent ],
   templateUrl: './race-settings-form.component.html',
   styleUrl: './race-settings-form.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -31,29 +30,22 @@ export class RaceSettingsFormComponent implements OnInit {
   private formBuilder = inject(FormBuilder);
   private router = inject(Router);
 
-  stopOnError:boolean = false;
-  rewriteErrors:boolean = false;
-  // dictations!:Dictation[]
-
+  public defaultSettings = new Settings();
   raceSettingsForm = this.formBuilder.group({
-    fontSize: [30],
-    fontSpace:[1],
-    wordSpace:[1],
-    lineSpace:[1],
-    fontFamily:[FontFamilies.Arial],
-    vehicleType:[Vehicles.Car],
-    vehicleColor:[VehiclesColors.Blue],
-    swapTextEntryPosition:[false],
-    enableTextFollow:[true],
-    targetSpeed:[20],
-    enableOpponents:[true],
-    opponent1Speed:[20],
-    opponent2Speed:[20],
-    stopOnError:[false],
-    stopOpponentsOnError:[false],
-    rewriteErrors:[false],
-    stopOpponentOnRewrite:[false],
-    dictationContent:[""]
+    fontSize: [this.defaultSettings.fontSize],
+    fontSpace: [this.defaultSettings.fontSpace],
+    wordSpace: [this.defaultSettings.wordSpace],
+    lineSpace: [this.defaultSettings.lineSpace],
+    fontFamily: [this.defaultSettings.fontFamily],
+    vehicleType: [this.defaultSettings.vehicleType],
+    vehicleColor: [this.defaultSettings.vehicleColor],
+    swapTextEntryPosition: [this.defaultSettings.swapTextEntryPosition],
+    enableTextFollow: [this.defaultSettings.enableTextFollow],
+    enableOpponents: [this.defaultSettings.enableOpponents],
+    opponent1Speed: [this.defaultSettings.opponent1Speed],
+    opponent2Speed: [this.defaultSettings.opponent2Speed],
+    stopOnError: [this.defaultSettings.stopOnError],
+    dictationContent: [this.defaultSettings.dictationContent]
   });
 
 
@@ -66,7 +58,7 @@ constructor(private settingService: SettingsService, private playerService: Play
     console.log("Current player Id : "+this.currentPlayerId)
 
     this.settingService.raceSettings$.subscribe((settings: Settings) => {
-      this.raceSettingsForm.patchValue(settings);
+      this.raceSettingsForm.patchValue({...settings, dictationContent: ""});
       this.currentSettingsId = settings.id;
     });
 

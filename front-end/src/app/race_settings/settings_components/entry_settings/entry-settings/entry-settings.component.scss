@@ -1,0 +1,24 @@
+.settings-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2px; 
+}
+
+app-entry-preview {
+  margin-top: 1rem;
+}
+
+.preview-layout {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.preview-layout.reverse {
+  flex-direction: row-reverse;
+}
+
+.preview-text, .preview-input {
+  flex: 1;
+}

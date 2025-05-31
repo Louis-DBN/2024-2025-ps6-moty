@@ -1,3 +1,5 @@
+@import '../../styles/variables.scss';
+
 div#dictation-screen {
     position: fixed;
     // visibility: hidden;
@@ -16,14 +18,14 @@ div#dictation-screen {
 
 div.dictation-container {
     position: fixed;
-    top: 17vh;
+    top: $app-header-size;
     background-color: white;
     border-radius: 20px;
     height: 80vh;
     width: 60vw;
 
 
-        
+
 
     .close {
         width: 6%;
@@ -40,7 +42,7 @@ div.dictation-container {
     .close:hover {
         background-color: #820c18;
     }
-    
+
 
     h1 {
         text-align: center;
@@ -64,10 +66,9 @@ div.dictation-container {
         }
     }
 
-    
+
 }
 
 
 
-    
-    
+

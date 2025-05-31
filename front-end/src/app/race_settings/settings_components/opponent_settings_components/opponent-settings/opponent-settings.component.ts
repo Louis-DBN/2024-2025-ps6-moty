@@ -11,9 +11,6 @@ import { WpmSpeedPickerComponent } from '../wpm-speed-picker/wpm-speed-picker.co
 })
 export class OpponentSettingsComponent implements OnInit {
     @Input()
-    targetSpeedControl:string = "";
-
-    @Input()
     enableOpponentsControl:string = "";
 
     @Input()

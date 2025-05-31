@@ -10,15 +10,12 @@ function getById(id) {
 
 function getByPlayerId(playerId) {
   const all = settingsModel.get();
-  return all.find((s) => s.idPlayer === playerId);
+  return all.find((s) => Number(s.idPlayer) === Number(playerId));
 }
 
 function create(settings) {
   if (typeof settings.idPlayer === 'string') {
     settings.idPlayer = Number(settings.idPlayer);
-  }
-  if (settings.dictationContent == '') {
-    settings.dictationContent = null;
   }
   // Un seul Settings par joueur
   if (getByPlayerId(settings.idPlayer)) {

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { MainMenuComponent } from './main-menu.component';
+import { OldMainMenuComponent } from './old-main-menu.component';
 
 describe('MainMenuComponent', () => {
-  let component: MainMenuComponent;
-  let fixture: ComponentFixture<MainMenuComponent>;
+  let component: OldMainMenuComponent;
+  let fixture: ComponentFixture<OldMainMenuComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [MainMenuComponent]
+      imports: [OldMainMenuComponent]
     })
     .compileComponents();
-    
-    fixture = TestBed.createComponent(MainMenuComponent);
+
+    fixture = TestBed.createComponent(OldMainMenuComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

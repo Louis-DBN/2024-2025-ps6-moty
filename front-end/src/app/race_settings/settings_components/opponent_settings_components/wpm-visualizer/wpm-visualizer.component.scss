@@ -1,0 +1,30 @@
+.wpm-visualizer {
+  font-family: 'Fugaz One', Arial, sans-serif;
+  font-size: 1.2rem;
+  letter-spacing: 0.05em;
+  margin: 0.5rem 0 0rem 0;
+  display: inline-block;
+
+  span {
+    transition: color 0.2s, text-shadow 0.2s;
+    color: #444;
+    text-shadow: none;
+    font-weight: normal;
+
+    &.active {
+      color: #ff8800;
+      text-shadow: 0 0 8px #ffd700, 0 0 2px #ff8800;
+      font-weight: bold;
+    }
+  }
+
+  &.disabled {
+    opacity: 0.5;
+    filter: grayscale(1);
+    pointer-events: none;
+    span.active {
+      color: #888 !important;
+      text-shadow: none !important;
+    }
+  }
+}
