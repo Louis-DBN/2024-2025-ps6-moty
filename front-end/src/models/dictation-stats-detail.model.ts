@@ -1,22 +1,18 @@
 export interface DictationStatsDetail {
     id: number;
-    name: string;
-    theme: string;
+    playerId: number;
+    raceContent: string;
+    playerContent: string;
+    objectiveTimerMs: number;
+    minimumTimerMs: number;
     date: Date;
-    score: number;
-    timeEmitted: number;
-    averageResponseTime: number;
-    totalWords: number;
-    responseAccuracy: number;
-    totalErrors: number;
-    averageErrorTime: number;
-    stdDeviationErrorTime: number;
-    steps: StepResult[];
+    misspelledWords: string[];
+    steps: RaceStep[];
   }
   
-  export interface StepResult {
+  export interface RaceStep {
     stepNumber: number;
-    responseTime: number;
-    errorMade: boolean;
+    playerTimerMs: number;
+    nbOfErrors: number;
   }
   
