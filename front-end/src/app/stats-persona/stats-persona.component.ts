@@ -22,8 +22,8 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   mostFrequentlyMisspelled: Map<string,number> = new Map<string, number>();
   mostFrequentMisspellDisplay: [string,number][] = [];
 
-  @ViewChild('erreurCanvas') erreurCanvas!: ElementRef<HTMLCanvasElement>;
-  @ViewChild('tempsCanvas') tempsCanvas!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('accuracyCanvas') accuracyCanvas!: ElementRef<HTMLCanvasElement>;
+  @ViewChild('speedCanvas') speedCanvas!: ElementRef<HTMLCanvasElement>;
   erreurChart: any;
   tempsChart: any;
 
@@ -73,6 +73,7 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
     this.updateAverageTotalWpmSpeed();
     this.updateMeanAccuracy();
     this.updateMostFrequentlyMisspelled();
+    this.createAccuracyGraph(5);
   }
 
 
@@ -82,16 +83,18 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
     this.playerService.getPlayerById(this.playerId).subscribe(player => {
       this.player = player;
+
+      this.raceStatisticsService.getStatisticsByPlayerId(this.playerId).subscribe(playerStats => {
+        this.playerStats = playerStats;
+        console.log("NUMBER OF STATS : "+this.playerStats.length);
+        for(let s of this.playerStats) {
+          console.log(s.playerContent);
+        }
+        this.updateUI();
+      });
     });
 
-    this.raceStatisticsService.getStatisticsByPlayerId(this.playerId).subscribe(playerStats => {
-      this.playerStats = playerStats;
-      console.log("NUMBER OF STATS : "+this.playerStats.length);
-      for(let s of this.playerStats) {
-        console.log(s.playerContent);
-      }
-      this.updateUI();
-    });
+    
   }
 
   ngAfterViewInit(): void {
@@ -195,31 +198,60 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
   //     this.creerGraphiqueTemps();
   //   }
   // }
+  generateLabels(n:number):string[] {
+    const mostRecentStats: string[] = [...this.playerStats]
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, n)
+      .map(stat => new Date(stat.date).toLocaleDateString());
+    return mostRecentStats;
+  }
 
-  // creerGraphiqueErreurs() {
-  //   const ctx = this.erreurCanvas.nativeElement.getContext('2d');
-  //   this.erreurChart = new Chart(ctx!, {
-  //     type: 'line',
-  //     data: {
-  //       labels: this.enfant.tests.map((t: any) => t.nom),
-  //       datasets: [{
-  //         label: `Erreurs - ${this.enfant.nom}`,
-  //         data: this.enfant.tests.map((t: any) => t.erreurs),
-  //         borderColor: '#f87171',
-  //         backgroundColor: 'rgba(248,113,113,0.2)',
-  //         fill: true,
-  //         tension: 0.4
-  //       }]
-  //     }
-  //   });
-  // }
+  generateAccuracyData(n:number):number[] {
+    const mostRecentStats: number[] = [...this.playerStats]
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, n)
+      .map(stat => this.computeAccuracy(stat));
 
-  // creerGraphiqueTemps() {
-  //   const ctx = this.tempsCanvas.nativeElement.getContext('2d');
+    console.log(mostRecentStats);
+    return mostRecentStats;
+  }
+
+
+  createAccuracyGraph(n:number) {
+    const ctx = this.accuracyCanvas.nativeElement.getContext('2d');
+    this.erreurChart = new Chart(ctx!, {
+      type: 'line',
+      data: {
+        labels: this.generateLabels(n), //this.player.tests.map((t: any) => t.nom),
+        datasets: [{
+          label: "Précision sur les 5 dernières dictées",
+          // data: this.enfant.tests.map((t: any) => t.erreurs),
+          data: this.generateAccuracyData(n),
+          borderColor: '#f87171',
+          backgroundColor: 'rgba(248,113,113,0.2)',
+          fill: true,
+          tension: 0.2
+        }]
+      }
+    });
+  }
+
+  generateObjectiveTimerData(n:number):number[] {
+    const mostRecentStats: number[] = [...this.playerStats]
+      .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
+      .slice(0, n)
+      .map(stat => stat.objectiveTimerMs);
+
+    console.log(mostRecentStats);
+    return mostRecentStats;
+  }
+
+  // creerGraphiqueTemps(n:number) {
+  //   const ctx = this.speedCanvas.nativeElement.getContext('2d');
   //   this.tempsChart = new Chart(ctx!, {
   //     type: 'line',
   //     data: {
-  //       labels: this.enfant.tests.map((t: any) => t.nom),
+  //       labels: this.generateLabels(n),
   //       datasets: [
   //         {
   //           label: 'Temps réel (s)',
