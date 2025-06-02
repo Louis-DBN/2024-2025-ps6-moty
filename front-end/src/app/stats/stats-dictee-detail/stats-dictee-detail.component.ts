@@ -9,7 +9,7 @@ import { StatsProcessor } from 'src/global/stats-processor';
 @Component({
   selector: 'app-stats-dictee-detail',
   templateUrl: './stats-dictee-detail.component.html',
-  styleUrls: ['./stats-dictee-detail.component.css']
+  styleUrls: ['./stats-dictee-detail.component.scss']
 })
 export class StatsDicteeDetailComponent implements OnInit {
   playerId!: string;

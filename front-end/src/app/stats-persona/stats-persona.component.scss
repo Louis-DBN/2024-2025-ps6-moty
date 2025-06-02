@@ -1,3 +1,5 @@
+@import '../../styles/variables.scss';
+
 :root {
   --bg-color: #fdfde7;
   --card-bg: #ffffff;
@@ -122,7 +124,7 @@ canvas {
 
 .btn-retour {
   position: sticky;
-  top: 14vh;
+  top: $app-header-size;
   margin-bottom: 1rem;
   background-color: #edf2f7;
   border: none;
