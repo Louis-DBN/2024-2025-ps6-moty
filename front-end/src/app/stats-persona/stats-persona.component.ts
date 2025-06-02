@@ -236,14 +236,6 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
           }
           
         ]
-      },
-      options: {
-        scales: {
-          y: {
-            suggestedMin: 0,
-            suggestedMax: 100
-          }
-        }
       }
     });
   }
