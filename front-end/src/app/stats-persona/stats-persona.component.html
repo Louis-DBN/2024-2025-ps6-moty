@@ -15,12 +15,12 @@
         <p *ngIf="player.note"><em>"{{ player.note }}"</em></p>
       </div>
 
-      <!-- <h3>📚 Dictées passées</h3>
+      <h3>📚 Dictées passées</h3>
       <div class="tests">
-        <a *ngFor="let test of enfant.tests" [routerLink]="['/stats/persona', enfant.id, 'test', test.id]">
-          📄 {{ test.nom }} ({{ test.date }})
+        <a *ngFor="let rs of playerStats" [routerLink]="['/stats', player.id, 'race-stats', rs.id]">
+          📄 {{ statsProcessor.formatDate(rs.date) }}
         </a>
-      </div> -->
+      </div>
     </div>
   </div>
 

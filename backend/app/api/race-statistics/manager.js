@@ -4,6 +4,10 @@ function getAll() {
   return raceStatistics.get();
 }
 
+function getById(id) {
+  return raceStatistics.getById(id);
+}
+
 function getStatsByPlayerId(playerId) {
   try {
     const stats = raceStatistics.get();

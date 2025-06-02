@@ -1,6 +1,7 @@
 const { Router } = require('express');
 const {
   getAll,
+  getById,
   getStatsByPlayerId,
   createStat,
   // updateStat,
@@ -19,13 +20,22 @@ router.get('/', (req, res) => {
   }
 });
 
+// GET stats avec id
+router.get('/:id', (req, res) => {
+  try {
+    const stats = manager.getById(req.params.id);
+    res.json(stats);
+  } catch (err) {
+    manageAllErrors(res, err);
+  }
+})
+
 // GET stats d'un utilisateur
 router.get('/player/:playerId', (req, res) => {
   try {
     const stats = getStatsByPlayerId(req.params.playerId);
     res.status(200).json(stats);
   } catch (err) {
-    console.error("Error getting stats by player ID:", err);
     manageAllErrors(res, err);
   }
 })
