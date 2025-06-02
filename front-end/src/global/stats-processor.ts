@@ -44,8 +44,15 @@ export class StatsProcessor {
         return ((this.computeTotalNbWords(rs) - this.computeTotalNumberOfErrors(rs))/ this.computeTotalNbWords(rs)) * 100;
     }
 
-    msToMinutes(timeMs:number):string {
-        return (timeMs / (1000 * 60)) + ":" +  ((timeMs / 1000)%60) + "." + (timeMs%1000) ;
+    msToMinutes(timeMs: number): string {
+        const minutes = Math.floor(timeMs / 60000);
+        const seconds = Math.floor((timeMs % 60000) / 1000);
+        const milliseconds = timeMs % 1000;
+
+        const paddedSeconds = seconds.toString().padStart(2, '0');
+        const paddedMilliseconds = milliseconds.toString().padStart(3, '0');
+
+        return `${minutes}:${paddedSeconds}.${paddedMilliseconds}`;
     }
 
     private wpmToMs(rs:RaceStatistics, wpm:number):number {

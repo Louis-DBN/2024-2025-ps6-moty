@@ -7,9 +7,9 @@
 
     <h2>📄 {{ player.firstName }} {{ player.lastName.toUpperCase() }} - {{ statsProcessor.formatDate(raceStats.date) }}</h2>
 
-    <p>🕒 <strong>Temps réel :</strong> {{ statsProcessor.computeTotalWpmSpeed(raceStats) | number:'1.2-2' }} ({{statsProcessor.getPlayerTimerMinutes( raceStats )}})</p>
-    <p>🚗 <strong>Temps objectif :</strong> {{ raceStats.objectiveWpm | number:'1.2-2' }} ({{statsProcessor.getObjectiveTimerMinutes( raceStats )}})</p>
-    <p>🐢 <strong>Temps minimum :</strong> {{ raceStats.minimumWpm | number:'1.2-2' }} ({{statsProcessor.getMinimumTimerMinutes( raceStats )}})</p>
+    <p>🕒 <strong>Temps réel :</strong> {{ statsProcessor.computeTotalWpmSpeed(raceStats) | number:'1.2-2' }} mots/minutes ({{statsProcessor.getPlayerTimerMinutes( raceStats )}})</p>
+    <p>🚗 <strong>Temps objectif :</strong> {{ raceStats.objectiveWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getObjectiveTimerMinutes( raceStats )}})</p>
+    <p>🐢 <strong>Temps minimum :</strong> {{ raceStats.minimumWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getMinimumTimerMinutes( raceStats )}})</p>
     <p>❌ <strong>Erreurs :</strong> {{ statsProcessor.computeTotalNumberOfErrors( raceStats ) }}</p>
     <p>🧠 <strong>Mots mal orthographiés :</strong> {{ raceStats.misspelledWords }}</p>
 

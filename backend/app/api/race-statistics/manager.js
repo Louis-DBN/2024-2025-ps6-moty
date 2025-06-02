@@ -38,6 +38,7 @@ function deleteStat(id) {
 
 module.exports = {
   getAll,
+  getById,
   getStatsByPlayerId,
   createStat,
   updateStat,

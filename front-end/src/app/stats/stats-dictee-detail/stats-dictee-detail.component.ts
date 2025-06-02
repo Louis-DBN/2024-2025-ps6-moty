@@ -33,11 +33,14 @@ export class StatsDicteeDetailComponent implements OnInit {
       this.player = player;
     });
 
+    console.log("stats ID = "+this.statsId);
+
     this.raceStatisticsService.getStatisticsById(this.statsId).subscribe(playerStats => {
       this.raceStats = playerStats;
+      this.statsProcessor = new StatsProcessor();
     });
 
-    this.statsProcessor = new StatsProcessor();
+    
     // if (this.enfantId && this.testsData[this.enfantId]) {
     //   this.test = this.testsData[this.enfantId].find(t => t.id === this.testId);
     // }
