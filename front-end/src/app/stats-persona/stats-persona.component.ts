@@ -153,7 +153,7 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
       data: {
         labels: this.generateLabels(n), //this.player.tests.map((t: any) => t.nom),
         datasets: [{
-          label: "Précision sur les 5 dernières dictées",
+          label: "Précision",
           // data: this.enfant.tests.map((t: any) => t.erreurs),
           data: this.generateAccuracyData(n),
           borderColor: '#f87171',

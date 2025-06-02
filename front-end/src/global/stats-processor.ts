@@ -47,7 +47,7 @@ export class StatsProcessor {
     msToMinutes(timeMs: number): string {
         const minutes = Math.floor(timeMs / 60000);
         const seconds = Math.floor((timeMs % 60000) / 1000);
-        const milliseconds = timeMs % 1000;
+        const milliseconds = Math.floor(timeMs % 1000);
 
         const paddedSeconds = seconds.toString().padStart(2, '0');
         const paddedMilliseconds = milliseconds.toString().padStart(3, '0');

@@ -16,9 +16,13 @@ div {
   }
 
   textarea {
-    width: 100%;
+    width: 50%;
     height: 40vh;
 
     margin-inline: 1vw;
+  }
+
+  app-dictation-display {
+    width: 50%;
   }
 }

@@ -17,10 +17,11 @@ export class StartCountdownComponent{
     this.countdownDiv.nativeElement.style.setProperty("visibility", "visible");
     this.countdownDiv.nativeElement.textContent = "PRÊT ?";
     
-    await this.setNextCountdownValue("3", 5000);
+    await this.setNextCountdownValue("3", 1000);
     await this.setNextCountdownValue("2", 1000);
     await this.setNextCountdownValue("1", 1000);
     await this.setNextCountdownValue("PARTEZ !", 1000);
+    await this.setNextCountdownValue("", 1000);
 
     this.countdownDiv.nativeElement.style.setProperty("visibility", "hidden");
 
