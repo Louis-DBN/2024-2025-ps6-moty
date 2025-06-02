@@ -56,6 +56,7 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
       this.raceStatisticsService.getStatisticsByPlayerId(this.playerId).subscribe(playerStats => {
         this.playerStats = playerStats;
+        console.log("nb of stats : " + this.playerStats.length);
         this.statsProcessor = new StatsProcessor();
         this.updateUI();
       });
@@ -160,6 +161,14 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
           fill: true,
           tension: 0.2
         }]
+      },
+      options: {
+        scales: {
+          y: {
+            suggestedMin: 0,
+            suggestedMax: 100
+          }
+        }
       }
     });
   }
@@ -227,6 +236,14 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
           }
           
         ]
+      },
+      options: {
+        scales: {
+          y: {
+            suggestedMin: 0,
+            suggestedMax: 100
+          }
+        }
       }
     });
   }

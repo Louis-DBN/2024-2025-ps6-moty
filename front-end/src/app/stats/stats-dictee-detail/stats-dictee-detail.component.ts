@@ -33,6 +33,8 @@ export class StatsDicteeDetailComponent implements OnInit {
       this.player = player;
     });
 
+    console.log("player ID = "+this.playerId);
+
     console.log("stats ID = "+this.statsId);
 
     this.raceStatisticsService.getStatisticsById(this.statsId).subscribe(playerStats => {

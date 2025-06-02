@@ -3,7 +3,7 @@
 <button [routerLink]="['/stats', playerId]" class="btn-retour">⬅ Retour</button>
 
 <div class="main-dictation">
-  <div *ngIf="raceStats" class="detail-card">
+  <div *ngIf="raceStats && player" class="detail-card">
 
     <h2>📄 {{ player.firstName }} {{ player.lastName.toUpperCase() }} - {{ statsProcessor.formatDate(raceStats.date) }}</h2>
 
