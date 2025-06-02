@@ -10,7 +10,7 @@ import { StatsProcessor } from 'src/global/stats-processor';
 @Component({
   selector: 'app-stats-persona',
   templateUrl: './stats-persona.component.html',
-  styleUrls: ['./stats-persona.component.css']
+  styleUrls: ['./stats-persona.component.scss']
 })
 export class StatsPersonaComponent implements OnInit, AfterViewInit {
   playerId!: string;
