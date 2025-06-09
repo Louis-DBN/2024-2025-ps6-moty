@@ -29,9 +29,9 @@
         <tr *ngFor="let step of raceStats.steps;">
           <td>{{ step.stepNumber + 1 }}</td>
           <td>{{ statsProcessor.msToMinutes(step.playerTimerMs) }}</td>
-          <td>X</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
+          <td>{{ getPlayerPostion(step) }}</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
           <td>{{ step.nbOfErrors }}</td>
-          <td>X</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
+          <td>{{ statsProcessor.computeStepWpmSpeed(step) | number:'1.2-2' }}</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
           
         </tr>
       </tbody>

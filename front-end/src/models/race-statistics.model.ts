@@ -12,6 +12,7 @@ export interface RaceStatistics {
   
   export interface RaceStep {
     stepNumber: number;
+    nbOfWords: number;
     playerTimerMs: number;
     nbOfErrors: number;
   }
