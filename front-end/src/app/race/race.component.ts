@@ -220,7 +220,7 @@ export class RaceComponent implements AfterViewInit{
       objectiveWpm: this.raceSettings.opponent1Speed,
       minimumWpm: this.raceSettings.opponent2Speed,
       date: new Date(),
-      misspelledWords: [],// TODO : On ne récupère pas les mots pour l'instant;
+      misspelledWords: this.dictation.display.misspelledWords,// TODO : On ne récupère pas les mots pour l'instant;
       steps: this.generateSteps(),
     };
 
