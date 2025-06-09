@@ -28,6 +28,7 @@ export class DictationDisplayComponent{
   stepsError: number[] = [0,0,0,0];
   stepsIndex: number[] = [0,0,0,0];
   misspelledWords: string[] = [];
+  errorIndexes: number[] = [];
 
   constructor(private sanitizer: DomSanitizer) {}
 
@@ -133,8 +134,9 @@ export class DictationDisplayComponent{
 
     this.updateCurrentStep();
 
-    if (this.hasError) {
+    if (this.hasError && !this.errorIndexes.includes(this.completedWords) ) {
       console.log("+1 error for step : " + this.currentStep)
+      this.errorIndexes.push(this.completedWords);
       this.stepsError[this.currentStep]++;
     }
     this.inputErrorEvent.emit(this.hasError);
