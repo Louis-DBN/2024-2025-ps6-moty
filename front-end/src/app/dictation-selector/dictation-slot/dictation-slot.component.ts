@@ -1,9 +1,9 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-
+import { NgIf } from '@angular/common';
 @Component({
   selector: 'app-dictation-slot',
   standalone: true,
-  imports: [],
+  imports: [NgIf],
   templateUrl: './dictation-slot.component.html',
   styleUrl: './dictation-slot.component.scss'
 })
@@ -19,6 +19,9 @@ export class DictationSlotComponent {
 
   @Input()
   content!:string;
+
+  @Input() allowDelete: boolean = true;
+
 
   getDictation() {
     this.dictationSelected.emit();

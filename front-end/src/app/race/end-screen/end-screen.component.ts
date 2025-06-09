@@ -94,13 +94,6 @@ export class EndScreenComponent implements AfterViewInit {
     this.dictationChosen.emit(dictation);
   }
 
-  deleteDictation(d:Dictation) {
-    let preview = d.content.length > 99 ? d.content.substring(0, 100) + "..." : d.content;
-    if (confirm("Êtes-vous sûre de vouloir supprimer cette recopie? \n\nTitre : " + d.title + "\n\nContenu : " + preview)) {
-      this.dictationService.deleteDictation(d.id);
-    }
-  }
-
   ngAfterViewInit(): void {
     this.hidePage();
   }
