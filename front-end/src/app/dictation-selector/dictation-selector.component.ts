@@ -32,6 +32,7 @@ import { trigger, state, style, transition, animate } from '@angular/animations'
 export class DictationSelectorComponent implements OnInit{
   @Input()
   dictations:Dictation[] = [];
+  @Input() allowDeletion: boolean = true;
 
   @Output() dictationSelected: EventEmitter<Dictation> = new EventEmitter();
   @Output() dictationDeleted: EventEmitter<Dictation> = new EventEmitter();

@@ -8,8 +8,8 @@
         <app-dictation-selector 
             #dictationsPopup 
             [dictations]="dictations"
-            (dictationSelected)="onDictationChosen($event)"
-            (dictationDeleted)="deleteDictation($event)">
+            [allowDeletion]="false"
+            (dictationSelected)="onDictationChosen($event)">
         </app-dictation-selector>
 
         <div class="button-group">

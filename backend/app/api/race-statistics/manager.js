@@ -36,11 +36,19 @@ function deleteStat(id) {
   return raceStatistics.delete(id);
 }
 
+function deleteStatsByPlayerId(playerId) {
+  const stats = getStatsByPlayerId(playerId);
+  stats.forEach(stat => {
+    raceStatistics.delete(stat.id);
+  });
+}
+
 module.exports = {
   getAll,
   getById,
   getStatsByPlayerId,
   createStat,
   updateStat,
-  deleteStat
+  deleteStat,
+  deleteStatsByPlayerId
 };

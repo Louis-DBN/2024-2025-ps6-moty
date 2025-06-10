@@ -5,11 +5,12 @@ import { Dictation } from 'src/models/dictation.model';
 import { Router } from '@angular/router';
 import { DictationService } from 'src/services/dictation.service';
 import { FormsModule } from '@angular/forms';
+import { NgClass, NgIf } from '@angular/common';
 
 @Component({
   selector: 'app-dictation-settings',
   standalone: true,
-  imports: [ReactiveFormsModule, DictationSelectorComponent, FormsModule, ReactiveFormsModule],
+  imports: [ReactiveFormsModule, DictationSelectorComponent, FormsModule, ReactiveFormsModule, NgClass, NgIf],
   templateUrl: './dictation-settings.component.html',
   styleUrl: './dictation-settings.component.scss'
 })
@@ -33,6 +34,11 @@ export class DictationSettingsComponent implements OnInit{
     currentDictationTitle: string = "Nouvelle course";
     currentDictationContent: string = "";
 
+    feedbackMessage: string = '';
+    feedbackClass: string = '';
+
+    isDirty: boolean = false;
+
     constructor(
       private dictationService: DictationService,
       private router: Router
@@ -48,20 +54,24 @@ export class DictationSettingsComponent implements OnInit{
 
     updateDictationContent() {
       let cleaned = this.currentDictationContent
-        .replace(/[\r\n]+/g, '')    // supprime tous les sauts de ligne
-        .replace(/ {2,}/g, ' ');    // remplace 2+ espaces par 1 espace
-      if (cleaned !== this.currentDictationContent) {
-        this.currentDictationContent = cleaned;
-      }
+        .replace(/[\r\n]+/g, '')
+        .replace(/ {2,}/g, ' ');
+      this.currentDictationContent = cleaned;
+      this.markAsDirty();
       this.form.get(this.control)?.setValue(this.currentDictationContent);
     }
 
+    markAsDirty() {
+      this.isDirty = true;
+      this.feedbackMessage = '';
+    }
+
     emptyDictation(): Omit<Dictation, 'id'> {
-        return {
-          title: '',
-          content: '',
-        };
-      }
+      return {
+        title: '',
+        content: '',
+      };
+    }
 
     pickRandomDictation() {
       if (this.dictations.length == 0) {
@@ -74,7 +84,7 @@ export class DictationSettingsComponent implements OnInit{
       console.log(rand);
       console.log(this.dictations)
       this.updateDictationField(randomDict);
-
+      this.isDirty = false
       
     }
 
@@ -93,6 +103,7 @@ export class DictationSettingsComponent implements OnInit{
       this.form.get(this.control)?.setValue(d.content);
       this.currentDictationTitle = d.title
       this.currentDictationContent = d.content;
+      this.isDirty = false;
     }
 
     deleteDictation(d:Dictation) {
@@ -116,21 +127,31 @@ export class DictationSettingsComponent implements OnInit{
       this.dictationService.createDictation(this.dictation).subscribe({
         next: (newDictation) => {
           this.currentDictation = newDictation;
-          // optionally update the UI or form
+          this.dictation = this.emptyDictation();
+          this.isDirty = false;
+          this.feedbackMessage = 'Course créée avec succès.';
+          this.feedbackClass = 'success';
+        },
+        error: () => {
+          this.feedbackMessage = 'Erreur lors de la création de la course.';
+          this.feedbackClass = 'error';
         }
       });
-
-      this.dictation = this.emptyDictation();
     }
 
     editDictation() {
-      if (this.currentDictation == undefined) {
-        console.error("NO DICTATION TO EDIT");
-      } else {
-        this.currentDictation.title = this.currentDictationTitle;
-        this.currentDictation.content = this.currentDictationContent;
-        this.dictationService.updateDictation(this.currentDictation.id, this.currentDictation);
+      if (!this.currentDictation) {
+        this.feedbackMessage = 'Aucune course sélectionnée.';
+        this.feedbackClass = 'error';
+        return;
       }
+
+      this.currentDictation.title = this.currentDictationTitle;
+      this.currentDictation.content = this.currentDictationContent;
+      this.dictationService.updateDictation(this.currentDictation.id, this.currentDictation);
+      this.isDirty = false;
+      this.feedbackMessage = 'Modifications enregistrées.';
+      this.feedbackClass = 'success';
     }
 
     resetDictation() {
@@ -138,7 +159,10 @@ export class DictationSettingsComponent implements OnInit{
       this.currentDictationTitle = 'Nouvelle course';
       this.currentDictationContent = '';
       this.form.get(this.control)?.setValue('');
-      // Remet la hauteur du textarea à l'état initial
+      this.feedbackMessage = 'Course réinitialisée.';
+      this.feedbackClass = 'success';
+      this.isDirty = false;
+
       setTimeout(() => {
         if (this.autoResizeTextArea) {
           this.autoResizeTextArea.nativeElement.style.height = 'auto';

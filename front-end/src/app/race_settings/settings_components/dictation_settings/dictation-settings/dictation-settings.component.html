@@ -18,8 +18,10 @@
         </legend>
         <div class="title">
             <p>Titre : </p>
-            <input type="text" [(ngModel)]="currentDictationTitle" [ngModelOptions]="{standalone: true}"/>
-            <!-- <textarea>{{currentDictationTitle}}</textarea> -->
+            <input type="text" 
+                [(ngModel)]="currentDictationTitle" 
+                (ngModelChange)="markAsDirty()" 
+                [ngModelOptions]="{standalone: true}"/>
         </div>
         
         <div class="content">
@@ -34,9 +36,11 @@
     </fieldset>
 
     <div class="dictation-config">
-        <input class="create" (click)="createDictation()" type="button" value="Créer une course" />
-        <input class="edit" (click)="editDictation()" type="button" value="Enregistrer les modifications" [disabled]="this.currentDictation == undefined"/>
+        <input class="create" (click)="createDictation()" type="button" value="Créer une course" [disabled]="!isDirty"/>
+        <input class="edit" (click)="editDictation()" type="button" value="Enregistrer les modifications" [disabled]="!isDirty || currentDictation == undefined"/>
         <input class="reset" (click)="resetDictation()" type="button" value="Réinitialiser" />
-
+    </div>
+    <div class="feedback-message" [ngClass]="feedbackClass" *ngIf="feedbackMessage">
+        {{ feedbackMessage }}
     </div>
 </div>
