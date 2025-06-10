@@ -190,11 +190,13 @@ export class RaceComponent implements AfterViewInit{
 
   generateSteps(): {
     stepNumber: number;
+    nbOfWords: number;
     playerTimerMs: number;
     nbOfErrors: number;
   }[] {
     const steps: {
       stepNumber: number;
+      nbOfWords: number;
       playerTimerMs: number;
       nbOfErrors: number;
     }[] = [];
@@ -202,6 +204,9 @@ export class RaceComponent implements AfterViewInit{
     for (let i = 0; i < 4; i++) {
       steps.push({
         stepNumber: i,
+        nbOfWords: i === 4-1
+          ? this.dictation.display.contentWords - this.dictation.display.stepsIndex[i]
+          : this.dictation.display.stepsIndex[i + 1] - this.dictation.display.stepsIndex[i],
         playerTimerMs: this.stepTimerMs[i],
         nbOfErrors: this.dictation.display.stepsError[i]
       });
@@ -220,7 +225,7 @@ export class RaceComponent implements AfterViewInit{
       objectiveWpm: this.raceSettings.opponent1Speed,
       minimumWpm: this.raceSettings.opponent2Speed,
       date: new Date(),
-      misspelledWords: [],// TODO : On ne récupère pas les mots pour l'instant;
+      misspelledWords: this.dictation.display.misspelledWords,// TODO : On ne récupère pas les mots pour l'instant;
       steps: this.generateSteps(),
     };
 

@@ -1,4 +1,4 @@
-import { RaceStatistics } from "src/models/race-statistics.model"
+import { RaceStatistics, RaceStep } from "src/models/race-statistics.model"
 
 export class StatsProcessor {
 
@@ -30,6 +30,10 @@ export class StatsProcessor {
 
     computeTotalWpmSpeed(rs:RaceStatistics):number {
         return this.computeTotalNbWords(rs) / (this.computeTotalTimeMs(rs)/(1000*60)) // We put the time in minutes
+    }
+
+    computeStepWpmSpeed(step:RaceStep):number {
+        return step.nbOfWords / (step.playerTimerMs/(1000*60)) // We put the time in minutes
     }
 
     computeTotalNumberOfErrors(rs:RaceStatistics):number {

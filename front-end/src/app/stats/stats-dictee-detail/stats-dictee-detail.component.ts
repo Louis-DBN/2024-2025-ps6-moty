@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { Player } from 'src/models/player.model';
-import { RaceStatistics } from 'src/models/race-statistics.model';
+import { RaceStatistics, RaceStep } from 'src/models/race-statistics.model';
 import { PlayerService } from 'src/services/player.service';
 import { RaceStatisticsService } from 'src/services/race-statistics.service';
 import { StatsProcessor } from 'src/global/stats-processor';
@@ -46,6 +46,27 @@ export class StatsDicteeDetailComponent implements OnInit {
     // if (this.enfantId && this.testsData[this.enfantId]) {
     //   this.test = this.testsData[this.enfantId].find(t => t.id === this.testId);
     // }
+  }
+
+  getPlayerPostion(step:RaceStep): string {
+    let pos = step.stepNumber;
+    let wordSum = 0;
+    let timerSum = 0;
+    for (let i = 0; i < pos+1; i++) {
+      wordSum += this.raceStats.steps[i].nbOfWords;
+      timerSum += this.raceStats.steps[i].playerTimerMs;
+    }
+
+    let objectiveSpeed = (wordSum/this.raceStats.objectiveWpm)*60*1000
+    let minimumSpeed = (wordSum/this.raceStats.minimumWpm)*60*1000
+
+    if (timerSum < objectiveSpeed) {
+      return "Premier";
+    } else if (timerSum < minimumSpeed ) {
+      return "Deuxième";
+    } else {
+      return "Troisième";
+    }
   }
 
   

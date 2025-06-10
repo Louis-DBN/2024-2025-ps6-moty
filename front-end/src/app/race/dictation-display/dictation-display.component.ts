@@ -1,5 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { isEmpty } from 'rxjs';
+import { MisspelledWord } from 'src/global/misspelled_word';
 
 @Component({
   selector: 'app-dictation-display',
@@ -12,6 +14,7 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 })
 export class DictationDisplayComponent{
   content!:string;
+  //number of words in content
   contentWords: number = 0;
 
   @Output() inputErrorEvent: EventEmitter<boolean> = new EventEmitter();
@@ -28,6 +31,7 @@ export class DictationDisplayComponent{
   stepsError: number[] = [0,0,0,0];
   stepsIndex: number[] = [0,0,0,0];
   misspelledWords: string[] = [];
+  errorIndexes: number[] = [];
 
   constructor(private sanitizer: DomSanitizer) {}
 
@@ -134,13 +138,45 @@ export class DictationDisplayComponent{
     this.updateCurrentStep();
 
     if (this.hasError) {
-      console.log("+1 error for step : " + this.currentStep)
-      this.stepsError[this.currentStep]++;
+      if (!this.errorIndexes.includes(this.completedWords) ) {
+        console.log("+1 error for step : " + this.currentStep)
+        this.errorIndexes.push(this.completedWords);
+        this.stepsError[this.currentStep]++;
+        this.misspelledWords.push(this.getWordAt(this.completedWords));
+      }
+      //this.addMisspeledWord( , this.getWordAt(this.completedWords))
     }
+      
     this.inputErrorEvent.emit(this.hasError);
     return this.completedWords;
   }
 
+  // getMisspelledWord(word:string): MisspelledWord {
+  //   for (let w of this.misspelledWords) {
+  //     if (word == w.getWord()) {
+  //       return w;
+  //     }
+  //   }
+  //   let newMisspell:MisspelledWord = new MisspelledWord(word);
+  //   this.misspelledWords.push(newMisspell);
+  //   return newMisspell;
+  // }
+
+  // computeError(original:string, error:string): string {
+  //   if (error.length >= original.length) {
+  //     return error;
+  //   }
+  //   return error + original.slice(error.length)
+  // }
+
+  getWordAt(index:number): string {
+    return this.content.split(" ")[index];
+  }
+
+  // addMisspeledWord(original:string, error:string) {
+  //   let word = this.getMisspelledWord(original);
+  //   word.addMisspelling(error);
+  // }
 
   highlightWord(contentWord:string, inputWord:string, current:boolean): string {
     if (contentWord==undefined || inputWord==undefined) {
@@ -191,6 +227,8 @@ export class DictationDisplayComponent{
     this.completedWords = 0;
     this.stepsError = [0,0,0,0];
     this.stepsIndex = [0,0,0,0];
+    this.misspelledWords = [];
+    this.errorIndexes = [];
   }
   
 }

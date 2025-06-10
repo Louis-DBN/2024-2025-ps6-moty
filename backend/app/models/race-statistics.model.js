@@ -12,6 +12,7 @@ module.exports = new BaseModel('RaceStatistics', {
   steps: Joi.array().items(
     Joi.object({
       stepNumber: Joi.number().integer().required(),
+      nbOfWords: Joi.number().integer().required(),
       playerTimerMs: Joi.number().integer().required(),
       nbOfErrors: Joi.number().integer().required(),
     })
