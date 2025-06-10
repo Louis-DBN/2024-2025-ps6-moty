@@ -12,8 +12,9 @@ import { RacetrackComponent } from './racetrack/racetrack.component';
 import { StartScreenComponent } from './start-screen/start-screen.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
-import { StatsService } from 'src/services/stats.service';
+import { RaceStatisticsService } from 'src/services/race-statistics.service';
 import { PlayerService } from 'src/services/player.service';
+import { RaceStep } from 'src/models/race-statistics.model';
 
 @Component({
   selector: 'app-race',
@@ -44,6 +45,10 @@ export class RaceComponent implements AfterViewInit{
   opponent1time!:number;
   opponent2time!:number;
 
+  playerId!:string;
+
+  stepTimerMs: number[] = [0,0,0,0];
+
   @ViewChild("dictation") dictation!: DictationComponent;
 
   raceSettings!: Settings;
@@ -63,14 +68,14 @@ export class RaceComponent implements AfterViewInit{
     private settingsService: SettingsService,
     private cdr: ChangeDetectorRef,
     private playerService: PlayerService,
-    private statsService : StatsService 
+    private raceStatisticsService : RaceStatisticsService 
   ) {}
 
   ngOnInit(): void {
-    const playerId = this.playerService.currentPlayerId;
+    this.playerId = this.playerService.currentPlayerId!;
 
-    if (playerId) {
-      this.settingsService.loadSettingsForPlayer(playerId);
+    if (this.playerId) {
+      this.settingsService.loadSettingsForPlayer(this.playerId);
     }
 
     this.settingsService.raceSettings$.subscribe((settings: Settings) => {
@@ -109,9 +114,21 @@ export class RaceComponent implements AfterViewInit{
     setTimeout(() => {
         this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
       }); 
+
+    this.dictation.newStepEvent.subscribe((value: number) => {
+      this.saveStepTimer(value);
+    });
       
     this.cdr.detectChanges();
- }
+  }
+
+  saveStepTimer(n:number) {
+    let currentTime:number = this.globalTime;
+    for (let i = 0; i < n; i++) {
+      currentTime -= this.stepTimerMs[i];
+    }
+    this.stepTimerMs[n] = currentTime;
+  }
 
   startCountdown(): void {
     this.countdown.startCountdown();
@@ -171,27 +188,58 @@ export class RaceComponent implements AfterViewInit{
     }
   }
 
+  generateSteps(): {
+    stepNumber: number;
+    nbOfWords: number;
+    playerTimerMs: number;
+    nbOfErrors: number;
+  }[] {
+    const steps: {
+      stepNumber: number;
+      nbOfWords: number;
+      playerTimerMs: number;
+      nbOfErrors: number;
+    }[] = [];
+
+    for (let i = 0; i < 4; i++) {
+      steps.push({
+        stepNumber: i,
+        nbOfWords: i === 4-1
+          ? this.dictation.display.contentWords - this.dictation.display.stepsIndex[i]
+          : this.dictation.display.stepsIndex[i + 1] - this.dictation.display.stepsIndex[i],
+        playerTimerMs: this.stepTimerMs[i],
+        nbOfErrors: this.dictation.display.stepsError[i]
+      });
+    }
+
+    return steps;
+  }
+
   endRace() {
     this.pauseGlobalTimer();
     // ENREGISTRER LA STATISTIQUE
     const stat = {
-      userId: 'clemence10',
-      //dicteeId: this.raceSettings.dictationId || 'd1',
-      //nom: this.raceSettings.dictationTitle || 'Dictée test',
-      //date: new Date().toISOString().slice(0, 10),
-      //difficulte: this.raceSettings.difficulty || 'Moyen',
-      tempsReel: this.globalTime,
-      tempsParfait: this.opponent1time,
-      erreurs: this.dictation.getErrorCount(),       
-      motsDifficiles: this.dictation.getWrongWords() 
+      playerId: String(this.playerId),
+      raceContent: this.dict,
+      playerContent: this.dictation.dictationWritten,
+      objectiveWpm: this.raceSettings.opponent1Speed,
+      minimumWpm: this.raceSettings.opponent2Speed,
+      date: new Date(),
+      misspelledWords: this.dictation.display.misspelledWords,// TODO : On ne récupère pas les mots pour l'instant;
+      steps: this.generateSteps(),
     };
 
-    this.statsService.createStat(stat).subscribe({
-    next: () => console.log('Stat enregistrée dans le backend ✅'),
-    error: (err:Error) => console.error('Erreur enregistrement stats ❌', err),
-    
-});
+    console.log(stat);
 
+    this.raceStatisticsService.createStatistics(stat).subscribe({
+      next: (newStat) => {
+        console.log('Stat successfully created:', newStat);
+        // You can navigate or update UI here
+      },
+      error: (err) => {
+        console.error('Error creating stat:', err);
+      }
+    });
 
     if (!this.opponenentsEnabled) {
       this.endscreen.displayPageSolo(this.secondsToTime(this.globalTime), this.racetrack.getPlayerColor());
@@ -263,7 +311,7 @@ export class RaceComponent implements AfterViewInit{
 
 
   ngOnDestroy(): void {
-    this.endRace();
+    this.pauseGlobalTimer();
   }
 
 }

@@ -1,5 +1,7 @@
 import { Component, ElementRef, EventEmitter, Input, OnInit, Output, SimpleChanges, ViewChild, ViewEncapsulation } from '@angular/core';
 import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
+import { isEmpty } from 'rxjs';
+import { MisspelledWord } from 'src/global/misspelled_word';
 
 @Component({
   selector: 'app-dictation-display',
@@ -12,8 +14,11 @@ import { SafeHtml, DomSanitizer } from '@angular/platform-browser';
 })
 export class DictationDisplayComponent{
   content!:string;
+  //number of words in content
+  contentWords: number = 0;
 
   @Output() inputErrorEvent: EventEmitter<boolean> = new EventEmitter();
+  @Output() nextStepEvent: EventEmitter<number> = new EventEmitter();
 
   processedHtml!: SafeHtml;
 
@@ -21,15 +26,52 @@ export class DictationDisplayComponent{
 
   completedWords:number = 0;
 
+  currentStep:number = 0;
+
+  stepsError: number[] = [0,0,0,0];
+  stepsIndex: number[] = [0,0,0,0];
+  misspelledWords: string[] = [];
+  errorIndexes: number[] = [];
+
   constructor(private sanitizer: DomSanitizer) {}
 
   ngOnInit() {
     
   }
 
+  // Changes step value depending on the player's advancment
+  updateCurrentStep() {
+    if (this.currentStep == 3) {
+      return;
+    }
+    if (this.completedWords >= this.stepsIndex[this.currentStep+1]) {
+      console.log("NEXT STEP");
+      this.nextStepEvent.emit(this.currentStep);
+      this.currentStep++;
+    }
+  }
+
+  initStepsIndex() {
+    if (!this.content) {
+      console.error("PAS DE CONTENT");
+      return;
+    }
+
+    let split:number = Math.floor(this.contentWords/4);
+
+    for (let i =0; i < 4 ; i++) {
+      this.stepsIndex[i] = split*i;
+    }
+    this.stepsIndex[3] += this.contentWords - split*3 - 1
+  }
+
   setContent(content:string) {
     this.content = content
+    this.contentWords = content.split(" ").length;
     this.updateProcessedHtml(this.content);
+
+    this.initStepsIndex();
+    console.log("Init steps : "+ this.stepsIndex)
   }
 
   getContent():string {
@@ -93,10 +135,48 @@ export class DictationDisplayComponent{
       this.updateProcessedHtml(finalString + contentWords.slice(i,contentWords.length).join(" "));
     }
 
+    this.updateCurrentStep();
+
+    if (this.hasError) {
+      if (!this.errorIndexes.includes(this.completedWords) ) {
+        console.log("+1 error for step : " + this.currentStep)
+        this.errorIndexes.push(this.completedWords);
+        this.stepsError[this.currentStep]++;
+        this.misspelledWords.push(this.getWordAt(this.completedWords));
+      }
+      //this.addMisspeledWord( , this.getWordAt(this.completedWords))
+    }
+      
     this.inputErrorEvent.emit(this.hasError);
     return this.completedWords;
   }
 
+  // getMisspelledWord(word:string): MisspelledWord {
+  //   for (let w of this.misspelledWords) {
+  //     if (word == w.getWord()) {
+  //       return w;
+  //     }
+  //   }
+  //   let newMisspell:MisspelledWord = new MisspelledWord(word);
+  //   this.misspelledWords.push(newMisspell);
+  //   return newMisspell;
+  // }
+
+  // computeError(original:string, error:string): string {
+  //   if (error.length >= original.length) {
+  //     return error;
+  //   }
+  //   return error + original.slice(error.length)
+  // }
+
+  getWordAt(index:number): string {
+    return this.content.split(" ")[index];
+  }
+
+  // addMisspeledWord(original:string, error:string) {
+  //   let word = this.getMisspelledWord(original);
+  //   word.addMisspelling(error);
+  // }
 
   highlightWord(contentWord:string, inputWord:string, current:boolean): string {
     if (contentWord==undefined || inputWord==undefined) {
@@ -145,6 +225,10 @@ export class DictationDisplayComponent{
     this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(this.content);
     this.hasError = false;
     this.completedWords = 0;
+    this.stepsError = [0,0,0,0];
+    this.stepsIndex = [0,0,0,0];
+    this.misspelledWords = [];
+    this.errorIndexes = [];
   }
   
 }

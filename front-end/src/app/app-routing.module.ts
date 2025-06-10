@@ -14,8 +14,8 @@ const routes: Routes = [
   { path: 'race-settings', component: RaceSettingsFormComponent },
   { path: 'race/:id', component: RaceComponent },
   { path: 'stats', component: MainMenuComponent },
-  { path: 'stats/persona/:id', component: StatsPersonaComponent },
-  { path: 'stats/persona/:id/test/:testId', component: StatsDicteeDetailComponent }
+  { path: 'stats/:id', component: StatsPersonaComponent },
+  { path: 'stats/:id/race-stats/:statsId', component: StatsDicteeDetailComponent }
 ];
 
 @NgModule({

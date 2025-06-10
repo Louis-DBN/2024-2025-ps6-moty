@@ -1,18 +1,17 @@
 <app-moty-header></app-moty-header>
 
-<button [routerLink]="['/stats/persona', enfantId]" class="btn-retour">⬅ Retour</button>
+<button [routerLink]="['/stats', playerId]" class="btn-retour">⬅ Retour</button>
 
 <div class="main-dictation">
-  <div *ngIf="test" class="detail-card">
+  <div *ngIf="raceStats && player" class="detail-card">
 
-    <h2>📄 {{ test.nom }} - {{ test.date }}</h2>
+    <h2>📄 {{ player.firstName }} {{ player.lastName.toUpperCase() }} - {{ statsProcessor.formatDate(raceStats.date) }}</h2>
 
-    <p>🧩 <strong>Difficulté :</strong> {{ test.difficulte }}</p>
-    <p>🕒 <strong>Temps réel :</strong> {{ (test.tempsReel / 60) | number:'1.2-2' }} min</p>
-    <p>🚗 <strong>Temps parfait :</strong> {{ (test.tempsParfait / 60) | number:'1.2-2' }} min</p>
-    <p>🐢 <strong>Temps minimal :</strong> {{ (test.tempsMinimal / 60) | number:'1.2-2' }} min</p>
-    <p>❌ <strong>Erreurs :</strong> {{ test.erreurs }}</p>
-    <p>🧠 <strong>Mots mal orthographiés :</strong> {{ test.motsDifficiles.join(', ') }}</p>
+    <p>🕒 <strong>Temps réel :</strong> {{ statsProcessor.computeTotalWpmSpeed(raceStats) | number:'1.2-2' }} mots/minutes ({{statsProcessor.getPlayerTimerMinutes( raceStats )}})</p>
+    <p>🚗 <strong>Temps objectif :</strong> {{ raceStats.objectiveWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getObjectiveTimerMinutes( raceStats )}})</p>
+    <p>🐢 <strong>Temps minimum :</strong> {{ raceStats.minimumWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getMinimumTimerMinutes( raceStats )}})</p>
+    <p>❌ <strong>Erreurs :</strong> {{ statsProcessor.computeTotalNumberOfErrors( raceStats ) }}</p>
+    <p>🧠 <strong>Mots mal orthographiés :</strong> {{ raceStats.misspelledWords }}</p>
 
     <h3>📈 Détail par étape</h3>
 
@@ -27,15 +26,22 @@
         </tr>
       </thead>
       <tbody>
-        <tr *ngFor="let temps of test.tempsParEtape; let i = index">
-          <td>{{ i + 1 }}</td>
-          <td>{{ (temps / 60) | number:'1.2-2' }}</td>
-          <td>{{ test.positionParEtape[i] }}</td>
-          <td>{{ test.erreursParEtape[i] }}</td>
-          <td>{{ test.motsParEtape[i] }}</td>
+        <tr *ngFor="let step of raceStats.steps;">
+          <td>{{ step.stepNumber + 1 }}</td>
+          <td>{{ statsProcessor.msToMinutes(step.playerTimerMs) }}</td>
+          <td>{{ getPlayerPostion(step) }}</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
+          <td>{{ step.nbOfErrors }}</td>
+          <td>{{ statsProcessor.computeStepWpmSpeed(step) | number:'1.2-2' }}</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
+          
         </tr>
       </tbody>
     </table>
+
+  </div>
+
+  <div *ngIf="!raceStats" class="detail-card">
+
+    <h2>ERREUR LORS DU CHARGEMENT DES STATS</h2>
 
   </div>
 </div>
