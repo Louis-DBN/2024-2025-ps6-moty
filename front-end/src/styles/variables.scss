@@ -1,2 +1,20 @@
-$app-background-color : #f5f5dc;
-$app-header-color : #333;
+@import url('https://fonts.googleapis.com/css2?family=Fugaz+One&display=swap');
+
+$app-background-color : #b8e4ef;
+$app-header-color : #e25053;
+
+$app-menu-color : #bababa;
+$app-menu-text-color : #333333;
+$app-menu-button-color : #333;
+$app-menu-button-hover-color : #1f1e1e;
+
+$app-button-color : #832e2b;
+$app-hover-button-color : #702825;
+
+$app-header-size : 75px;
+
+%fugaz-one-regular {
+  font-family: "Fugaz One", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+}

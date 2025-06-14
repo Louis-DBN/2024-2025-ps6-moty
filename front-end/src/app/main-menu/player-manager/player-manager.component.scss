@@ -1,0 +1,240 @@
+@import "../../../styles/variables.scss";
+
+.player-manager {
+  max-width: 75vw;
+  margin: 2vh auto;
+  padding: 32px;
+  background-color: $app-menu-color;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.player-manager h1 {
+  text-align: center;
+  margin-bottom: 24px;
+  font-size: 24px;
+  color: $app-menu-text-color;
+}
+
+form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+
+  input[type="text"],
+  input[type="date"],
+  textarea {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    font-size: 14px;
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  input:required,
+  textarea:required {
+    border-left: 4px solid #5c595a;
+  }
+
+  input.ng-invalid.ng-dirty,
+  textarea.ng-invalid.ng-dirty {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+
+
+  textarea {
+    grid-column: span 2;
+    resize: vertical;
+    min-height: 60px;
+  }
+
+  button {
+    padding: 10px 16px;
+    font-size: 14px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    background-color: $app-menu-button-color;
+    color: white;
+    transition: background-color 0.3s ease;
+  }
+
+  button[type="button"] {
+    background-color: #6c757d;
+  }
+
+  button:hover {
+    background-color: $app-menu-button-hover-color;
+  }
+
+  button[type="button"]:hover {
+    background-color: #5a6268;
+  }
+
+  button[type="submit"],
+  button[type="button"] {
+    grid-column: span 1;
+  }
+
+  button[disabled] {
+    opacity: 0.2;
+    cursor: not-allowed;
+  }
+}
+
+.search-input {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 10px;
+  margin-bottom: 20px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 14px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.player-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+  padding: 12px 16px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid #ddd;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+
+  &:hover {
+    transform: translateY(-2px) scale(1.01);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+    background-color: #f9fbfd;
+  }
+}
+
+
+.player-info {
+  flex: 1;
+  font-size: 16px;
+  color: #333;
+}
+
+.player-actions {
+  display: flex;
+  gap: 8px;
+
+  button {
+    padding: 6px 10px;
+    font-size: 13px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    color: white;
+    transition: background-color 0.3s ease;
+  }
+
+  .config-btn {
+    background-color: #1e40af;
+  }
+
+  .config-btn:hover {
+    background-color: #1a3a96;
+  }
+
+  .play-btn {
+    background-color: #28a745;
+  }
+
+  .play-btn:hover {
+    background-color: #218838;
+  }
+
+  .stats-btn {
+    background-color: #17a2b8;
+  }
+
+  .stats-btn:hover {
+    background-color: #117a8b;
+  }
+
+  .edit-btn {
+    background-color: #ffc107;
+    color: #212529;
+  }
+
+  .edit-btn:hover {
+    background-color: #e0a800;
+  }
+
+  .delete-btn {
+    background-color: #dc3545;
+  }
+
+  .delete-btn:hover {
+    background-color: #820c18;
+  }
+}
+
+.edit-form.editing {
+  border: 2px dashed #4caf50;
+  background-color: #f1fff1;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.edit-form.editing:hover {
+  background-color: #e6ffe6;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.edit-form.editing::before {
+  content: "🛠️ Mode édition";
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background-color: #4caf50;
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.help-text {
+    color: #d9534f;
+    font-size: 16px;
+    margin-top: 8px;
+    text-align: center;
+}
+
+.feedback-toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: #4caf50;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  font-size: 16px;
+  z-index: 1000;
+  animation: fadeInOut 3s ease-in-out forwards;
+}
+
+@keyframes fadeInOut {
+  0% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+  10%, 90% { opacity: 1; transform: translateX(-50%) translateY(0); }
+  100% { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+

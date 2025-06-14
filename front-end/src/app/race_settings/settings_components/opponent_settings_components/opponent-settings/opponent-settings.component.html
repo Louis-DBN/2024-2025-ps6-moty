@@ -1,7 +1,6 @@
-<app-wpm-speed-picker title="Sélectionnez un objectif de vitesse :" [form]="form" control={{targetSpeedControl}}/>
 <div [formGroup]="form">
         <input type="checkbox" id="enable-opponents" formControlName="{{enableOpponentsControl}}" />
         <label for="enable-opponents">Activer les adversaires</label>
 </div>
-<app-wpm-speed-picker title="Sélectionnez la vitesse du 1er adversaire :" [form]="form" control={{opponent1SpeedControl}}/>
-<app-wpm-speed-picker title="Sélectionnez la vitesse du 2ème adversaire :" [form]="form" control={{opponent2SpeedControl}}/>
+<app-wpm-speed-picker title="Sélectionnez la vitesse objectif (1ᵉʳ adversaire) :" [form]="form" control={{opponent1SpeedControl}}/>
+<app-wpm-speed-picker title="Sélectionnez la vitesse minimale (2ᵉ adversaire) :" [form]="form" control={{opponent2SpeedControl}}/>

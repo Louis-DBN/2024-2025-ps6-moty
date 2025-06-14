@@ -11,9 +11,6 @@ import { WpmSpeedPickerComponent } from '../wpm-speed-picker/wpm-speed-picker.co
 })
 export class OpponentSettingsComponent implements OnInit {
     @Input()
-    targetSpeedControl:string = "";
-
-    @Input()
     enableOpponentsControl:string = "";
 
     @Input()
@@ -26,13 +23,13 @@ export class OpponentSettingsComponent implements OnInit {
     public form!: FormGroup;
 
     updateOpponents(enable:boolean) {
-      if (enable) {
-        this.form.get("opponent1Speed")?.enable();
-        this.form.get("opponent2Speed")?.enable();
-      } else {
-        this.form.get("opponent1Speed")?.disable();
-        this.form.get("opponent2Speed")?.disable();
-      }
+      // if (enable) {
+      //   this.form.get("opponent1Speed")?.enable();
+      //   this.form.get("opponent2Speed")?.enable();
+      // } else {
+      //   this.form.get("opponent1Speed")?.disable();
+      //   this.form.get("opponent2Speed")?.disable();
+      // }
     }
 
     ngOnInit() {

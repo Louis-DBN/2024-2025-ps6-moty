@@ -29,7 +29,45 @@ div.content {
         width: 98%;
         margin-left: auto;
         margin-right: auto;
-        resize: vertical;
     }
+}
+
+.dictation-config {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+
+  .reset {
+    margin-left: auto;
+    background-color: #e74c3c;
+    color: #fff;
+    border: none;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .reset:hover {
+    background-color: #c0392b;
+  }
+}
+
+.feedback-message {
+  margin-top: 10px;
+  padding: 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  &.success {
+    color: #155724;
+    background-color: #d4edda;
+    border: 1px solid #c3e6cb;
+  }
+
+  &.error {
+    color: #721c24;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+  }
 }
 

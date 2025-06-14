@@ -13,20 +13,16 @@ export class Settings {
   vehicleColor: VehiclesColors;
   swapTextEntryPosition: boolean;
   enableTextFollow: boolean;
-  targetSpeed: number;
   enableOpponents: boolean;
   opponent1Speed: number;
   opponent2Speed: number;
   stopOnError: boolean;
-  stopOpponentsOnError: boolean;
-  rewriteErrors: boolean;
-  stopOpponentOnRewrite: boolean;
   dictationContent: string;
-  idPlayer?: string;
+  idPlayer: string;
 
   constructor(options: Partial<Settings> = {}) {
     this.id = options.id;
-    this.fontSize = options.fontSize ?? 20;
+    this.fontSize = options.fontSize ?? 30;
     this.fontSpace = options.fontSpace ?? 1;
     this.wordSpace = options.wordSpace ?? 1;
     this.lineSpace = options.lineSpace ?? 1;
@@ -35,15 +31,11 @@ export class Settings {
     this.vehicleColor = options.vehicleColor ?? VehiclesColors.Red;
     this.swapTextEntryPosition = options.swapTextEntryPosition ?? false;
     this.enableTextFollow = options.enableTextFollow ?? true;
-    this.targetSpeed = options.targetSpeed ?? 10;
     this.enableOpponents = options.enableOpponents ?? true;
     this.opponent1Speed = options.opponent1Speed ?? 10;
     this.opponent2Speed = options.opponent2Speed ?? 10;
-    this.stopOnError = options.stopOnError ?? false;
-    this.stopOpponentsOnError = options.stopOpponentsOnError ?? false;
-    this.rewriteErrors = options.rewriteErrors ?? false;
-    this.stopOpponentOnRewrite = options.stopOpponentOnRewrite ?? false;
-    this.dictationContent = options.dictationContent ?? 'ERREUR: Aucun texte entré';
+    this.stopOnError = options.stopOnError ?? true;
+    this.dictationContent = options.dictationContent ?? 'Ceci est une course pour tester votre vitesse de frappe.';
     this.idPlayer = options.idPlayer ?? '';
   }
 }

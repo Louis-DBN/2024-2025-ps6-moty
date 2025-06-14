@@ -10,12 +10,13 @@ import { AppRoutingModule } from './app-routing.module';
 
 import { MotyHeaderComponent } from './header/moty-header/moty-header.component';
 
-import { MainMenuComponent } from './main-menu/main-menu.component';
-import { RaceComponent } from './race/race.component';
+import { OldMainMenuComponent } from './old-main-menu/old-main-menu.component';
+import { BackButtonComponent } from './back-button/back-button.component';
+
 import { RaceSettingsFormComponent } from './race_settings/race-settings-form/race-settings-form.component';
 
-import { StatsPageComponent } from './stats-page/stats-page.component';
-import { PlayerManagerComponent } from './stats-page/player-manager/player-manager.component';
+import { MainMenuComponent } from './main-menu/main-menu.component';
+import { PlayerManagerComponent } from './main-menu/player-manager/player-manager.component';
 import { StatsPersonaComponent } from './stats-persona/stats-persona.component';
 import { StatsDicteeDetailComponent } from './stats/stats-dictee-detail/stats-dictee-detail.component';
 
@@ -31,7 +32,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 @NgModule({
   declarations: [
     AppComponent,
-    StatsPageComponent,
+    MainMenuComponent,
     PlayerManagerComponent,
     StatsPersonaComponent,
     StatsDicteeDetailComponent,
@@ -49,7 +50,8 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     HttpClientModule,
     FormsModule,
     MotyHeaderComponent,
-    MainMenuComponent,
+    BackButtonComponent,
+    OldMainMenuComponent,
     RaceSettingsFormComponent,
   ],
   providers: [

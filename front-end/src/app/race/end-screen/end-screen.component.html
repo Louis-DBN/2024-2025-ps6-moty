@@ -5,9 +5,21 @@
         <p *ngIf="opponentsEnabled" id="results-position">Votre position : <span #position>X</span></p>
         <p id="results-time">Temps : <span #time>X</span></p>
         <p class="congrats">Félicitations !!! 🎉</p>
+        <p *ngIf="courseChanged" class="course-changed-message">
+            ✅ La course a été modifiée !
+        </p>
+        <app-dictation-selector 
+            #dictationsPopup 
+            [dictations]="dictations"
+            [allowDeletion]="false"
+            (dictationSelected)="onDictationChosen($event)">
+        </app-dictation-selector>
+
         <div class="button-group">
-            <input type="button" value="Rejouer" class="action-button" (click)="replay()" /> 
-            <input type="button" value="Menu Principal" class="action-button" (click)="navigateHome()" />
+            <input type="button" value="Rejouer" class="action-button" (click)="replay()" />
+            <input type="button" value="Choisir une Course" class="action-button" (click)="chooseDictation()" />
+            <input type="button" value="Retour aux configurations" class="action-button" (click)="navigateSettings()" /> 
+            <input type="button" value="Quitter" class="action-button" (click)="navigateHome()" />
         </div>
     </div>
 </div>

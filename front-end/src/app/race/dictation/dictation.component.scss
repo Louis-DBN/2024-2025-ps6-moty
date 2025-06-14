@@ -16,9 +16,20 @@ div {
   }
 
   textarea {
-    width: 100%;
+    width: 50%;
     height: 40vh;
 
     margin-inline: 1vw;
+  }
+
+  app-dictation-display {
+    width: 50%;
+    height: 40vh;
+    border-style: solid;
+    border-radius: 20px;
+    border-width: 6px;
+    overflow: scroll;
+    // padding: 2vh;
+    padding-left: 10px;
   }
 }

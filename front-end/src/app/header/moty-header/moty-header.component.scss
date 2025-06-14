@@ -1,24 +1,48 @@
 @import '../../../styles/variables.scss';
 
 .moty-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 14vh;
-    display: flex;
-    align-items: center;
-    background-color: $app-header-color;
-    color: white;
-    padding: 0 20px;
-    z-index: 1000;
-    box-sizing: border-box;
-    overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: $app-header-size;
+
+  display: flex;
+  flex-direction: row;
+  justify-content: left;
+
+  background-color: $app-header-color;
+  color: white;
+  padding: 0 20px;
+  z-index: 1000;
+  box-sizing: border-box;
+  overflow: hidden;
 }
 
-h1 {
-    display: inline-block;
-    margin-left: 20px;
+div {
+  position: relative;
+  display: inline-block;
+
+  h1, h2 {
+    @extend %fugaz-one-regular;
+    cursor: pointer;
+    margin-right: 50px;
+
+    transition: color 0.3s, text-decoration 0.3s, border-bottom 0.3s;
+
+    border-bottom: 2px solid transparent;
+  }
+
+  h2 {
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    margin-top: 27px;
+
+    &:hover {
+      color: lighten(white, 10%);
+      border-bottom: 2px solid white;
+    }
+  }
 }
 
 app-profile-logo {

@@ -9,15 +9,18 @@ import { StartCountdownComponent } from './start-countdown/start-countdown.compo
 import { EndScreenComponent } from './end-screen/end-screen.component';
 import { TimeInterval } from 'rxjs';
 import { RacetrackComponent } from './racetrack/racetrack.component';
-import { PlayerService } from 'src/services/player.service';
 import { StartScreenComponent } from './start-screen/start-screen.component';
 import { SettingsService } from 'src/services/settings.service';
 import { Settings } from 'src/models/settings.model';
+import { RaceStatisticsService } from 'src/services/race-statistics.service';
+import { PlayerService } from 'src/services/player.service';
+import { RaceStep } from 'src/models/race-statistics.model';
+import { BackButtonComponent } from '../back-button/back-button.component';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent, StartScreenComponent],
+  imports: [CarComponent, BackButtonComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent, StartScreenComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })
@@ -43,6 +46,10 @@ export class RaceComponent implements AfterViewInit{
   opponent1time!:number;
   opponent2time!:number;
 
+  playerId!:string;
+
+  stepTimerMs: number[] = [0,0,0,0];
+
   @ViewChild("dictation") dictation!: DictationComponent;
 
   raceSettings!: Settings;
@@ -57,17 +64,24 @@ export class RaceComponent implements AfterViewInit{
   //     "du dragon")
   // }
 
+  music = new Audio();
+
 
   constructor(
     private settingsService: SettingsService,
     private cdr: ChangeDetectorRef,
-    private playerService: PlayerService
+    private playerService: PlayerService,
+    private raceStatisticsService : RaceStatisticsService
   ) {}
 
   ngOnInit(): void {
-    const playerId = this.playerService.currentPlayerId;
-    if (playerId) {
-      this.settingsService.loadSettingsForPlayer(playerId);
+    this.music.src = "../../../assets/audio/thundersnail.mp3";
+    this.music.load();
+
+    this.playerId = this.playerService.currentPlayerId!;
+
+    if (this.playerId) {
+      this.settingsService.loadSettingsForPlayer(this.playerId);
     }
 
     this.settingsService.raceSettings$.subscribe((settings: Settings) => {
@@ -94,16 +108,34 @@ export class RaceComponent implements AfterViewInit{
 
     this.dictation.enableTextFollow(this.raceSettings.enableTextFollow);
 
-    this.dictation.setFontStyle(
-      this.raceSettings.fontSize,
-      this.raceSettings.fontSpace,
-      this.raceSettings.wordSpace,
-      this.raceSettings.lineSpace,
-      this.raceSettings.fontFamily);
-
     this.dictation.initDisplay(this.raceSettings.swapTextEntryPosition);
 
-    this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
+    setTimeout(() => {
+        this.dictation.setFontStyle(
+        this.raceSettings.fontSize,
+        this.raceSettings.fontSpace,
+        this.raceSettings.wordSpace,
+        this.raceSettings.lineSpace,
+        this.raceSettings.fontFamily);
+    })
+
+    setTimeout(() => {
+        this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
+      });
+
+    this.dictation.newStepEvent.subscribe((value: number) => {
+      this.saveStepTimer(value);
+    });
+
+    this.cdr.detectChanges();
+  }
+
+  saveStepTimer(n:number) {
+    let currentTime:number = this.globalTime;
+    for (let i = 0; i < n; i++) {
+      currentTime -= this.stepTimerMs[i];
+    }
+    this.stepTimerMs[n] = currentTime;
   }
 
   startCountdown(): void {
@@ -144,9 +176,24 @@ export class RaceComponent implements AfterViewInit{
 
     this.startGlobalTimer();
 
+    this.startMusic();
+
     // test
     // this.endRace();
 
+  }
+
+  startMusic() {
+    this.music.addEventListener('ended', function() {
+        this.currentTime = 0;
+        this.play();
+    }, false);
+    this.music.play();
+  }
+
+  stopMusic() {
+    this.music.pause();
+    this.music.currentTime = 0;
   }
 
   secondsToTime(time:number):string {
@@ -164,23 +211,60 @@ export class RaceComponent implements AfterViewInit{
     }
   }
 
+  generateSteps(): {
+    stepNumber: number;
+    nbOfWords: number;
+    playerTimerMs: number;
+    nbOfErrors: number;
+  }[] {
+    const steps: {
+      stepNumber: number;
+      nbOfWords: number;
+      playerTimerMs: number;
+      nbOfErrors: number;
+    }[] = [];
+
+    for (let i = 0; i < 4; i++) {
+      steps.push({
+        stepNumber: i,
+        nbOfWords: i === 4-1
+          ? this.dictation.display.contentWords - this.dictation.display.stepsIndex[i]
+          : this.dictation.display.stepsIndex[i + 1] - this.dictation.display.stepsIndex[i],
+        playerTimerMs: this.stepTimerMs[i],
+        nbOfErrors: this.dictation.display.stepsError[i]
+      });
+    }
+
+    return steps;
+  }
+
   endRace() {
     this.pauseGlobalTimer();
+    this.stopMusic();
+
     // ENREGISTRER LA STATISTIQUE
     const stat = {
-      userId: 'clemence10',
-      //dicteeId: this.raceSettings.dictationId || 'd1',
-      //nom: this.raceSettings.dictationTitle || 'Dictée test',
-      //date: new Date().toISOString().slice(0, 10),
-      //difficulte: this.raceSettings.difficulty || 'Moyen',
-      tempsReel: this.globalTime,
-      tempsParfait: this.opponent1time,
-      erreurs: this.dictation.getErrorCount(),       
-      motsDifficiles: this.dictation.getWrongWords() 
+      playerId: String(this.playerId),
+      raceContent: this.dict,
+      playerContent: this.dictation.dictationWritten,
+      objectiveWpm: this.raceSettings.opponent1Speed,
+      minimumWpm: this.raceSettings.opponent2Speed,
+      date: new Date(),
+      misspelledWords: this.dictation.display.misspelledWords,
+      steps: this.generateSteps(),
     };
-    
 
+    console.log(stat);
 
+    this.raceStatisticsService.createStatistics(stat).subscribe({
+      next: (newStat) => {
+        console.log('Stat successfully created:', newStat);
+        // You can navigate or update UI here
+      },
+      error: (err) => {
+        console.error('Error creating stat:', err);
+      }
+    });
 
     if (!this.opponenentsEnabled) {
       this.endscreen.displayPageSolo(this.secondsToTime(this.globalTime), this.racetrack.getPlayerColor());
@@ -229,17 +313,36 @@ export class RaceComponent implements AfterViewInit{
     this.dictation.setContent(this.dict);
     this.dictation.reset();
 
+    this.racetrack.advanceOpponent1Car(0);
+    this.racetrack.advanceOpponent2Car(0);
+
+    this.stepTimerMs = [0,0,0,0];
+
     this.globalTime = 0;
 
     this.endscreen.hidePage();
 
     this.startCountdown();
-    
-
   }
 
+  applyDictationToSettings(dictation: Dictation) {
+    this.raceSettings.dictationContent = dictation.content;
+    this.dict = dictation.content;
+    this.settingsService.updateSettings(this.raceSettings).subscribe({
+      next: (updated) => {
+        console.log('Settings updated with new dictation:', updated);
+      },
+      error: (err) => {
+        console.error('Failed to update settings with new dictation:', err);
+      }
+    });
+  }
+
+
+
   ngOnDestroy(): void {
-    this.endRace();
+    this.pauseGlobalTimer();
+    this.stopMusic();
   }
 
 }

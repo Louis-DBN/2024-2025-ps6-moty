@@ -1,4 +1,5 @@
 <app-moty-header></app-moty-header>
+<app-back-button label="🏠 Retour à l'accueil"></app-back-button>
 
 <div class="main-menu-body">
 
@@ -29,16 +30,12 @@
                 <app-error-settings 
                     [form]="raceSettingsForm" 
                     errorStopControl="stopOnError" 
-                    errorOpponentsControl="stopOpponentsOnError" 
-                    errorRewriteControl="rewriteErrors" 
-                    RewriteOpponentsControl="stopOpponentOnRewrite"
                 />
             </app-setting-container>
         
             <app-setting-container title="Paramètres des adversaires">
                 <app-opponent-settings 
                     [form]="raceSettingsForm" 
-                    targetSpeedControl="targetSpeed"
                     enableOpponentsControl="enableOpponents"
                     opponent1SpeedControl="opponent1Speed" 
                     opponent2SpeedControl="opponent2Speed"
@@ -52,17 +49,27 @@
                 />
             </app-setting-container>
         
-            <app-setting-container title="Paramètres de la dictée">
+            <app-setting-container title="Paramètres de la course">
                 <app-dictation-settings 
                     [form]="raceSettingsForm" 
                     control="dictationContent" 
                 />
             </app-setting-container>
-            
-        
-            <input type="submit" value="Démarrer la partie">
+
+            <p *ngIf="settingsSaved" class="success-msg">Paramètres sauvegardés !</p>
+
+            <input
+            class="submit"
+            value="Sauvegarder les paramètres"
+            (click)="saveSettings()"
+            />
+
+            <input
+            class="submit"
+            value="Démarrer une partie"
+            (click)="onSubmit()"
+            />
         </form>
-        
     </main>
 </div>
 
