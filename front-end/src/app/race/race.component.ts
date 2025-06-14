@@ -69,7 +69,7 @@ export class RaceComponent implements AfterViewInit{
     private settingsService: SettingsService,
     private cdr: ChangeDetectorRef,
     private playerService: PlayerService,
-    private raceStatisticsService : RaceStatisticsService 
+    private raceStatisticsService : RaceStatisticsService
   ) {}
 
   ngOnInit(): void {
@@ -103,23 +103,25 @@ export class RaceComponent implements AfterViewInit{
 
     this.dictation.enableTextFollow(this.raceSettings.enableTextFollow);
 
-    this.dictation.setFontStyle(
-      this.raceSettings.fontSize,
-      this.raceSettings.fontSpace,
-      this.raceSettings.wordSpace,
-      this.raceSettings.lineSpace,
-      this.raceSettings.fontFamily);
-
     this.dictation.initDisplay(this.raceSettings.swapTextEntryPosition);
 
     setTimeout(() => {
+        this.dictation.setFontStyle(
+        this.raceSettings.fontSize,
+        this.raceSettings.fontSpace,
+        this.raceSettings.wordSpace,
+        this.raceSettings.lineSpace,
+        this.raceSettings.fontFamily);
+    })
+
+    setTimeout(() => {
         this.startscreen.displayPage(this.raceSettings.stopOnError, this.raceSettings.enableTextFollow);
-      }); 
+      });
 
     this.dictation.newStepEvent.subscribe((value: number) => {
       this.saveStepTimer(value);
     });
-      
+
     this.cdr.detectChanges();
   }
 
