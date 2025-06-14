@@ -23,7 +23,7 @@
   </ul>
 </div>
 
-<div class="player-manager">
+<div class="player-manager edit-form" [class.editing]="isEditing">
   <h1>
     👤
     <ng-container *ngIf="isEditing; else addTitle">
