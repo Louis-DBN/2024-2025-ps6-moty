@@ -15,11 +15,12 @@ import { Settings } from 'src/models/settings.model';
 import { RaceStatisticsService } from 'src/services/race-statistics.service';
 import { PlayerService } from 'src/services/player.service';
 import { RaceStep } from 'src/models/race-statistics.model';
+import { BackButtonComponent } from '../back-button/back-button.component';
 
 @Component({
   selector: 'app-race',
   standalone: true,
-  imports: [CarComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent, StartScreenComponent],
+  imports: [CarComponent, BackButtonComponent, RoadComponent, ConcurrentComponent, DictationComponent, MotyHeaderComponent, StartCountdownComponent, EndScreenComponent, RacetrackComponent, StartScreenComponent],
   templateUrl: './race.component.html',
   styleUrl: './race.component.scss'
 })

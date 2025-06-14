@@ -11,7 +11,8 @@ import { AppRoutingModule } from './app-routing.module';
 import { MotyHeaderComponent } from './header/moty-header/moty-header.component';
 
 import { OldMainMenuComponent } from './old-main-menu/old-main-menu.component';
-import { RaceComponent } from './race/race.component';
+import { BackButtonComponent } from './back-button/back-button.component';
+
 import { RaceSettingsFormComponent } from './race_settings/race-settings-form/race-settings-form.component';
 
 import { MainMenuComponent } from './main-menu/main-menu.component';
@@ -49,6 +50,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
     HttpClientModule,
     FormsModule,
     MotyHeaderComponent,
+    BackButtonComponent,
     OldMainMenuComponent,
     RaceSettingsFormComponent,
   ],

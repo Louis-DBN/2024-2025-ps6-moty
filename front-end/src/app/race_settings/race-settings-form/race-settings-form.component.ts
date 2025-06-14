@@ -16,11 +16,12 @@ import { VehicleSettingsComponent } from '../settings_components/vehicle_setting
 import {SettingsService} from "../../../services/settings.service";
 import { PlayerService } from 'src/services/player.service';
 import {Settings} from "../../../models/settings.model";
+import { BackButtonComponent } from 'src/app/back-button/back-button.component';
 
 @Component({
   selector: 'app-race-settings-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent, VehicleSettingsComponent ],
+  imports: [CommonModule, ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent, VehicleSettingsComponent, BackButtonComponent],
   templateUrl: './race-settings-form.component.html',
   styleUrl: './race-settings-form.component.scss',
   encapsulation: ViewEncapsulation.None
