@@ -1,0 +1,18 @@
+<app-moty-header></app-moty-header>
+
+<div class="main-menu-body">
+
+  <main>
+    <form class="settings_form" [formGroup]="raceSettingsForm" (ngSubmit)="onSubmit()">
+
+      <app-setting-container
+        title = "Gestion des courses">
+        <app-dictation-settings
+          [form]="raceSettingsForm"
+          control="dictationContent"
+        />
+      </app-setting-container>
+
+    </form>
+  </main>
+</div>
