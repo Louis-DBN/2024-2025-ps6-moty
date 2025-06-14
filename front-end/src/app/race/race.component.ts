@@ -63,6 +63,8 @@ export class RaceComponent implements AfterViewInit{
   //     "du dragon")
   // }
 
+  music = new Audio();
+
 
   constructor(
     private settingsService: SettingsService,
@@ -72,6 +74,9 @@ export class RaceComponent implements AfterViewInit{
   ) {}
 
   ngOnInit(): void {
+    this.music.src = "../../../assets/audio/thundersnail.mp3";
+    this.music.load();
+
     this.playerId = this.playerService.currentPlayerId!;
 
     if (this.playerId) {
@@ -170,9 +175,19 @@ export class RaceComponent implements AfterViewInit{
 
     this.startGlobalTimer();
 
+    this.startMusic();
+
     // test
     // this.endRace();
 
+  }
+
+  startMusic() {
+    this.music.addEventListener('ended', function() {
+        this.currentTime = 0;
+        this.play();
+    }, false);
+    this.music.play();
   }
 
   secondsToTime(time:number):string {
@@ -219,6 +234,8 @@ export class RaceComponent implements AfterViewInit{
 
   endRace() {
     this.pauseGlobalTimer();
+    this.music.pause();
+
     // ENREGISTRER LA STATISTIQUE
     const stat = {
       playerId: String(this.playerId),
