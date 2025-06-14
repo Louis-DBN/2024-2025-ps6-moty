@@ -14,16 +14,17 @@
         {{ p.firstName }} {{ p.lastName }} — {{ p.disability }}
       </div>
       <div class="player-actions">
-        <button class="play-btn" (click)="goToSettings(p.id)">▶️ Jouer</button>
+        <button class="config-btn" (click)="goToSettings(p.id)">⚙️ Configuration</button>
+        <button class="play-btn" (click)="goToRace(p.id)">▶️ Jouer</button>
         <button class="stats-btn" (click)="goToStats(p.id)">📊 Stats</button>
-        <button class="edit-btn" (click)="editPlayer(p)">✏️ Modifier</button>
+        <button class="edit-btn" (click)="editPlayer(p)">✏️ Modifier le Profil</button>
         <button class="delete-btn" (click)="confirmDelete(p.id)">🗑️ Supprimer</button>
       </div>
     </li>
   </ul>
 </div>
 
-<div class="player-manager">
+<div class="player-manager edit-form" [class.editing]="isEditing">
   <h1>
     👤
     <ng-container *ngIf="isEditing; else addTitle">
@@ -33,12 +34,14 @@
   </h1>
 
   <form id="player-edit-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
-    <input type="text" name="firstName" [(ngModel)]="player.firstName" placeholder="Prénom" required>
-    <input type="text" name="lastName" [(ngModel)]="player.lastName" placeholder="Nom" required>
+    <input type="text" name="firstName" [(ngModel)]="player.firstName" placeholder="Prénom *" required>
+    <input type="text" name="lastName" [(ngModel)]="player.lastName" placeholder="Nom *" required>
     <input type="date" name="dateOfBirth" [(ngModel)]="player.dateOfBirth" required>
-    <input type="text" name="disability" [(ngModel)]="player.disability" placeholder="Trouble" required>
+    <input type="text" name="disability" [(ngModel)]="player.disability" placeholder="Trouble *" required>
     <textarea [(ngModel)]="player.note" name="note" placeholder="Note ou commentaire (facultatif)"></textarea>
-    <button type="submit">{{ isEditing ? 'Modifier' : 'Créer' }}</button>
+    <button type="submit" [disabled] = "!playerForm.form.valid">{{ isEditing ? 'Modifier' : 'Créer' }}</button>
     <button *ngIf="isEditing" type="button" (click)="cancelEdit()">Annuler</button>
   </form>
+  <div *ngIf="!playerForm.form.valid" class="help-text">
+      Veuillez remplir les champs obligatoires.</div>
 </div>

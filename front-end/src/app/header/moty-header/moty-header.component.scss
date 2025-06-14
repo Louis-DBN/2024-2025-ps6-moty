@@ -19,20 +19,30 @@
   overflow: hidden;
 }
 
-h1, h2 {
-  @extend %fugaz-one-regular;
-  cursor: pointer;
-  margin-right: 50px;
-}
+div {
+  position: relative;
+  display: inline-block;
 
-h2 {
-  font-family: 'Segoe UI', sans-serif;
-  font-weight: bold;
-  margin-top: 27px;
-}
+  h1, h2 {
+    @extend %fugaz-one-regular;
+    cursor: pointer;
+    margin-right: 50px;
 
-h2:hover {
-  background-color: lighten($app-header-color, 10%);
+    transition: color 0.3s, text-decoration 0.3s, border-bottom 0.3s;
+
+    border-bottom: 2px solid transparent;
+  }
+
+  h2 {
+    font-family: 'Segoe UI', sans-serif;
+    font-weight: bold;
+    margin-top: 27px;
+
+    &:hover {
+      color: lighten(white, 10%);
+      border-bottom: 2px solid white;
+    }
+  }
 }
 
 app-profile-logo {

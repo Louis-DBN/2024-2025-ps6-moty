@@ -1,4 +1,5 @@
 <app-moty-header></app-moty-header>
+<app-back-button label="🏠 Retour à l'accueil"></app-back-button>
 
 <div class="main-menu-body">
 
@@ -54,19 +55,20 @@
                     control="dictationContent" 
                 />
             </app-setting-container>
-            
-        
+
+            <p *ngIf="settingsSaved" class="success-msg">Paramètres sauvegardés !</p>
+
             <input
-                type="submit"
-                value="Démarrer la partie"
-                [disabled]="!raceSettingsForm.get('dictationContent')?.value || !(raceSettingsForm.get('dictationContent')?.value + '').trim()"
+            class="submit"
+            value="Sauvegarder les paramètres"
+            (click)="saveSettings()"
             />
-            <div
-                *ngIf="!raceSettingsForm.get('dictationContent')?.value || !(raceSettingsForm.get('dictationContent')?.value + '').trim()"
-                class="help-text"
-            >
-                Veuillez choisir une course pour pouvoir démarrer la partie.
-            </div>
+
+            <input
+            class="submit"
+            value="Démarrer une partie"
+            (click)="onSubmit()"
+            />
         </form>
     </main>
 </div>

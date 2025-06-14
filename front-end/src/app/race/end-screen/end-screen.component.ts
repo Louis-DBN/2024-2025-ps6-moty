@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, ElementRef, ViewChild, EventEmitter, Output} from '@angular/core';
+import { AfterViewInit, Component, ElementRef, ViewChild, EventEmitter, Output, OnInit} from '@angular/core';
 import { trigger, state, style, transition, animate } from '@angular/animations';
 import { PodiumComponent } from '../podium/podium.component';
 import { Router } from '@angular/router';
@@ -33,7 +33,7 @@ import { DictationService } from 'src/services/dictation.service';
     ])
   ]
 })
-export class EndScreenComponent implements AfterViewInit {
+export class EndScreenComponent implements AfterViewInit, OnInit {
   
   @ViewChild("endscreen") endScreenDiv !: ElementRef<HTMLDivElement>;
   @ViewChild("podium") podium !: PodiumComponent;
@@ -43,19 +43,35 @@ export class EndScreenComponent implements AfterViewInit {
   @ViewChild('dictationsPopup') dictationsPopup!: DictationSelectorComponent;
   @Output() dictationChosen = new EventEmitter<Dictation>();
 
+  cheer = new Audio();
+  jingle = new Audio();
+
 
   constructor(
     private router: Router,
     private dictationService: DictationService
   ) {}
 
+  ngOnInit(): void {
+    this.cheer.src = "../../../assets/audio/cheer.mp3";
+    this.cheer.load();
+    this.jingle.src = "../../../assets/audio/jingle.mp3";
+    this.jingle.load();
+    this.cheer.volume = 0.5;
+  }
+
   state: 'hidden' | 'visible' = 'hidden';
   opponentsEnabled:boolean = true;
   dictations: Dictation[] = [];
 
+  private displayCommon() {
+    this.state = 'visible';
+    this.jingle.play();
+    this.cheer.play();
+  }
 
   displayPage(time: string, position: string, first: string, second: string, third: string) {
-    this.state = 'visible';
+    this.displayCommon();
     this.opponentsEnabled = true;
     this.podium?.setPositionColors(first, second, third);
     if (this.time?.nativeElement) {
@@ -68,7 +84,7 @@ export class EndScreenComponent implements AfterViewInit {
   }
 
   displayPageSolo(time: string, player: string) {
-    this.state = 'visible';
+    this.displayCommon();
     this.opponentsEnabled = false;
     if (this.time?.nativeElement) {
       this.time.nativeElement.textContent = time;
