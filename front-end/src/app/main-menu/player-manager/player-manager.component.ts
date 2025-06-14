@@ -51,6 +51,14 @@ export class PlayerManagerComponent implements OnInit {
 
     this.player = this.emptyPlayer();
     this.editingPlayerId = null;
+
+    const form = document.getElementById('player-edit-form') as HTMLFormElement;
+    form?.reset();
+    
+    // Scroll back to the top after submission
+    setTimeout(() => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 0);
   }
 
   editPlayer(player: Player): void {
@@ -63,11 +71,13 @@ export class PlayerManagerComponent implements OnInit {
     };
     this.editingPlayerId = player.id;
 
-    // Scroll to the form
+    // Scroll to the edit form
     setTimeout(() => {
       const form = document.getElementById('player-edit-form');
+      const firstInput = document.querySelector<HTMLInputElement>('input[name="firstName"]');
       if (form) {
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        firstInput?.focus();
       }
     }, 0);
   }
@@ -80,8 +90,10 @@ export class PlayerManagerComponent implements OnInit {
   }
 
   cancelEdit(): void {
+    const form = document.getElementById('player-edit-form') as HTMLFormElement;
     this.player = this.emptyPlayer();
     this.editingPlayerId = null;
+    form?.reset();
   }
 
   goToSettings(playerId: string): void {

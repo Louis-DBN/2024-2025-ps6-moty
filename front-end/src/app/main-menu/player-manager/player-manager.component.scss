@@ -34,6 +34,18 @@ form {
     box-sizing: border-box;
   }
 
+  input:required,
+  textarea:required {
+    border-left: 4px solid #5c595a;
+  }
+
+  input.ng-invalid.ng-dirty,
+  textarea.ng-invalid.ng-dirty {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+
+
   textarea {
     grid-column: span 2;
     resize: vertical;
@@ -66,6 +78,11 @@ form {
   button[type="submit"],
   button[type="button"] {
     grid-column: span 1;
+  }
+
+  button[disabled] {
+    opacity: 0.2;
+    cursor: not-allowed;
   }
 }
 
@@ -184,3 +201,11 @@ ul {
   padding: 2px 6px;
   border-radius: 4px;
 }
+
+.help-text {
+    color: #d9534f;
+    font-size: 16px;
+    margin-top: 8px;
+    text-align: center;
+}
+
