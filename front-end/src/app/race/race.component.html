@@ -1,5 +1,5 @@
 <app-moty-header></app-moty-header>
-<app-back-button [link]="'/race-settings'"></app-back-button>
+<app-back-button label="🏠 Retour à l'accueil"></app-back-button>
 <main class = "game-race-main">
     <app-start-screen #startscreen (startRequested)="startCountdown()"/>
     <app-start-countdown (countdownOver)="start()" #countdown/>

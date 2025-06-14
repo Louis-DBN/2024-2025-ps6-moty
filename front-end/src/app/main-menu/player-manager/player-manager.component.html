@@ -14,7 +14,8 @@
         {{ p.firstName }} {{ p.lastName }} — {{ p.disability }}
       </div>
       <div class="player-actions">
-        <button class="play-btn" (click)="goToSettings(p.id)">▶️ Jouer</button>
+        <button class="config-btn" (click)="goToSettings(p.id)">⚙️ Configuration</button>
+        <button class="play-btn" (click)="goToRace(p.id)">▶️ Jouer</button>
         <button class="stats-btn" (click)="goToStats(p.id)">📊 Stats</button>
         <button class="edit-btn" (click)="editPlayer(p)">✏️ Modifier le Profil</button>
         <button class="delete-btn" (click)="confirmDelete(p.id)">🗑️ Supprimer</button>
