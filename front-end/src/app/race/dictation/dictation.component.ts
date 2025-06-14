@@ -1,4 +1,15 @@
-import {AfterViewInit, Component, ElementRef, EventEmitter, Input, Output, SecurityContext, SimpleChanges, ViewChild} from '@angular/core';
+import {
+  AfterViewInit,
+  ChangeDetectorRef,
+  Component,
+  ElementRef,
+  EventEmitter,
+  Input,
+  Output,
+  SecurityContext,
+  SimpleChanges,
+  ViewChild
+} from '@angular/core';
 import { Dictation } from 'src/models/dictation.model';
 import {FormsModule} from "@angular/forms";
 import { DictationDisplayComponent } from '../dictation-display/dictation-display.component';
@@ -38,12 +49,12 @@ export class DictationComponent implements AfterViewInit{
   wrongWords: string[] = [];
 
 
-  constructor(private el: ElementRef) {}
+  constructor(private el: ElementRef, private cdr: ChangeDetectorRef) {}
 
-  
-  
+
+
   ngOnInit(): void {
-    
+
   }
 
   ngAfterViewInit(): void {
@@ -68,16 +79,22 @@ export class DictationComponent implements AfterViewInit{
   getContent():string {
     return this.display.getContent();
   }
-  
+
 
   setFontStyle(fontSize:number, fontSpace:number, wordSpace:number, lineSpace:number, fontFamily:string) {
     this.input.nativeElement.style.fontSize = `${fontSize}px`;
     this.input.nativeElement.style.letterSpacing = `${fontSpace}px`;
     this.input.nativeElement.style.wordSpacing = `${wordSpace}px`;
     this.input.nativeElement.style.lineHeight = `${lineSpace}`;
-    this.input.nativeElement.style.fontFamily = fontFamily; 
+    this.input.nativeElement.style.fontFamily = fontFamily;
 
     this.display.setFontStyle(fontSize, fontSpace, wordSpace, lineSpace, fontFamily);
+  }
+
+  focusInput(): void {
+    if (this.input && this.input.nativeElement) {
+      this.input.nativeElement.focus();
+    }
   }
 
   setStopOnError(value:boolean) {
@@ -102,7 +119,7 @@ export class DictationComponent implements AfterViewInit{
     let completedWords:number = 0;
     completedWords = this.display.highlightContentComplex(written, this.textFollowEnabled);
     if (this.hasError && this.stopOnError) {
-      
+
       let writtenWords = written.split(" ");
       if (writtenWords[writtenWords.length-1] == "") {
         completedWords = written.split(" ").length-2;
@@ -119,6 +136,10 @@ export class DictationComponent implements AfterViewInit{
 
   start() {
     this.dictationStarted = true;
+    this.cdr.detectChanges();
+    setTimeout(() => {
+      this.focusInput();
+    });
     console.log("started");
   }
 
@@ -128,15 +149,15 @@ export class DictationComponent implements AfterViewInit{
     this.previousWritten = "";
     this.hasError = false;
     this.dictationStarted = false;
-  
+
     if (this.input) {
       this.input.nativeElement.value = "";
     }
-  
+
     if (this.display) {
       this.display.reset();
     }
-  
+
     this.percentageUpdate.emit(0);
   }
   // Méthodes nécessaires au back-end
@@ -146,5 +167,15 @@ export class DictationComponent implements AfterViewInit{
 
   getWrongWords(): string[] {
     return this.wrongWords;
+  }
+
+  disablePaste(event: ClipboardEvent) {
+    event.preventDefault();
+  }
+
+  disableCtrlV(event: KeyboardEvent) {
+    if (event.ctrlKey && (event.key === 'v' || event.key === 'V')) {
+      event.preventDefault();
+    }
   }
 }

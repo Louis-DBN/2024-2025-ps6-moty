@@ -1,7 +1,20 @@
 <div>
-  <textarea *ngIf="swapTextEntryPosition" #input [disabled]="!dictationStarted" [(ngModel)]="dictationWritten" (ngModelChange)="updateAdvancement($event)"></textarea>
+  <textarea *ngIf="swapTextEntryPosition"
+            #input [disabled]="!dictationStarted"
+            [(ngModel)]="dictationWritten"
+            (ngModelChange)="updateAdvancement($event)"
+            (paste)="disablePaste($event)"
+            (keydown)="disableCtrlV($event)">
+  </textarea>
 
   <app-dictation-display #display/>
 
-  <textarea *ngIf="!swapTextEntryPosition" #input [disabled]="!dictationStarted" [(ngModel)]="dictationWritten" (ngModelChange)="updateAdvancement($event)"></textarea>
+  <textarea *ngIf="!swapTextEntryPosition"
+            #input
+            [disabled]="!dictationStarted"
+            [(ngModel)]="dictationWritten"
+            (ngModelChange)="updateAdvancement($event)"
+            (paste)="disablePaste($event)"
+            (keydown)="disableCtrlV($event)">
+  </textarea>
 </div>
