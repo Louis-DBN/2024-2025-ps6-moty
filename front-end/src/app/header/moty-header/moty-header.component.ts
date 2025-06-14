@@ -14,7 +14,7 @@ export class MotyHeaderComponent {
 
   constructor(private router: Router) {}
 
-  navigateHome() {
-    this.router.navigate(['/']);
+  navigate(path: string) {
+    this.router.navigate(['/' + path]);
   }
 }
