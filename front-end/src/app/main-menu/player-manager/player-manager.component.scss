@@ -34,6 +34,18 @@ form {
     box-sizing: border-box;
   }
 
+  input:required,
+  textarea:required {
+    border-left: 4px solid #5c595a;
+  }
+
+  input.ng-invalid.ng-dirty,
+  textarea.ng-invalid.ng-dirty {
+    border-color: #dc3545;
+    background-color: #fff5f5;
+  }
+
+
   textarea {
     grid-column: span 2;
     resize: vertical;
@@ -66,6 +78,11 @@ form {
   button[type="submit"],
   button[type="button"] {
     grid-column: span 1;
+  }
+
+  button[disabled] {
+    opacity: 0.2;
+    cursor: not-allowed;
   }
 }
 
@@ -125,6 +142,14 @@ ul {
     transition: background-color 0.3s ease;
   }
 
+  .config-btn {
+    background-color: #1e40af;
+  }
+
+  .config-btn:hover {
+    background-color: #1a3a96;
+  }
+
   .play-btn {
     background-color: #28a745;
   }
@@ -158,3 +183,37 @@ ul {
     background-color: #820c18;
   }
 }
+
+.edit-form.editing {
+  border: 2px dashed #4caf50;
+  background-color: #f1fff1;
+  padding: 1rem;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.edit-form.editing:hover {
+  background-color: #e6ffe6;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.5);
+}
+
+.edit-form.editing::before {
+  content: "🛠️ Mode édition";
+  position: absolute;
+  top: -10px;
+  left: 10px;
+  background-color: #4caf50;
+  color: white;
+  font-size: 0.75rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+
+.help-text {
+    color: #d9534f;
+    font-size: 16px;
+    margin-top: 8px;
+    text-align: center;
+}
+

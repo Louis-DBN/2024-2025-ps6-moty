@@ -20,7 +20,7 @@ body {
   display: flex;
   flex-direction: row;
   gap: 1.5rem;
-  margin-top: 4vh;
+  margin-top: 10vh;
   padding: 0 2vw;
   align-items: flex-start;
 }
@@ -120,24 +120,6 @@ ul li {
 canvas {
   height: 40vh !important;
   width: 100% !important;
-}
-
-.btn-retour {
-  position: sticky;
-  top: $app-header-size;
-  margin-bottom: 1rem;
-  background-color: #edf2f7;
-  border: none;
-  padding: 8px 12px;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 0.9rem;
-}
-
-.btn-retour:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-  transition: all 0.2s ease;
 }
 
 /* Zoom-out doux pour grands écrans */

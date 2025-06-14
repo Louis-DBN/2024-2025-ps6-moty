@@ -1,6 +1,6 @@
 <app-moty-header></app-moty-header>
 
-<button [routerLink]="['/stats', playerId]" class="btn-retour">⬅ Retour</button>
+<app-back-button [link]="'/stats/' + playerId"></app-back-button>
 
 <div class="main-dictation">
   <div *ngIf="raceStats && player" class="detail-card">

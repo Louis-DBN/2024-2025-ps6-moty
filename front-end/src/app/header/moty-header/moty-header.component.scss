@@ -16,13 +16,51 @@
   padding: 0 20px;
   z-index: 1000;
   box-sizing: border-box;
-  overflow: hidden;
 }
 
-h1 {
-  @extend %fugaz-one-regular;
-  cursor: pointer;
+.tooltip-container {
+  position: relative;
+  display: inline-block;
+
+  h1 {
+    @extend %fugaz-one-regular;
+    cursor: pointer;
+    transition: color 0.3s, text-decoration 0.3s, border-bottom 0.3s;
+
+    border-bottom: 2px solid transparent;
+
+    &:hover {
+      color: lighten(white, 10%);
+      border-bottom: 2px solid white;
+    }
+  }
+
+  .tooltip-text {
+    visibility: hidden;
+    opacity: 0;
+    width: max-content;
+    background-color: rgba(0, 0, 0, 0.75);
+    color: #fff;
+    text-align: center;
+    border-radius: 6px;
+    padding: 6px 10px;
+    font-size: 0.75rem;
+    position: absolute;
+    bottom: -35px;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+    z-index: 1001;
+    transition: opacity 0.3s;
+    pointer-events: none;
+  }
+
+  &:hover .tooltip-text {
+    visibility: visible;
+    opacity: 1;
+  }
 }
+
 
 app-profile-logo {
     margin-left: auto;

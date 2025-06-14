@@ -7,20 +7,18 @@ import { OpponentSettingsComponent } from '../settings_components/opponent_setti
 import { ErrorSettingsComponent } from '../settings_components/error_settings/error-settings/error-settings.component';
 import { DictationSettingsComponent } from '../settings_components/dictation_settings/dictation-settings/dictation-settings.component';
 import { MotyHeaderComponent } from 'src/app/header/moty-header/moty-header.component';
-import { Vehicles } from 'src/global/vehicles_enum';
-import { VehiclesColors } from "src/global/vehicle_colors_enum";
-import { FontFamilies } from "src/global/font_families_enum";
 import { Router } from '@angular/router';
 import { EntrySettingsComponent } from '../settings_components/entry_settings/entry-settings/entry-settings.component';
 import { VehicleSettingsComponent } from '../settings_components/vehicle_settings/vehicle-settings/vehicle-settings.component';
 import {SettingsService} from "../../../services/settings.service";
 import { PlayerService } from 'src/services/player.service';
 import {Settings} from "../../../models/settings.model";
+import { BackButtonComponent } from 'src/app/back-button/back-button.component';
 
 @Component({
   selector: 'app-race-settings-form',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent, VehicleSettingsComponent ],
+  imports: [CommonModule, ReactiveFormsModule, SettingContainerComponent, FontSettingsComponent, ErrorSettingsComponent, OpponentSettingsComponent, DictationSettingsComponent, MotyHeaderComponent, EntrySettingsComponent, VehicleSettingsComponent, BackButtonComponent],
   templateUrl: './race-settings-form.component.html',
   styleUrl: './race-settings-form.component.scss',
   encapsulation: ViewEncapsulation.None
@@ -48,40 +46,48 @@ export class RaceSettingsFormComponent implements OnInit {
     dictationContent: [this.defaultSettings.dictationContent]
   });
 
-
-
 constructor(private settingService: SettingsService, private playerService: PlayerService) {}
 
   ngOnInit(): void {
     this.currentPlayerId = this.playerService.currentPlayerId;
 
-    console.log("Current player Id : "+this.currentPlayerId)
-
     this.settingService.raceSettings$.subscribe((settings: Settings) => {
-      this.raceSettingsForm.patchValue({...settings, dictationContent: ""});
       this.currentSettingsId = settings.id;
-    });
+      this.currentDictationContent = settings.dictationContent;
 
-    // this.raceSettingsForm.valueChanges.subscribe(value => {
-    //   this.settingService.updateSettings({
-    //     ...value,
-    //     id: this.currentSettingsId,
-    //     idPlayer: this.currentPlayerId 
-    //   } as Settings).subscribe();
-    // });
+      this.raceSettingsForm.patchValue({
+        ...settings,
+      });
+    });
   }
 
   currentSettingsId?: string;
   currentPlayerId?: string;
+  currentDictationContent?: string;
+  public settingsSaved = false;
 
-  onSubmit() {
-    const value = this.raceSettingsForm.value;
-    this.settingService.updateSettings({
-      ...value,
+  saveSettings() {
+    let dictation = this.raceSettingsForm.get('dictationContent')?.value;
+
+    if (!dictation || !dictation.trim()) {
+      dictation = this.currentDictationContent;
+    }
+
+    const value = {
+      ...this.raceSettingsForm.value,
+      dictationContent: dictation,
       id: this.currentSettingsId,
       idPlayer: this.currentPlayerId
-    } as Settings).subscribe(() => {
-      this.router.navigate(['/race', this.currentPlayerId]);
+    } as Settings;
+
+    this.settingService.updateSettings(value).subscribe(() => {
+      this.settingsSaved = true;
+      setTimeout(() => this.settingsSaved = false, 3000);
     });
+  }
+
+
+  onSubmit() {
+    this.router.navigate(['/race', this.currentPlayerId]);
   }
 }
