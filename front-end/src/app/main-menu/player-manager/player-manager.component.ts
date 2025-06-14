@@ -1,5 +1,5 @@
 import { Component, OnInit } from '@angular/core';
-import { take } from 'rxjs/operators';
+import { filter, take } from 'rxjs/operators';
 import { PlayerService } from 'src/services/player.service';
 import { SettingsService } from 'src/services/settings.service';
 import { Player } from 'src/models/player.model';
@@ -106,18 +106,17 @@ export class PlayerManagerComponent implements OnInit {
   goToRace(playerId: string): void {
     this.playerService.currentPlayerId = playerId;
 
-    this.settingsService.raceSettings$
-      .pipe(take(1))
-      .subscribe(settings => {
-        if (settings && settings.idPlayer === playerId) {
-          this.router.navigate(['/race', playerId]);
-        }
-      });
-
     this.settingsService.loadSettingsForPlayer(playerId);
+
+    this.settingsService.raceSettings$
+      .pipe(
+        filter(settings => settings && settings.idPlayer === playerId),
+        take(1)
+      )
+      .subscribe(() => {
+        this.router.navigate(['/race', playerId]);
+      });
   }
-
-
 
   goToStats(playerId: string): void {
     this.router.navigate([`/stats/${playerId}`]);
