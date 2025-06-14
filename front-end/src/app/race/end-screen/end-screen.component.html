@@ -5,6 +5,9 @@
         <p *ngIf="opponentsEnabled" id="results-position">Votre position : <span #position>X</span></p>
         <p id="results-time">Temps : <span #time>X</span></p>
         <p class="congrats">Félicitations !!! 🎉</p>
+        <p *ngIf="courseChanged" class="course-changed-message">
+            ✅ La course a été modifiée !
+        </p>
         <app-dictation-selector 
             #dictationsPopup 
             [dictations]="dictations"

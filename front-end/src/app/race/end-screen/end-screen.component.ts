@@ -63,6 +63,7 @@ export class EndScreenComponent implements AfterViewInit, OnInit {
   state: 'hidden' | 'visible' = 'hidden';
   opponentsEnabled:boolean = true;
   dictations: Dictation[] = [];
+  courseChanged = false;
 
   private displayCommon() {
     this.state = 'visible';
@@ -108,6 +109,10 @@ export class EndScreenComponent implements AfterViewInit, OnInit {
 
   onDictationChosen(dictation: Dictation) {
     this.dictationChosen.emit(dictation);
+    this.courseChanged = true;
+    setTimeout(() => {
+      this.courseChanged = false;
+    }, 3000);
   }
 
   ngAfterViewInit(): void {

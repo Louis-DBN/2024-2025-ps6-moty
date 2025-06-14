@@ -74,8 +74,34 @@ div#endscreen {
           }
         }
       }
+
+      .course-changed-message {
+        margin-top: 1rem;
+        padding: 0.75rem 1rem;
+        background-color: rgba(31, 124, 15, 0.85);
+        color: #e0ffe0;
+        font-weight: bold;
+        border-radius: 10px;
+        box-shadow: 0 0 10px #1f7c0faa;
+        animation: fade-in-out 3s ease forwards;
+      }
     }
   }
+  
+@keyframes fade-in-out {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  10%, 90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
 
 @keyframes pop-in {
   from {
