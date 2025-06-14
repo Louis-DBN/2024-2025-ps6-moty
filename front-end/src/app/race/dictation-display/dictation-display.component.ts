@@ -146,6 +146,8 @@ export class DictationDisplayComponent{
       }
       //this.addMisspeledWord( , this.getWordAt(this.completedWords))
     }
+
+    this.scrollToWord(this.completedWords);
       
     this.inputErrorEvent.emit(this.hasError);
     return this.completedWords;
@@ -177,16 +179,26 @@ export class DictationDisplayComponent{
   //   let word = this.getMisspelledWord(original);
   //   word.addMisspelling(error);
   // }
+  scrollToWord(index:number) {
+    let spans = document.getElementById("dictation-display")?.getElementsByClassName("word");
+    if (spans != undefined) {
+      console.log("len = "+spans.length);
+      console.log("index = " + index);
+      spans[index]?.scrollIntoView();
+    }
+  }
+
 
   highlightWord(contentWord:string, inputWord:string, current:boolean): string {
     if (contentWord==undefined || inputWord==undefined) {
       return "";
     }
+
     let color:string;
 
     let stringArray:Array<string> = [];
 
-    stringArray.push("<span>"); //Adding span at the start and the end of the word so that the word you type isn't cutoff
+    stringArray.push("<span class='word'>"); //Adding span at the start and the end of the word so that the word you type isn't cutoff
 
     let minIndex = Math.min(contentWord.length, inputWord.length)
 
@@ -221,8 +233,11 @@ export class DictationDisplayComponent{
     }
     stringArray.push("</span>"); //Adding span at the start and the end of the word so that the word you type isn't cutoff
 
+
     return stringArray.join("");
   }
+
+  
 
   reset(): void {
     this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(this.content);
