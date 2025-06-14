@@ -190,6 +190,11 @@ export class RaceComponent implements AfterViewInit{
     this.music.play();
   }
 
+  stopMusic() {
+    this.music.pause();
+    this.music.currentTime = 0;
+  }
+
   secondsToTime(time:number):string {
     return Math.floor(time/(60*1000)) + ":" + ("00" + Math.floor(time/1000)%60).slice(-2) + "." + ("000" + time%(1000)).slice(-3);
   }
@@ -234,7 +239,7 @@ export class RaceComponent implements AfterViewInit{
 
   endRace() {
     this.pauseGlobalTimer();
-    this.music.pause();
+    this.stopMusic();
 
     // ENREGISTRER LA STATISTIQUE
     const stat = {
@@ -244,7 +249,7 @@ export class RaceComponent implements AfterViewInit{
       objectiveWpm: this.raceSettings.opponent1Speed,
       minimumWpm: this.raceSettings.opponent2Speed,
       date: new Date(),
-      misspelledWords: this.dictation.display.misspelledWords,// TODO : On ne récupère pas les mots pour l'instant;
+      misspelledWords: this.dictation.display.misspelledWords,
       steps: this.generateSteps(),
     };
 
@@ -307,6 +312,11 @@ export class RaceComponent implements AfterViewInit{
     this.dictation.setContent(this.dict);
     this.dictation.reset();
 
+    this.racetrack.advanceOpponent1Car(0);
+    this.racetrack.advanceOpponent2Car(0);
+
+    this.stepTimerMs = [0,0,0,0];
+
     this.globalTime = 0;
 
     this.endscreen.hidePage();
@@ -331,6 +341,7 @@ export class RaceComponent implements AfterViewInit{
 
   ngOnDestroy(): void {
     this.pauseGlobalTimer();
+    this.stopMusic();
   }
 
 }

@@ -132,7 +132,7 @@ export class DictationComponent implements AfterViewInit{
     }
     let newPercentage:number = (completedWords / this.display.getContent().split(" ").length) * 100
     if (newPercentage >= 100) {
-      this.newStepEvent.emit(3);
+      this.newStepEvent.emit(3);// for the timer of the final step
     }
     this.percentageUpdate.emit(newPercentage);
   }
@@ -156,6 +156,9 @@ export class DictationComponent implements AfterViewInit{
     this.previousWritten = "";
     this.hasError = false;
     this.dictationStarted = false;
+
+    this.totalErrors = 0;
+    this.wrongWords = [];
 
     if (this.input) {
       this.input.nativeElement.value = "";
