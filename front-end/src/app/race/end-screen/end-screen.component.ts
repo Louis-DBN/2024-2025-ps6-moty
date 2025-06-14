@@ -97,6 +97,14 @@ export class EndScreenComponent implements AfterViewInit, OnInit {
 
   hidePage() {
     this.state = 'hidden';
+    this.stopSounds();
+  }
+
+  stopSounds() {
+    this.cheer.pause();
+    this.cheer.currentTime = 0;
+    this.jingle.pause();
+    this.jingle.currentTime = 0;
   }
 
   chooseDictation() {
@@ -129,6 +137,11 @@ export class EndScreenComponent implements AfterViewInit, OnInit {
 
   replay() {
     this.replayRequested.emit();
+    this.stopSounds();
+  }
+
+  ngOnDestroy() {
+    this.stopSounds();
   }
 
 }

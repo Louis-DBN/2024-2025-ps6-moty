@@ -46,4 +46,9 @@ export class StartCountdownComponent implements OnInit{
       }, delay);
     });
   }
+  
+  ngOnDestroy() {
+    this.audio.pause();
+    this.audio.currentTime = 0;
+  }
 }

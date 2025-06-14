@@ -182,8 +182,6 @@ export class DictationDisplayComponent{
   scrollToWord(index:number) {
     let spans = document.getElementById("dictation-display")?.getElementsByClassName("word");
     if (spans != undefined) {
-      console.log("len = "+spans.length);
-      console.log("index = " + index);
       spans[index]?.scrollIntoView();
     }
   }
@@ -243,8 +241,9 @@ export class DictationDisplayComponent{
     this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(this.content);
     this.hasError = false;
     this.completedWords = 0;
+    this.currentStep = 0;
     this.stepsError = [0,0,0,0];
-    this.stepsIndex = [0,0,0,0];
+    // this.stepsIndex = [0,0,0,0];
     this.misspelledWords = [];
     this.errorIndexes = [];
   }
