@@ -24,6 +24,10 @@
   </ul>
 </div>
 
+<div *ngIf="feedbackMessage" class="feedback-toast">
+  {{ feedbackMessage }}
+</div>
+
 <div class="player-manager edit-form" [class.editing]="isEditing">
   <h1>
     👤

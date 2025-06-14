@@ -40,6 +40,8 @@ export class PlayerManagerComponent implements OnInit {
   return this.editingPlayerId !== null;
   }
 
+  feedbackMessage: string | null = null;
+
   onSubmit(): void {
     if (this.editingPlayerId) {
       this.playerService.updatePlayer(this.editingPlayerId, {
@@ -48,6 +50,10 @@ export class PlayerManagerComponent implements OnInit {
       });
     } else {
       this.playerService.createPlayer(this.player);
+      this.feedbackMessage = "✅ Enfant ajouté avec succès !";
+      setTimeout(() => {
+        this.feedbackMessage = null;
+      }, 3000);
     }
 
     this.player = this.emptyPlayer();
