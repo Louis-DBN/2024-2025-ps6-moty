@@ -37,13 +37,16 @@ export class DictationComponent implements AfterViewInit{
   totalErrors: number = 0;
   wrongWords: string[] = [];
 
+  audio = new Audio();
 
   constructor(private el: ElementRef) {}
 
   
   
   ngOnInit(): void {
-    
+    // this.audio.src = "../../../assets/audio/extremely-loud-incorrect-buzzer.mp3";
+    this.audio.src = "../../../assets/audio/brake1.mp3";
+    this.audio.load();
   }
 
   ngAfterViewInit(): void {
@@ -102,7 +105,7 @@ export class DictationComponent implements AfterViewInit{
     let completedWords:number = 0;
     completedWords = this.display.highlightContentComplex(written, this.textFollowEnabled);
     if (this.hasError && this.stopOnError) {
-      
+      this.playErrorSound();
       let writtenWords = written.split(" ");
       if (writtenWords[writtenWords.length-1] == "") {
         completedWords = written.split(" ").length-2;
@@ -115,6 +118,10 @@ export class DictationComponent implements AfterViewInit{
       this.newStepEvent.emit(3);
     }
     this.percentageUpdate.emit(newPercentage);
+  }
+
+  playErrorSound() {
+    this.audio.play();
   }
 
   start() {
