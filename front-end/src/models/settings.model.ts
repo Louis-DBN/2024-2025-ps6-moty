@@ -35,7 +35,7 @@ export class Settings {
     this.opponent1Speed = options.opponent1Speed ?? 10;
     this.opponent2Speed = options.opponent2Speed ?? 10;
     this.stopOnError = options.stopOnError ?? true;
-    this.dictationContent = options.dictationContent ?? '';
+    this.dictationContent = options.dictationContent ?? 'Ceci est une course pour tester votre vitesse de frappe.';
     this.idPlayer = options.idPlayer ?? '';
   }
 }

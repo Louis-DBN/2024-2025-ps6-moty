@@ -5,23 +5,6 @@
   padding: 0 0px;
 }
 
-.btn-retour {
-    position: sticky;
-    top: $app-header-size;
-    z-index: 10;
-    background-color: #edf2f7;
-    border: none;
-    padding: 8px 12px;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-
-  .btn-retour:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    transition: all 0.2s ease;
-  }
-
   .detail-card {
     background-color: #e6fffa;
     padding: 20px;
