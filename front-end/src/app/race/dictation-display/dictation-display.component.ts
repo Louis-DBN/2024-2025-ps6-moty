@@ -186,6 +186,8 @@ export class DictationDisplayComponent{
 
     let stringArray:Array<string> = [];
 
+    stringArray.push("<span>"); //Adding span at the start and the end of the word so that the word you type isn't cutoff
+
     let minIndex = Math.min(contentWord.length, inputWord.length)
 
     for (let i = 0; i < minIndex; i++) {
@@ -217,6 +219,7 @@ export class DictationDisplayComponent{
     } else {
       this.completedWords++;
     }
+    stringArray.push("</span>"); //Adding span at the start and the end of the word so that the word you type isn't cutoff
 
     return stringArray.join("");
   }
