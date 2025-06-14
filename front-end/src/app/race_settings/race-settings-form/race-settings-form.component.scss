@@ -41,7 +41,7 @@ form.settings_form {
         width: 60%;
     }
 
-    input[type="submit"] {
+    input.submit {
         background-color: $app-menu-button-color;
         color: white;
         border: none;
@@ -51,13 +51,14 @@ form.settings_form {
         cursor: pointer;
         font-size: 20px;
         transition: background 0.3s;
+        text-align: center;
     }
 
-    input[type="submit"]:hover {
+    input.submit:hover {
         background-color: $app-menu-button-hover-color;
     }
 
-    input[type="submit"]:disabled {
+    input.submit:disabled {
         background-color: #cccccc;
         color: #888888;
         cursor: not-allowed;
@@ -65,9 +66,10 @@ form.settings_form {
     }
 }
 
-.help-text {
-    color: #d9534f;
-    font-size: 16px;
-    margin-top: 8px;
+.success-msg {
     text-align: center;
+    color: green;
+    margin-top: 1rem;
+    font-weight: bold;
 }
+
