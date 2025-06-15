@@ -56,7 +56,24 @@ export class DictationDisplayComponent{
     for (let i =0; i < 4 ; i++) {
       this.stepsIndex[i] = split*i;
     }
-    this.stepsIndex[3] += this.contentWords - split*3 - 1
+
+    let shiftFrom = (index:number) => {
+      for (let i = 3; i >= index; i--) {
+        this.stepsIndex[i] += 1;
+      }
+    }
+
+    let remainingWords = this.contentWords - split*3 - 1
+    switch (remainingWords) {
+      case 3: 
+        shiftFrom(1); // add a word to the first step
+        shiftFrom(3); // add a word to the thrid step                                        
+        break;
+      case 2: 
+        shiftFrom(1); // add a word to the first step
+        break;
+    }
+    // this.stepsIndex[3] += this.contentWords - split*3 - 1
   }
 
   setContent(content:string) {
