@@ -33,6 +33,7 @@ export class PlayerManagerComponent implements OnInit {
       lastName: '',
       disability: '',
       dateOfBirth: '',
+      note: '',
     };
   }
 
@@ -43,6 +44,7 @@ export class PlayerManagerComponent implements OnInit {
   feedbackMessage: string | null = null;
 
   onSubmit(): void {
+    if (this.player.note == null) this.player.note = "";
     if (this.editingPlayerId) {
       this.playerService.updatePlayer(this.editingPlayerId, {
         ...this.player,
