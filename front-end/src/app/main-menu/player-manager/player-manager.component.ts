@@ -50,6 +50,10 @@ export class PlayerManagerComponent implements OnInit {
         ...this.player,
         id: this.editingPlayerId
       });
+      this.feedbackMessage = "✅ Profil modifié avec succès !";
+      setTimeout(() => {
+        this.feedbackMessage = null;
+      }, 3000);
     } else {
       this.playerService.createPlayer(this.player);
       this.feedbackMessage = "✅ Enfant ajouté avec succès !";

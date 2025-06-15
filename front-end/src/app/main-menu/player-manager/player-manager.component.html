@@ -40,7 +40,7 @@
   <form id="player-edit-form" (ngSubmit)="onSubmit()" #playerForm="ngForm">
     <input type="text" name="firstName" [(ngModel)]="player.firstName" placeholder="Prénom *" required>
     <input type="text" name="lastName" [(ngModel)]="player.lastName" placeholder="Nom *" required>
-    <input type="date" name="dateOfBirth" [(ngModel)]="player.dateOfBirth" required>
+    <input type="date" name="dateOfBirth" [(ngModel)]="player.dateOfBirth" pattern="\d{4}-\d{2}-\d{2}" required>
     <input type="text" name="disability" [(ngModel)]="player.disability" placeholder="Trouble *" required>
     <textarea [(ngModel)]="player.note" name="note" placeholder="Note ou commentaire (facultatif)"></textarea>
     <button type="submit" [disabled] = "!playerForm.form.valid">{{ isEditing ? 'Modifier' : 'Créer' }}</button>
