@@ -3,6 +3,13 @@ input[type="range"] {
     vertical-align: middle;
 }
 
+div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 5px;
+}
+
 input[type="button"] {
     width: 5%;
     padding: 5px;
@@ -10,6 +17,15 @@ input[type="button"] {
     border-radius: 10px;
 }
 
-div {
-    margin:5px;
+input[type="button"].selected {
+  background-color: #339af0;
+  color: white;
+  font-weight: bold;
+  border: 2px solid #1971c2;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+input[type="button"]:hover {
+    background-color: #d6eaff;
+    cursor: pointer;
 }

@@ -33,6 +33,7 @@ export class PlayerManagerComponent implements OnInit {
       lastName: '',
       disability: '',
       dateOfBirth: '',
+      note: '',
     };
   }
 
@@ -43,11 +44,16 @@ export class PlayerManagerComponent implements OnInit {
   feedbackMessage: string | null = null;
 
   onSubmit(): void {
+    if (this.player.note == null) this.player.note = "";
     if (this.editingPlayerId) {
       this.playerService.updatePlayer(this.editingPlayerId, {
         ...this.player,
         id: this.editingPlayerId
       });
+      this.feedbackMessage = "✅ Profil modifié avec succès !";
+      setTimeout(() => {
+        this.feedbackMessage = null;
+      }, 3000);
     } else {
       this.playerService.createPlayer(this.player);
       this.feedbackMessage = "✅ Enfant ajouté avec succès !";
@@ -81,10 +87,8 @@ export class PlayerManagerComponent implements OnInit {
     // Scroll to the edit form
     setTimeout(() => {
       const form = document.getElementById('player-edit-form');
-      const firstInput = document.querySelector<HTMLInputElement>('input[name="firstName"]');
       if (form) {
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        firstInput?.focus();
       }
     }, 0);
   }

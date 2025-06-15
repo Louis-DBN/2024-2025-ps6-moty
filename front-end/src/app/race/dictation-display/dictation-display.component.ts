@@ -22,8 +22,6 @@ export class DictationDisplayComponent{
 
   processedHtml!: SafeHtml;
 
-  hasError: boolean = false;
-
   completedWords:number = 0;
 
   currentStep:number = 0;
@@ -34,10 +32,6 @@ export class DictationDisplayComponent{
   errorIndexes: number[] = [];
 
   constructor(private sanitizer: DomSanitizer) {}
-
-  ngOnInit() {
-    
-  }
 
   // Changes step value depending on the player's advancment
   updateCurrentStep() {
@@ -62,7 +56,24 @@ export class DictationDisplayComponent{
     for (let i =0; i < 4 ; i++) {
       this.stepsIndex[i] = split*i;
     }
-    this.stepsIndex[3] += this.contentWords - split*3 - 1
+
+    let shiftFrom = (index:number) => {
+      for (let i = 3; i >= index; i--) {
+        this.stepsIndex[i] += 1;
+      }
+    }
+
+    let remainingWords = this.contentWords - split*3 - 1
+    switch (remainingWords) {
+      case 3: 
+        shiftFrom(1); // add a word to the first step
+        shiftFrom(3); // add a word to the thrid step                                        
+        break;
+      case 2: 
+        shiftFrom(1); // add a word to the first step
+        break;
+    }
+    // this.stepsIndex[3] += this.contentWords - split*3 - 1
   }
 
   setContent(content:string) {
@@ -93,30 +104,9 @@ export class DictationDisplayComponent{
     this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(content);
   }
   
-
-  // highlightContent(text:string) {
-  //   let color:string;
-  //   let characters:Array<string> = [];
-  //   for (let i = 0; i < text.length; i++) {
-  //     if (text.charAt(i) == this.content.charAt(i)) {
-  //       color = "correct";
-  //     } else {
-  //       if (i == text.length-1) {
-  //         color = "new-error";
-  //       } else {
-  //         color = "error";
-  //       }
-  //     }
-  //     characters.push("<span class='"+color+"'>"+this.content.charAt(i)+"</span>");
-  //   }
-
-  //   this.updateProcessedHtml(characters.join("") + this.content.substring(text.length, this.content.length));
-  // }
-
-
+  // Scans the input of the player to detect mistakes and display them if textFollow is enabled
   highlightContentComplex(text:string, textFollow:boolean):number {
     this.completedWords = 0;
-    this.hasError = false;
 
     let contentWords:Array<string> = this.content.split(" ");
     let inputWords:Array<string> = text.split(" ");
@@ -124,61 +114,75 @@ export class DictationDisplayComponent{
     let finalString:string = "";
 
     let i;
+    // Go over all inputted words to highlightem and count how many are completed
     for (i = 0; i < inputWords.length; i++) {
-      let newContent = this.highlightWord(contentWords[i], inputWords[i], i==inputWords.length-1) + " ";
+      let newContent = this.highlightWord(contentWords[i], inputWords[i], i == inputWords.length-1) + " ";
       if (textFollow) {
         finalString += newContent;
       } 
     }
 
+    // Display the errors
     if (textFollow) {
       this.updateProcessedHtml(finalString + contentWords.slice(i,contentWords.length).join(" "));
     }
 
+    // Pick a step depending on how many words were completed
     this.updateCurrentStep();
 
-    if (this.hasError) {
-      if (!this.errorIndexes.includes(this.completedWords) ) {
+    // Computing the latest actual input (ignoring the latest word if it's empty)
+    let currentInputWord: string = inputWords[this.completedWords];
+    let currentTargetWord: string;
+
+    let currentWordMisspelled:boolean;
+
+    let currentIndex:number = 0;
+
+    if ((currentInputWord == undefined || currentInputWord == "") && this.completedWords != 0){
+      currentIndex = Math.max(this.completedWords-1,0);
+      currentInputWord = inputWords[currentIndex];
+      currentTargetWord = contentWords[currentIndex];
+      currentWordMisspelled = currentInputWord != currentTargetWord;
+    } else {
+      currentIndex = this.completedWords;
+      currentTargetWord = contentWords[currentIndex];
+      currentWordMisspelled = !this.isWordInProgress(currentTargetWord, currentInputWord);
+    }
+    
+
+    // If there's a mistake on the current word, add it to the list
+    if (currentWordMisspelled) {
+      console.log("ERROR : "+currentInputWord + " target = "+currentTargetWord);
+      if (!this.errorIndexes.includes(currentIndex) ) {
         console.log("+1 error for step : " + this.currentStep)
-        this.errorIndexes.push(this.completedWords);
+        this.errorIndexes.push(currentIndex);
         this.stepsError[this.currentStep]++;
-        this.misspelledWords.push(this.getWordAt(this.completedWords));
+        this.misspelledWords.push(currentTargetWord);
       }
-      //this.addMisspeledWord( , this.getWordAt(this.completedWords))
+
     }
 
     this.scrollToWord(this.completedWords);
       
-    this.inputErrorEvent.emit(this.hasError);
-    return this.completedWords;
+    this.inputErrorEvent.emit(currentWordMisspelled);
+    return this.completedWords == contentWords.length ? this.completedWords : inputWords.length-1;
   }
 
-  // getMisspelledWord(word:string): MisspelledWord {
-  //   for (let w of this.misspelledWords) {
-  //     if (word == w.getWord()) {
-  //       return w;
-  //     }
-  //   }
-  //   let newMisspell:MisspelledWord = new MisspelledWord(word);
-  //   this.misspelledWords.push(newMisspell);
-  //   return newMisspell;
-  // }
+  // chechks if word isn't finished and has no errors
+  isWordInProgress(target:string, input:string):boolean {
+    if (input == undefined || target == undefined) {
+      return false;
+    }
 
-  // computeError(original:string, error:string): string {
-  //   if (error.length >= original.length) {
-  //     return error;
-  //   }
-  //   return error + original.slice(error.length)
-  // }
-
-  getWordAt(index:number): string {
-    return this.content.split(" ")[index];
+    for (let i =0; i < input.length; i++) {
+      if (target[i] != input[i]) {
+        return false;
+      }
+    }
+    return true;
   }
 
-  // addMisspeledWord(original:string, error:string) {
-  //   let word = this.getMisspelledWord(original);
-  //   word.addMisspelling(error);
-  // }
+
   scrollToWord(index:number) {
     let spans = document.getElementById("dictation-display")?.getElementsByClassName("word");
     if (spans != undefined) {
@@ -192,7 +196,7 @@ export class DictationDisplayComponent{
       return "";
     }
 
-    let color:string;
+    let color:string = "";
 
     let stringArray:Array<string> = [];
 
@@ -204,12 +208,10 @@ export class DictationDisplayComponent{
       if (contentWord.charAt(i) == inputWord.charAt(i)) {
         color = "correct";
       } else {
-        if (i == inputWord.length-1) {
-          color = "new-error";
-        } else {
-          color = "error";
+        if (i == inputWord.length-1 && current) {
+          color = "new ";
         }
-        this.hasError = true;
+        color += "error";
       }
       stringArray.push("<span class='"+color+"'>"+contentWord.charAt(i)+"</span>");
     }
@@ -219,12 +221,10 @@ export class DictationDisplayComponent{
         stringArray.push("<span class='current'>"+contentWord.substring(minIndex, contentWord.length)+"</span>");
       } else {
         stringArray.push("<span class='missing'>"+contentWord.substring(minIndex, contentWord.length)+"</span>");
-        this.hasError = true;
         this.completedWords++;
       }
     } else if (contentWord.length < inputWord.length) {
       stringArray.push("<span class='too-long'>"+inputWord.substring(minIndex, inputWord.length)+"</span>");
-      this.hasError = true;
       this.completedWords++;
     } else {
       this.completedWords++;
@@ -235,11 +235,9 @@ export class DictationDisplayComponent{
     return stringArray.join("");
   }
 
-  
 
   reset(): void {
     this.processedHtml = this.sanitizer.bypassSecurityTrustHtml(this.content);
-    this.hasError = false;
     this.completedWords = 0;
     this.currentStep = 0;
     this.stepsError = [0,0,0,0];

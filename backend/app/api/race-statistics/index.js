@@ -12,15 +12,6 @@ router.get('/', (req, res) => {
   }
 });
 
-router.get('/:id', (req, res, next) => {
-  try {
-    const stats = manager.getById(req.params.id);
-    res.json(stats);
-  } catch (err) {
-    manageAllErrors(res, err);
-  }
-});
-
 // GET stats d'un utilisateur
 router.get('/player/:playerId', (req, res) => {
   try {
@@ -30,6 +21,15 @@ router.get('/player/:playerId', (req, res) => {
     manageAllErrors(res, err);
   }
 })
+
+router.get('/:id', (req, res, next) => {
+  try {
+    const stats = manager.getById(req.params.id);
+    res.json(stats);
+  } catch (err) {
+    manageAllErrors(res, err);
+  }
+});
 
 // POST nouvelle stat
 router.post('/', (req, res) => {

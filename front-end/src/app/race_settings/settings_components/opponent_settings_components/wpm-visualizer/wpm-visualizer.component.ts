@@ -10,7 +10,6 @@ import { Component, Input, OnChanges, OnDestroy } from '@angular/core';
 })
 export class WpmVisualizerComponent implements OnChanges, OnDestroy {
   @Input() wpm: number = 10;
-  @Input() disabled: boolean = false;
   text = 'Exemple de vitesse';
   chars = this.text.split('');
   activeIndex = 0;

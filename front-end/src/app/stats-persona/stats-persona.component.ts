@@ -62,18 +62,18 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
       });
     });
 
-    
+
   }
 
   ngAfterViewInit(): void {
-    
+
   }
 
   computeAverageTotalWpmSpeed():number {
     if (!this.playerStats) return 0;
 
     let speedSum:number = 0;
-    
+
     for (let rs of this.playerStats) {
       speedSum += this.statsProcessor.computeTotalWpmSpeed(rs);
     }
@@ -85,9 +85,9 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
 
   computeMeanAccuracy():number {
     if (!this.playerStats) return 0;
-    
+
     let accuracySum:number = 0;
-    
+
     for (let rs of this.playerStats) {
       accuracySum += this.statsProcessor.computeAccuracy(rs);
     }
@@ -166,7 +166,11 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
         scales: {
           y: {
             suggestedMin: 0,
-            suggestedMax: 100
+            suggestedMax: 100,
+            title: {
+              display: true,
+              text: 'Précision (%)'
+            }
           }
         }
       }
@@ -234,8 +238,18 @@ export class StatsPersonaComponent implements OnInit, AfterViewInit {
             fill: true,
             tension: 0.2
           }
-          
+
         ]
+      },
+      options: {
+        scales: {
+          y: {
+            title: {
+              display: true,
+              text: 'Vitesse (Mots/min)'
+            }
+          }
+        }
       }
     });
   }
