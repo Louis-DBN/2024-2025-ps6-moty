@@ -17,14 +17,4 @@
       font-weight: bold;
     }
   }
-
-  &.disabled {
-    opacity: 0.5;
-    filter: grayscale(1);
-    pointer-events: none;
-    span.active {
-      color: #888 !important;
-      text-shadow: none !important;
-    }
-  }
 }

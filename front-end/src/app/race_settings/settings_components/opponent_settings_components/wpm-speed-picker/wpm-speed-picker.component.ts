@@ -1,11 +1,12 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { FormGroup, ReactiveFormsModule } from '@angular/forms';
 import { WpmVisualizerComponent } from '../wpm-visualizer/wpm-visualizer.component';
+import { NgFor } from '@angular/common';
 
 @Component({
   selector: 'app-wpm-speed-picker',
   standalone: true,
-  imports: [ReactiveFormsModule, WpmVisualizerComponent],
+  imports: [ReactiveFormsModule, WpmVisualizerComponent, NgFor],
   templateUrl: './wpm-speed-picker.component.html',
   styleUrl: './wpm-speed-picker.component.scss'
 })
@@ -21,28 +22,36 @@ export class WpmSpeedPickerComponent implements OnInit{
   
   wordsPerMinute:number = 20;
 
+  selectedIndex: number | null = null;
+
   difficultyValues:Array<number> =[5,7,9,10,14,15,17,18];
+  
+  difficultyLabels: string[] = ['CE1', 'CE2', 'CM1', 'CM2', '6ᵉ', '5ᵉ', '4ᵉ', '3ᵉ'];
 
-  get isDisabled(): boolean {
-    return this.form.get(this.control)?.disabled ?? false;
-  }
-
-  updateDifficulty(index:number) {
-    // this.form.patchValue({
-    //   control: this.difficultyValues[index],
-    // });
-    this.form.get(this.control)?.setValue(this.difficultyValues[index]);
-    // this.wordsPerMinute = this.difficultyValues[index];
+  updateDifficulty(index: number) {
+    const value = this.difficultyValues[index];
+    this.form.get(this.control)?.setValue(value);
+    this.selectedIndex = index;
   }
 
   ngOnInit() {
-    const initialValue = this.form.get(this.control)?.value;
+    const controlRef = this.form.get(this.control);
+    if (!controlRef) return;
+
+    const initialValue = controlRef.value;
     if (initialValue !== undefined) {
       this.wordsPerMinute = initialValue;
+      this.selectedIndex = this.getMatchingDifficultyIndex(initialValue);
     }
 
-    this.form.get(this.control)?.valueChanges.subscribe(value => {
+    controlRef.valueChanges.subscribe(value => {
       this.wordsPerMinute = value;
+      this.selectedIndex = this.getMatchingDifficultyIndex(value);
     });
+  }
+
+  private getMatchingDifficultyIndex(value: number): number | null {
+    const index = this.difficultyValues.indexOf(value);
+    return index !== -1 ? index : null;
   }
 }

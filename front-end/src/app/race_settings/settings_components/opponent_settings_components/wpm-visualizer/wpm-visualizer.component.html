@@ -1,5 +1,5 @@
-<span class="wpm-visualizer" [class.disabled]="disabled">
+<span class="wpm-visualizer">
   <ng-container *ngFor="let c of chars; let i = index">
-    <span [class.active]="i === activeIndex && !disabled">{{ c }}</span>
+    <span [class.active]="i === activeIndex">{{ c }}</span>
   </ng-container>
 </span>
