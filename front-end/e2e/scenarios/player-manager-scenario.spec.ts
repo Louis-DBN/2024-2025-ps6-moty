@@ -15,7 +15,24 @@ test.describe('Player manager scenario', () => {
         await playerManager.getDateOfBirthInput().fill("2017-05-18");
         await playerManager.getDisabilityInput().fill("dyslexie");
 
-        await playerManager.clickSubmitButton();
+        const [request] = await Promise.all([
+            page.waitForRequest((req) => 
+                req.method() === 'POST' && req.url().includes('/api/players')
+            ),
+            playerManager.clickSubmitButton(),
+        ]);
+
+        // Check that the request was made with the correct data
+        expect(request.method()).toBe('POST');
+
+        const postData = JSON.parse(request.postData() || '{}');
+        expect(postData.firstName).toBe('Clémence');
+        expect(postData.lastName).toBe('Marti');
+        expect(postData.dateOfBirth).toBe('2017-05-18');
+        expect(postData.disability).toBe('dyslexie');
+        expect(postData.note).toBe('');
+
+        await expect(playerManager.getFeedbackToast()).toHaveText("✅ Enfant ajouté avec succès !");
     });
 
     test('Edit player', async ({ page }) => {
@@ -23,8 +40,12 @@ test.describe('Player manager scenario', () => {
 
         const playerManager = new PlayerManagerFixture(page);
 
+        await expect(playerManager.getEditFormTitle()).resolves.toBe('👤 Ajouter un enfant');
+
         // Fake the edit of a player
         await playerManager.clickEditButtonForPlayer("Clémence", "Marti");
+        await expect(playerManager.getEditFormTitle()).resolves.toBe('👤 Modifier Clémence Marti — dyslexie');
+
         await playerManager.getFirstNameInput().fill("Baptiste");
         await playerManager.clickCancelButton();
 
@@ -34,9 +55,26 @@ test.describe('Player manager scenario', () => {
         await playerManager.clickEditButtonForPlayer("Clémence", "Marti");
         await playerManager.getLastNameInput().fill("Martin");
         await playerManager.getDateOfBirthInput().fill("2015-05-18");
+        await playerManager.getNoteTextarea().fill("Adore les courses de mots !");
 
-        await playerManager.clickSubmitButton();
+        const [request] = await Promise.all([
+            page.waitForRequest((req) => 
+                req.method() === 'PUT' && req.url().includes('/api/players')
+            ),
+            playerManager.clickSubmitButton(),
+        ]);
 
+        // Check that the request was made with the correct data
+        expect(request.method()).toBe('PUT');
+
+        const postData = JSON.parse(request.postData() || '{}');
+        expect(postData.firstName).toBe('Clémence');
+        expect(postData.lastName).toBe('Martin');
+        expect(postData.dateOfBirth).toBe('2015-05-18');
+        expect(postData.disability).toBe('dyslexie');
+        expect(postData.note).toBe('Adore les courses de mots !');
+
+        await expect(playerManager.getFeedbackToast()).toHaveText("✅ Profil modifié avec succès !");
         await expect(playerManager.getPlayerListItem("Clémence", "Martin")).toBeVisible();
     });
   
@@ -46,11 +84,21 @@ test.describe('Player manager scenario', () => {
         const playerManager = new PlayerManagerFixture(page);
 
         // Delete the player
-        page.once('dialog', async (dialog) => {
+        const dialogPromise = page.waitForEvent('dialog').then(async (dialog) => {
             expect(dialog.type()).toBe('confirm');
+            expect(dialog.message()).toContain('Êtes-vous sûr de vouloir supprimer');
             await dialog.accept();
         });
-        await playerManager.clickDeleteButtonForPlayer("Clémence", "Martin");
+
+        const [request] = await Promise.all([
+            page.waitForRequest((req) =>
+                req.method() === 'DELETE' && req.url().includes('/api/players')
+            ),
+            playerManager.clickDeleteButtonForPlayer("Clémence", "Martin"),
+            dialogPromise, 
+        ]);
+
+        expect(request.method()).toBe('DELETE');
 
         const playerListItem = playerManager.getPlayerListItem("Clémence", "Martin");
         await expect(playerListItem).toHaveCount(0);

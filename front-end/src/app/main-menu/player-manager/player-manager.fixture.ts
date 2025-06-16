@@ -68,4 +68,12 @@ export class PlayerManagerFixture extends E2EComponentFixture {
         .getByRole('button', { name: '🗑️ Supprimer' })
         .click();
     }
+
+    getEditFormTitle() {
+        return this.page.locator('.player-manager.edit-form h1').innerText();
+    }
+
+    getFeedbackToast() {
+        return this.page.locator('.feedback-toast');
+    }
 }
