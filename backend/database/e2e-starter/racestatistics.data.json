@@ -1,0 +1,120 @@
+[
+  {
+    "playerId": "1749989845438",
+    "raceContent": "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
+    "playerContent": "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
+    "objectiveWpm": 14,
+    "minimumWpm": 10,
+    "date": "2025-06-15T12:28:00.419Z",
+    "misspelledWords": [
+      "chat",
+      "dort",
+      "coussin",
+      "fenêtre"
+    ],
+    "steps": [
+      {
+        "stepNumber": 0,
+        "nbOfWords": 4,
+        "playerTimerMs": 9500,
+        "nbOfErrors": 1
+      },
+      {
+        "stepNumber": 1,
+        "nbOfWords": 3,
+        "playerTimerMs": 19500,
+        "nbOfErrors": 2
+      },
+      {
+        "stepNumber": 2,
+        "nbOfWords": 4,
+        "playerTimerMs": 16800,
+        "nbOfErrors": 0
+      },
+      {
+        "stepNumber": 3,
+        "nbOfWords": 2,
+        "playerTimerMs": 14800,
+        "nbOfErrors": 1
+      }
+    ],
+    "id": 1749990480475
+  },
+  {
+    "playerId": "1749989845438",
+    "raceContent": "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
+    "playerContent": "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
+    "objectiveWpm": 14,
+    "minimumWpm": 10,
+    "date": "2025-06-15T12:29:19.137Z",
+    "misspelledWords": [
+      "coussin",
+      "fenêtre"
+    ],
+    "steps": [
+      {
+        "stepNumber": 0,
+        "nbOfWords": 4,
+        "playerTimerMs": 6900,
+        "nbOfErrors": 0
+      },
+      {
+        "stepNumber": 1,
+        "nbOfWords": 3,
+        "playerTimerMs": 11100,
+        "nbOfErrors": 1
+      },
+      {
+        "stepNumber": 2,
+        "nbOfWords": 4,
+        "playerTimerMs": 11600,
+        "nbOfErrors": 0
+      },
+      {
+        "stepNumber": 3,
+        "nbOfWords": 2,
+        "playerTimerMs": 25100,
+        "nbOfErrors": 1
+      }
+    ],
+    "id": 1749990559180
+  },
+  {
+    "playerId": "1749989845438",
+    "raceContent": "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
+    "playerContent": "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
+    "objectiveWpm": 14,
+    "minimumWpm": 10,
+    "date": "2025-06-15T12:32:43.937Z",
+    "misspelledWords": [
+      "ouverte."
+    ],
+    "steps": [
+      {
+        "stepNumber": 0,
+        "nbOfWords": 4,
+        "playerTimerMs": 4700,
+        "nbOfErrors": 0
+      },
+      {
+        "stepNumber": 1,
+        "nbOfWords": 3,
+        "playerTimerMs": 3400,
+        "nbOfErrors": 0
+      },
+      {
+        "stepNumber": 2,
+        "nbOfWords": 4,
+        "playerTimerMs": 5000,
+        "nbOfErrors": 0
+      },
+      {
+        "stepNumber": 3,
+        "nbOfWords": 2,
+        "playerTimerMs": 36500,
+        "nbOfErrors": 1
+      }
+    ],
+    "id": 1749990763979
+  }
+]
