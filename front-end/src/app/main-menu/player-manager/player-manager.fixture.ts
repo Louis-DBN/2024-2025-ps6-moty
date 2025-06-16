@@ -33,10 +33,10 @@ export class PlayerManagerFixture extends E2EComponentFixture {
 
     // Selectors for the player manager list
     getPlayerListItem(firstName: string, lastName: string) {
-    const fullNamePattern = new RegExp(`${firstName}\\s+${lastName}\\s+—`);
-    return this.page.locator('.player-item').filter({
-        has: this.page.locator('.player-info', { hasText: fullNamePattern })
-    });
+        const fullText = `${firstName} ${lastName} —`;
+        return this.page.locator('.player-item').filter({
+            has: this.page.locator('.player-info', { hasText: fullText })
+        });
     }
 
     clickPlayButtonForPlayer(firstName: string, lastName: string) {
