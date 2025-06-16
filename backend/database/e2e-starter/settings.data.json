@@ -1,0 +1,38 @@
+[
+  {
+    "fontSize": 30,
+    "fontSpace": 1,
+    "wordSpace": 1,
+    "lineSpace": 1.2,
+    "fontFamily": "Comic Sans MS",
+    "vehicleType": "Car",
+    "vehicleColor": "#9C27B0",
+    "swapTextEntryPosition": false,
+    "enableTextFollow": true,
+    "enableOpponents": true,
+    "opponent1Speed": 14,
+    "opponent2Speed": 10,
+    "stopOnError": true,
+    "dictationContent": "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
+    "idPlayer": 1749989845438,
+    "id": 1749989916632
+  },
+  {
+    "fontSize": 30,
+    "fontSpace": 1,
+    "wordSpace": 1,
+    "lineSpace": 1,
+    "fontFamily": "Arial",
+    "vehicleType": "Car",
+    "vehicleColor": "#FF4C4C",
+    "swapTextEntryPosition": false,
+    "enableTextFollow": true,
+    "enableOpponents": true,
+    "opponent1Speed": 10,
+    "opponent2Speed": 10,
+    "stopOnError": true,
+    "dictationContent": "Ceci est une course pour tester votre vitesse de frappe.",
+    "idPlayer": 1749988493727,
+    "id": 1749991653492
+  }
+]
