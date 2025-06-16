@@ -1,46 +1,73 @@
 <div [formGroup]="form">
-    <div class="dictation-picker">
-        <input class="random" (click)="pickRandomDictation()" type="button" value="Choisir une course aléatoire" />
-        <p>OU</p>
-        <input class="choose" (click)="chooseDictation()" type="button" value="Parcourir la liste des courses" />
+  <div class="dictation-picker">
+    <input class="random" (click)="pickRandomDictation()" type="button" value="Choisir une course aléatoire" />
+    <p>OU</p>
+    <input class="choose" (click)="chooseDictation()" type="button" value="Parcourir la liste des courses" />
+  </div>
+
+  <app-dictation-selector 
+    [dictations]="dictations" 
+    (dictationSelected)="updateDictationField($event)" 
+    (dictationDeleted)="deleteDictation($event)"
+    #dictationsPopup>
+  </app-dictation-selector>
+
+  <fieldset>
+    <legend>
+      {{ currentDictation == undefined ? 'Nouvelle course' : 'Course sélectionnée' }}
+    </legend>
+
+    <!-- Champ Titre -->
+    <div class="title">
+      <p>Titre :</p>
+      <input
+        type="text"
+        data-testid="input-title"
+        [(ngModel)]="currentDictationTitle"
+        (ngModelChange)="markAsDirty()"
+        [ngModelOptions]="{standalone: true}" />
     </div>
 
-    <app-dictation-selector 
-        [dictations]="dictations" 
-        (dictationSelected)="updateDictationField($event)" 
-        (dictationDeleted)="deleteDictation($event)"
-        #dictationsPopup />
-    
-
-    <fieldset>
-        <legend>
-            {{ currentDictation == undefined ? 'Nouvelle course' : 'Course sélectionnée' }}
-        </legend>
-        <div class="title">
-            <p>Titre : </p>
-            <input type="text" 
-                [(ngModel)]="currentDictationTitle" 
-                (ngModelChange)="markAsDirty()" 
-                [ngModelOptions]="{standalone: true}"/>
-        </div>
-        
-        <div class="content">
-            <p>Contenu : </p>
-            <textarea
-                #autoResize
-                [(ngModel)]="currentDictationContent"
-                (ngModelChange)="updateDictationContent(); autoGrowTextArea(autoResize)"
-                [ngModelOptions]="{standalone: true}">
-            </textarea>
-        </div>
-    </fieldset>
-
-    <div class="dictation-config">
-        <input class="create" (click)="createDictation()" type="button" value="Créer une course" [disabled]="!isDirty"/>
-        <input class="edit" (click)="editDictation()" type="button" value="Enregistrer les modifications" [disabled]="!isDirty || currentDictation == undefined"/>
-        <input class="reset" (click)="resetDictation()" type="button" value="Réinitialiser" />
+    <!-- Champ Contenu -->
+    <div class="content">
+      <p>Contenu :</p>
+      <textarea
+        data-testid="input-content"
+        #autoResize
+        [(ngModel)]="currentDictationContent"
+        (ngModelChange)="updateDictationContent(); autoGrowTextArea(autoResize)"
+        [ngModelOptions]="{standalone: true}">
+      </textarea>
     </div>
-    <div class="feedback-message" [ngClass]="feedbackClass" *ngIf="feedbackMessage">
-        {{ feedbackMessage }}
-    </div>
+  </fieldset>
+
+  <!-- Boutons -->
+  <div class="dictation-config">
+    <input
+      class="create"
+      data-testid="create-button"
+      (click)="createDictation()"
+      type="button"
+      value="Créer une course"
+      [disabled]="!isDirty" />
+
+    <input
+      class="edit"
+      data-testid="edit-button"
+      (click)="editDictation()"
+      type="button"
+      value="Enregistrer les modifications"
+      [disabled]="!isDirty || currentDictation == undefined" />
+
+    <input
+      class="reset"
+      data-testid="reset-button"
+      (click)="resetDictation()"
+      type="button"
+      value="Réinitialiser" />
+  </div>
+
+  <div class="feedback-message" [ngClass]="feedbackClass" *ngIf="feedbackMessage">
+    {{ feedbackMessage }}
+  </div>
 </div>
