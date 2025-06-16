@@ -16,6 +16,7 @@ test.describe('Race management scenario', () => {
 
     const race = new RaceManagementFixture(page);
 
+    // Add new dictation
     const title = 'Course Test';
     const content = 'Ceci est une dictée de test.';
 
@@ -23,6 +24,7 @@ test.describe('Race management scenario', () => {
     await race.fillContent(content);
     await expect(race.getCreateButton()).toBeEnabled({ timeout: 10000 });
 
+    // Check request and json data
     const [postRequest] = await Promise.all([
       page.waitForRequest((req) =>
         req.method() === 'POST' && req.url().includes('/api/dictations')
@@ -37,12 +39,14 @@ test.describe('Race management scenario', () => {
     await expect(page.getByTestId('dictation-feedback')).toBeVisible();
     await expect(page.getByTestId('dictation-feedback')).toContainText('Course créée avec succès.');
 
+    // Modify the dictation
     const newContent = 'Contenu modifié de la dictée.';
     await race.fillContent(newContent);
 
     const editButton = page.getByTestId('edit-button');
     await expect(editButton).toBeEnabled({ timeout: 5000 });
 
+    // Check request and json data for PUT
     const [putRequest] = await Promise.all([
       page.waitForRequest((req) =>
         req.method() === 'PUT' && req.url().includes('/api/dictations')
