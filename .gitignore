@@ -1,2 +1,8 @@
 maquette/dist
 .vs/*
+
+# E2E folder
+
+/playwright-report
+
+/test-results

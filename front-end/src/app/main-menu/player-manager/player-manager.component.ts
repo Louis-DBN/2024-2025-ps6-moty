@@ -87,10 +87,8 @@ export class PlayerManagerComponent implements OnInit {
     // Scroll to the edit form
     setTimeout(() => {
       const form = document.getElementById('player-edit-form');
-      const firstInput = document.querySelector<HTMLInputElement>('input[name="firstName"]');
       if (form) {
         form.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        firstInput?.focus();
       }
     }, 0);
   }
