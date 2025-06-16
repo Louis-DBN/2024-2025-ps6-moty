@@ -10,8 +10,15 @@ test.describe('Home page display', () => {
     const header = new MotyHeaderFixture(page);
     const title = await header.getTitle();
 
-    await expect(title).toBeVisible();
-    await expect(title).toHaveText('MOTeur - la course des mots !');
+    expect(title).toBeVisible();
+    expect(title).toHaveText('MOTeur - la course des mots !');
+    expect(page).toHaveURL(testUrl);
+    
+    await header.clickRaceManagement();
+    expect(page).toHaveURL(testUrl + '/race-management');
+
+    await header.clickPlayerManagement();
+    expect(page).toHaveURL(testUrl);
   });
 
 });

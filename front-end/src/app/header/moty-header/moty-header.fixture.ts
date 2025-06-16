@@ -6,4 +6,12 @@ export class MotyHeaderFixture extends E2EComponentFixture {
         return this.page.locator('app-moty-header h1');
     }
 
+    clickPlayerManagement() {
+        return this.page.getByRole('heading', {name: 'Jouer/Gérer les enfants'}).click();
+    }
+
+    clickRaceManagement() {
+        return this.page.getByRole('heading', {name: 'Gérer les courses'}).click();
+    }
+
 }
