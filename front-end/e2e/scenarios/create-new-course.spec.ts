@@ -4,7 +4,7 @@ import { MotyHeaderFixture } from 'src/app/header/moty-header/moty-header.fixtur
 import { RaceManagementFixture } from 'src/app/race-management/race-management.fixture';
 
 test.describe('Race management scenario', () => {
-  test('Add new race', async ({ page }) => {
+  test('Add and edit new race', async ({ page }) => {
     test.setTimeout(60000);
 
     await page.goto(testUrl);
@@ -21,12 +21,39 @@ test.describe('Race management scenario', () => {
 
     await race.fillTitle(title);
     await race.fillContent(content);
-
     await expect(race.getCreateButton()).toBeEnabled({ timeout: 10000 });
 
-    await race.clickCreate();
+    const [postRequest] = await Promise.all([
+      page.waitForRequest((req) =>
+        req.method() === 'POST' && req.url().includes('/api/dictations')
+      ),
+      race.clickCreate()
+    ]);
 
-    await expect(page.getByText('Course créée avec succès.')).toBeVisible();
+    const postData = postRequest.postDataJSON();
+    expect(postData.title).toBe(title);
+    expect(postData.content).toBe(content);
 
+    await expect(page.getByTestId('dictation-feedback')).toBeVisible();
+    await expect(page.getByTestId('dictation-feedback')).toContainText('Course créée avec succès.');
+
+    const newContent = 'Contenu modifié de la dictée.';
+    await race.fillContent(newContent);
+
+    const editButton = page.getByTestId('edit-button');
+    await expect(editButton).toBeEnabled({ timeout: 5000 });
+
+    const [putRequest] = await Promise.all([
+      page.waitForRequest((req) =>
+        req.method() === 'PUT' && req.url().includes('/api/dictations')
+      ),
+      editButton.click()
+    ]);
+
+    const putData = putRequest.postDataJSON();
+    expect(putData.content).toBe(newContent);
+
+    await expect(page.getByTestId('dictation-feedback')).toBeVisible();
+    await expect(page.getByTestId('dictation-feedback')).toContainText('Modifications enregistrées.');
   });
 });

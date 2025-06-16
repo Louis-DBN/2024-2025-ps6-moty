@@ -16,7 +16,7 @@
       </div>
 
       <h3>📚 Dictées passées</h3>
-      <div class="tests">
+      <div class="tests" data-testid="race-history">
         <a *ngFor="let rs of playerStats" [routerLink]="['/stats', player.id, 'race-stats', rs.id]">
           📄 {{ statsProcessor.formatDate(rs.date) }}
         </a>
@@ -28,9 +28,9 @@
   <div class="bloc-droite">
     <div class="global-stats">
       <h3>📊 Statistiques globales</h3>
-      <p>🕒 <strong>Vitesse moyenne :</strong> {{ averageTotalWpmSpeed }} mots/min</p>
+      <p data-testid="average-total-wpm-speed">🕒 <strong>Vitesse moyenne :</strong> {{ averageTotalWpmSpeed }} mots/min</p>
       <!-- <p>❌ <strong>Total d’erreurs :</strong> {{ totalErreurs }}</p> -->
-      <p>📉 <strong>Précision moyenne par dictée :</strong> {{ meanAccuracy }}%</p>
+      <p data-testid="mean-accuracy">📉 <strong>Précision moyenne par dictée :</strong> {{ meanAccuracy }}%</p>
 
       <p>🧠 <strong>Mots les plus souvent mal orthographiés :</strong></p>
       <ul>
@@ -41,11 +41,11 @@
     <div class="graphes-horizontaux">
       <div class="graph-container">
         <h3>📈 Évolution de la précision (5 dernières courses)</h3>
-        <canvas #accuracyCanvas></canvas>
+        <canvas #accuracyCanvas data-testid="accuracy-chart"></canvas>
       </div>
       <div class="graph-container">
         <h3>⏱️ Évolution de la vitesse (5 dernières courses)</h3>
-        <canvas #speedCanvas></canvas>
+        <canvas #speedCanvas data-testid="speed-chart"></canvas>
       </div>
     </div>
   </div>
