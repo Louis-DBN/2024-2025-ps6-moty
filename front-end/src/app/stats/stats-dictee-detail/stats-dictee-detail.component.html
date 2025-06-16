@@ -7,11 +7,11 @@
 
     <h2>📄 {{ player.firstName }} {{ player.lastName.toUpperCase() }} - {{ statsProcessor.formatDate(raceStats.date) }}</h2>
 
-    <p>🕒 <strong>Temps réel :</strong> {{ statsProcessor.computeTotalWpmSpeed(raceStats) | number:'1.2-2' }} mots/minutes ({{statsProcessor.getPlayerTimerMinutes( raceStats )}})</p>
-    <p>🚗 <strong>Temps objectif :</strong> {{ raceStats.objectiveWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getObjectiveTimerMinutes( raceStats )}})</p>
-    <p>🐢 <strong>Temps minimum :</strong> {{ raceStats.minimumWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getMinimumTimerMinutes( raceStats )}})</p>
-    <p>❌ <strong>Erreurs :</strong> {{ statsProcessor.computeTotalNumberOfErrors( raceStats ) }}</p>
-    <p>🧠 <strong>Mots mal orthographiés :</strong> {{ raceStats.misspelledWords }}</p>
+    <p data-testid="real-time">🕒 <strong>Temps réel :</strong> {{ statsProcessor.computeTotalWpmSpeed(raceStats) | number:'1.2-2' }} mots/minutes ({{statsProcessor.getPlayerTimerMinutes( raceStats )}})</p>
+    <p data-testid="objective-time">🚗 <strong>Temps objectif :</strong> {{ raceStats.objectiveWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getObjectiveTimerMinutes( raceStats )}})</p>
+    <p data-testid="minimal-time">🐢 <strong>Temps minimum :</strong> {{ raceStats.minimumWpm | number:'1.2-2' }} mots/minutes ({{statsProcessor.getMinimumTimerMinutes( raceStats )}})</p>
+    <p data-testid="errors-number">❌ <strong>Erreurs :</strong> {{ statsProcessor.computeTotalNumberOfErrors( raceStats ) }}</p>
+    <p data-testid="misspelled-words">🧠 <strong>Mots mal orthographiés :</strong> {{ raceStats.misspelledWords }}</p>
 
     <h3>📈 Détail par étape</h3>
 
@@ -32,7 +32,7 @@
           <td>{{ getPlayerPostion(step) }}</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
           <td>{{ step.nbOfErrors }}</td>
           <td>{{ statsProcessor.computeStepWpmSpeed(step) | number:'1.2-2' }}</td> <!-- temporaire : il faut rajouter le nombre de mot par step dans le service -->
-          
+
         </tr>
       </tbody>
     </table>
