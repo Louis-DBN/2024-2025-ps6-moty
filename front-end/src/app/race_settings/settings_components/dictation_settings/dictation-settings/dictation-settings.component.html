@@ -1,8 +1,16 @@
 <div [formGroup]="form">
   <div class="dictation-picker">
-    <input class="random" (click)="pickRandomDictation()" type="button" value="Choisir une course aléatoire" />
+    <input
+      class="random"
+      (click)="pickRandomDictation()"
+      type="button"
+      value="Choisir une course aléatoire" />
     <p>OU</p>
-    <input class="choose" (click)="chooseDictation()" type="button" value="Parcourir la liste des courses" />
+    <input
+      class="choose"
+      (click)="chooseDictation()"
+      type="button"
+      value="Parcourir la liste des courses" />
   </div>
 
   <app-dictation-selector 
@@ -67,7 +75,12 @@
       value="Réinitialiser" />
   </div>
 
-  <div class="feedback-message" [ngClass]="feedbackClass" *ngIf="feedbackMessage">
+  <!-- Message de feedback unique -->
+  <div
+    class="feedback-message"
+    data-testid="dictation-feedback"
+    [ngClass]="feedbackClass"
+    *ngIf="feedbackMessage">
     {{ feedbackMessage }}
   </div>
 </div>
