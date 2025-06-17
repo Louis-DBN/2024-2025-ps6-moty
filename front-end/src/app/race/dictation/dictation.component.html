@@ -1,5 +1,6 @@
 <div>
   <textarea *ngIf="swapTextEntryPosition"
+            data-testid="dictation-text-entry-left"
             #input [disabled]="!dictationStarted"
             [(ngModel)]="dictationWritten"
             (ngModelChange)="updateAdvancement($event)"
@@ -10,6 +11,7 @@
   <app-dictation-display #display/>
 
   <textarea *ngIf="!swapTextEntryPosition"
+            data-testid="dictation-text-entry-right"
             #input
             [disabled]="!dictationStarted"
             [(ngModel)]="dictationWritten"

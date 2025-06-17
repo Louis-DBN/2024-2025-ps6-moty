@@ -1,6 +1,6 @@
 <fieldset [formGroup]="form">
     <legend>Choisissez la couleur du véhicule</legend>
-    <div class="colors">
+    <div class="colors" [attr.data-testid]="control">
         <ng-template #slotContainer></ng-template>
     </div>
     

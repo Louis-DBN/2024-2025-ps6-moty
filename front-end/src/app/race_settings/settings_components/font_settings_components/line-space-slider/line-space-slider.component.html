@@ -1,5 +1,5 @@
 <div [formGroup]="form">
     <p>Espacement des lignes</p>
-    <input type="range" id="line_space" formControlName="{{control}}" min="0.5" max="2" step="0.1" />
+    <input type="range" [attr.data-testid]="control" id="line_space" formControlName="{{control}}" min="0.5" max="2" step="0.1" />
     <label for="line_space">{{lineSpace}}</label>
 </div>

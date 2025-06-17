@@ -1,14 +1,14 @@
 <div [formGroup]="form" class="settings-layout">
     <div>
         <label for="theme">Position de la zone d'écriture : </label>
-        <select id="swap-text-entry-position" [formControlName]="swapTextEntryPositionControl">
+        <select id="swap-text-entry-position" [attr.data-testid]="swapTextEntryPositionControl" [formControlName]="swapTextEntryPositionControl">
             <option [ngValue]="false">Droite</option>
             <option [ngValue]="true">Gauche</option>
         </select>
     </div>
 
     <div>
-        <input type="checkbox" id="enable-text-follow" formControlName="{{enableTextFollowControl}}" />
+        <input type="checkbox" [attr.data-testid]="enableTextFollowControl" id="enable-text-follow" formControlName="{{enableTextFollowControl}}" />
         <label for="enable-text-follow">Activer le suivi du texte</label>
     </div>
 

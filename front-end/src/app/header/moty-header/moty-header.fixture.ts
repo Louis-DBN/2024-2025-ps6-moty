@@ -13,5 +13,4 @@ export class MotyHeaderFixture extends E2EComponentFixture {
     clickRaceManagement() {
         return this.page.getByRole('heading', {name: 'Gérer les courses'}).click();
     }
-
 }

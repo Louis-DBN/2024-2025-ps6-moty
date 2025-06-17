@@ -1,6 +1,8 @@
 import {E2EComponentFixture} from "../../../e2e/e2e-component.fixture";
 
 export class StatsPersonaFixture extends E2EComponentFixture {
+  regexp = /[0-9]+\.*[0-9]+/gm;
+
   getLastRace() {
     return this.getRaceHistory().locator(':scope > *').last();
   }
@@ -9,16 +11,18 @@ export class StatsPersonaFixture extends E2EComponentFixture {
     return this.page.getByTestId('race-history');
   }
 
-  getAverageTotalWpmSpeed() {
-    return this.page.getByTestId('average-total-wpm-speed').textContent();
+  async getAverageTotalWpmSpeed() {
+    const averageTotalWpmSpeed = await this.page.getByTestId('average-total-wpm-speed').textContent();
+    return parseFloat((<string>averageTotalWpmSpeed).match(this.regexp)![0]);
   }
 
-  get meanAccuracy() {
-    return this.page.getByTestId('mean-accuracy').textContent();
+  async getMeanAccuracy() {
+    const meanAccuracy = await this.page.getByTestId('mean-accuracy').textContent();
+    return parseFloat((<string>meanAccuracy).match(this.regexp)![0]);
   }
 
   getMispelledWord() {
-    return this.page.getByRole('listitem');
+    return this.page.getByRole('listitem').allTextContents();
   }
 
   getAccuracyChart() {
