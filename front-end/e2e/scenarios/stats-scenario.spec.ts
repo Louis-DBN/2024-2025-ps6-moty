@@ -1,4 +1,4 @@
-import { test, expect, request as playwrightRequest } from '@playwright/test';
+import { test, expect } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
 import { createTestPlayer, deleteTestPlayer } from 'e2e/utils/playerUtils';
 import { PlayerManagerFixture } from 'src/app/main-menu/player-manager/player-manager.fixture';
@@ -14,7 +14,6 @@ test.describe('Statistics scenario', () => {
     // Create a new player
     const createdPlayer = await createTestPlayer("Paul", "Coudé");
     const playerId = createdPlayer.id;
-
 
     await page.goto(testUrl);
     
@@ -39,14 +38,49 @@ test.describe('Statistics scenario', () => {
     const textArea = dictation.getRightTextArea();
     await expect(dictation.getRightTextArea()).toBeVisible();
     await expect(dictation.getLeftTextArea()).not.toBeVisible();
-    await page.waitForTimeout(5000);
+    await page.waitForTimeout(6000);
+
+    // Check the text area
+    await page.evaluate(() => {
+      const textarea = document.querySelector('textarea');
+      if (textarea) {
+        textarea.style.width = '55%';
+        textarea.style.width = textarea.scrollWidth + 'px';
+      }
+    });
 
     // Play the game
-    await textArea.type('Ceci est une courss', { delay: 20 });
+    await textArea.pressSequentially('Ceci est une courss', { delay: 200 });
     await textArea.press('Backspace');
-    await textArea.type('e pour tester votre bbb', { delay: 20 });
+    await textArea.type('e pour tester votre bbb', { delay: 200 });
     await textArea.press('Backspace');
-    await textArea.type('vitesse de frappe.', { delay: 20 });
+
+    // Check post statistics request
+    const [request] = await Promise.all([
+      page.waitForRequest((req) =>
+        req.method() === 'POST' && req.url().includes('/api/stats')
+      ),
+      await textArea.pressSequentially('vitesse de frappe.', { delay: 20 })
+    ]);
+    expect(request.method()).toBe('POST');
+
+    const postData = JSON.parse(request.postData()!);
+
+    // Check post data
+    //expect(postData.playerId).toBe(playerId);
+    expect(postData.raceContent).toBe('Ceci est une course pour tester votre vitesse de frappe.');
+    expect(postData.playerContent).toBe('Ceci est une course pour tester votre vitesse de frappe.');
+    expect(postData.objectiveWpm).toBe(10);
+    expect(postData.minimumWpm).toBe(10);
+    expect(Array.isArray(postData.misspelledWords)).toBe(true);
+    expect(postData.misspelledWords).toEqual(['course', 'vitesse']);
+
+    // Check steps
+    expect(Array.isArray(postData.steps)).toBe(true);
+    expect(postData.steps.length).toBe(4);
+
+    // Check each step
+    // TODO
 
     expect(await textArea.inputValue()).toBe('Ceci est une course pour tester votre vitesse de frappe.');
 
@@ -63,12 +97,31 @@ test.describe('Statistics scenario', () => {
         await page.waitForTimeout(5000);
         expect(await textArea.inputValue()).toBe('');
 
+        // Check the text area
+        await page.evaluate(() => {
+          const textarea = document.querySelector('textarea');
+          if (textarea) {
+            textarea.style.width = '55%';
+            textarea.style.width = textarea.scrollWidth + 'px';
+          }
+        });
+
         // Play the game
-        await textArea.type('Ceci est une course pour testerr', { delay: 20 });
+        await textArea.pressSequentially('Ceci est une course pour testerr', { delay: 20 });
         await textArea.press('Backspace');
-        await textArea.type(' votre vittt', { delay: 20 });
+        await textArea.pressSequentially(' votre vittr', { delay: 20 });
+        expect(await textArea.inputValue()).toBe('Ceci est une course pour tester votre vitt');
         await textArea.press('Backspace');
-        await textArea.type('esse de frappe.', { delay: 20 });
+
+        // Check post statistics request
+        const [request] = await Promise.all([
+          page.waitForRequest((req) =>
+            req.method() === 'POST' && req.url().includes('/api/stats')
+          ),
+          await textArea.pressSequentially('esse de frappe.', { delay: 20 })
+        ]);
+        expect(request.method()).toBe('POST');
+
         expect(await textArea.inputValue()).toBe('Ceci est une course pour tester votre vitesse de frappe.');
 
         // Leave the game
