@@ -2,6 +2,7 @@ import { test, expect } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
 import { PlayerManagerFixture } from 'src/app/main-menu/player-manager/player-manager.fixture';
 import { DictationFixture } from 'src/app/race/dictation/dictation.fixture';
+import { createTestPlayer, deleteTestPlayer } from 'e2e/utils/playerUtils';
 import { StartscreenFixture } from 'src/app/race/start-screen/start-screen.fixture';
 import { RaceSettingsFixture } from 'src/app/race_settings/race-settings-form/race-settings-form.fixture';
 import { FontFamilies } from 'src/global/font_families_enum';
@@ -12,11 +13,16 @@ import { Vehicles } from 'src/global/vehicles_enum';
 test.describe('Config display', () => {
 
     test('Access config', async ({ page }) => {
+        const createdPlayer = await createTestPlayer("Test", "Config");
+        const playerId = createdPlayer.id;
+
+        try{
+
         await page.goto(testUrl);
 
         const playerManager = new PlayerManagerFixture(page);
 
-        await playerManager.clickConfigButtonForPlayer("Bastien", "Dupont");
+        await playerManager.clickConfigButtonForPlayer("Test", "Config");
 
         expect(page).toHaveURL(testUrl+"/race-settings");
 
@@ -42,19 +48,19 @@ test.describe('Config display', () => {
                 fontSize: 30,
                 fontSpace: 1,
                 wordSpace: 1,
-                lineSpace: 1.2,
-                fontFamily: FontFamilies.ComicSansMS,
+                lineSpace: 1,
+                fontFamily: FontFamilies.Arial,
                 vehicleType: Vehicles.Car,
-                vehicleColor:  VehiclesColors.Purple,
+                vehicleColor:  VehiclesColors.Red,
                 swapTextEntryPosition: false,
                 enableTextFollow: true,
                 enableOpponents: true,
-                opponent1Speed: 14,
+                opponent1Speed: 10,
                 opponent2Speed: 10,
                 stopOnError: true,
-                dictationContent: "Le chat gris dort sur le coussin rouge près de la fenêtre ouverte.",
-                idPlayer: 1749989845438,
-                id: 1749989916632
+                dictationContent: "Ceci est une course pour tester votre vitesse de frappe.",
+                idPlayer: playerId,
+                // id: 1749989916632
             });
 
             // // Optionally, check a specific value
@@ -118,8 +124,8 @@ test.describe('Config display', () => {
                 opponent2Speed: 18,
                 stopOnError: false,
                 dictationContent: testText,
-                idPlayer: 1749989845438,
-                id: 1749989916632
+                idPlayer: playerId,
+                // id: 1749989916632
             });
 
             // // Optionally, check a specific value
@@ -129,7 +135,7 @@ test.describe('Config display', () => {
         await test.step('Play from edited config', async () => {
             await configPage.clickPlayButton();
 
-            expect(page).toHaveURL(testUrl+"/race/1749989845438");
+            expect(page).toHaveURL(testUrl+"/race/"+playerId);
             const startscreen = new StartscreenFixture(page);
 
             await expect(startscreen.getLegendBlock()).not.toBeVisible();
@@ -175,11 +181,15 @@ test.describe('Config display', () => {
                 await expect(dictationDisplay).toHaveCSS('word-spacing', '4px');
                 await expect(dictationDisplay).toHaveCSS('line-height', '2');
             });
-            
-
-            
         });
-        
-    });
 
+        } finally {
+            // Cleanup: Delete the test player
+            await deleteTestPlayer(playerId);
+        }
+
+
+            
+    });
+    
 });
