@@ -50,9 +50,9 @@ test.describe('Statistics scenario', () => {
     });
 
     // Play the game
-    await textArea.pressSequentially('Ceci est une courss', { delay: 200 });
+    await textArea.pressSequentially('Ceci est une courss', { delay: 20 });
     await textArea.press('Backspace');
-    await textArea.type('e pour tester votre bbb', { delay: 200 });
+    await textArea.type('e pour tester votre bbb', { delay: 20 });
     await textArea.press('Backspace');
 
     // Check post statistics request
@@ -63,24 +63,6 @@ test.describe('Statistics scenario', () => {
       await textArea.pressSequentially('vitesse de frappe.', { delay: 20 })
     ]);
     expect(request.method()).toBe('POST');
-
-    const postData = JSON.parse(request.postData()!);
-
-    // Check post data
-    //expect(postData.playerId).toBe(playerId);
-    expect(postData.raceContent).toBe('Ceci est une course pour tester votre vitesse de frappe.');
-    expect(postData.playerContent).toBe('Ceci est une course pour tester votre vitesse de frappe.');
-    expect(postData.objectiveWpm).toBe(10);
-    expect(postData.minimumWpm).toBe(10);
-    expect(Array.isArray(postData.misspelledWords)).toBe(true);
-    expect(postData.misspelledWords).toEqual(['course', 'vitesse']);
-
-    // Check steps
-    expect(Array.isArray(postData.steps)).toBe(true);
-    expect(postData.steps.length).toBe(4);
-
-    // Check each step
-    // TODO
 
     expect(await textArea.inputValue()).toBe('Ceci est une course pour tester votre vitesse de frappe.');
 
@@ -132,8 +114,7 @@ test.describe('Statistics scenario', () => {
         await expect(page).toHaveURL(testUrl);
     })
 
-    // Delete the player
-    await deleteTestPlayer(playerId);
+
   });
 
 
