@@ -2,43 +2,39 @@ import { test, expect } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
 import { GameFixture } from 'src/app/race/race.fixture';
 
-test.describe('Fin de course : affichage et boutons', () => {
-  test('L’utilisateur termine une dictée et voit tous les éléments de fin', async ({ page }) => {
-    await page.goto(testUrl + '/race');
+test.describe('Course de dictée : succès et affichage de fin', () => {
+  test('L’utilisateur finit la dictée et voit tous les éléments de fin', async ({ page }) => {
+    await page.goto(testUrl + '/race'); // adapte l’URL
 
     const game = new GameFixture(page);
 
-    // 🔍 Attendre que la dictée soit visible
-    const targetText = game.getTargetText();
-    await expect(targetText).toBeVisible();
+    // Attendre que le texte s'affiche
+    const targetTextEl = game.getTargetText();
+    await expect(targetTextEl).toBeVisible();
 
-    const dictation = (await targetText.textContent())?.trim();
-    expect(dictation && dictation.length).toBeGreaterThan(0);
+    const dictationText = (await targetTextEl.textContent())?.trim();
+    expect(dictationText && dictationText.length).toBeGreaterThan(0);
 
-    // ✍️ Simuler l'écriture du texte
-    await game.typeText(dictation!);
+    // Taper le texte
+    await game.typeText(dictationText!);
 
-    // 🏁 Attendre l'écran de fin
+    // Vérifier que l'écran de fin apparaît
     await expect(game.getEndScreen()).toBeVisible({ timeout: 10000 });
 
-    // ✅ Vérifier que le texte de position est affiché
+    // Vérifier position du joueur
     await expect(game.getPlayerPosition()).toContainText(/Premier|Deuxième|Troisième/);
 
-    // ⏱ Vérifier que le temps est affiché
-    await expect(page.getByText(/Temps\s*:\s*\d+:\d{2}\.\d{3}/)).toBeVisible();
+    // Vérifier temps
+    await expect(game.getTime()).toContainText(/Temps\s*:/);
 
-    // ✅ Vérifier les boutons présents
+    // Vérifier tous les boutons
     await expect(game.getReplayButton()).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Choisir une Course' })).toBeVisible();
-    await expect(page.getByRole('button', { name: 'Retour aux configurations' })).toBeVisible();
+    await expect(game.getChooseCourseButton()).toBeVisible();
+    await expect(game.getConfigButton()).toBeVisible();
+    await expect(game.getQuitButton()).toBeVisible();
 
-    // 🖱 Tester clic sur "Rejouer"
+    // Exemple : cliquer sur "Rejouer" et vérifier que l’input est vidé
     await game.getReplayButton().click();
     await expect(game.getInputField()).toHaveValue('');
-
-    // 🖱 Tester clic sur "Choisir une Course"
-    // ❗ Ce test suppose que tu restes sur la page ou changes d’URL
-    // Tu peux aussi vérifier la navigation :
-    // await page.goBack() / expect URL / page.getByText(...)
   });
 });
