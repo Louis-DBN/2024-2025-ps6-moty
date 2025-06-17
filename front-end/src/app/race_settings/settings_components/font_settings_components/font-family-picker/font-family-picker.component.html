@@ -1,6 +1,6 @@
 <div [formGroup]="form">
     <label for="font-family">Police d'écriture : </label>
-    <select [style.font-family]="form.get(control)?.value" formControlName="{{control}}" id="font-family">
+    <select [attr.data-testid]="control" [style.font-family]="form.get(control)?.value" formControlName="{{control}}" id="font-family">
         <!-- <option [style.font-family]="'Arial'" value="Arial">Arial</option>
         <option [style.font-family]="'Times New Roman'" value='Times New Roman'>Times New Roman</option>
         <option [style.font-family]="'Calibri'" value='Calibri'>Calibri</option>
