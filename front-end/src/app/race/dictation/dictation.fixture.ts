@@ -1,6 +1,6 @@
 import { E2EComponentFixture } from 'e2e/e2e-component.fixture';
 
-export class DictationScreenFixture extends E2EComponentFixture {
+export class DictationFixture extends E2EComponentFixture {
 
     getRightTextArea() {
         return this.page.locator('textarea').nth(0);
