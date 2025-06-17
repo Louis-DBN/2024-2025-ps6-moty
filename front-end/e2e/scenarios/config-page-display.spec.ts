@@ -162,10 +162,19 @@ test.describe('Config display', () => {
             await test.step("Test no block on error", async () => {
                 let wrongText = "qdsdzdazf qsdqsd";
 
+                // Check the text area
+                await page.evaluate(() => {
+                const textarea = document.querySelector('textarea');
+                if (textarea) {
+                    textarea.style.width = '55%';
+                    textarea.style.width = textarea.scrollWidth + 'px';
+                }
+                });
+                
                 await textArea.fill(wrongText);
 
                 const value = await textArea.inputValue();
-                expect(value).toBe(wrongText);
+                await expect(value).toBe(wrongText);
             });
 
 
