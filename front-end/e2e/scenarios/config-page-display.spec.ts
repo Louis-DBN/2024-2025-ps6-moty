@@ -1,6 +1,8 @@
 import { test, expect } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
 import { PlayerManagerFixture } from 'src/app/main-menu/player-manager/player-manager.fixture';
+import { DictationFixture } from 'src/app/race/dictation/dictation.fixture';
+import { StartscreenFixture } from 'src/app/race/start-screen/start-screen.fixture';
 import { RaceSettingsFixture } from 'src/app/race_settings/race-settings-form/race-settings-form.fixture';
 import { FontFamilies } from 'src/global/font_families_enum';
 import { VehiclesColors } from 'src/global/vehicle_colors_enum';
@@ -124,10 +126,58 @@ test.describe('Config display', () => {
             // expect(postData.value).not.toBeUndefined();
         });
 
-        await test.step('Play from config', async () => {
+        await test.step('Play from edited config', async () => {
             await configPage.clickPlayButton();
 
             expect(page).toHaveURL(testUrl+"/race/1749989845438");
+            const startscreen = new StartscreenFixture(page);
+
+            await expect(startscreen.getLegendBlock()).not.toBeVisible();
+            await expect(startscreen.getLegendTitle()).not.toBeVisible();
+            await expect(startscreen.getStopOnErrorBlock()).not.toBeVisible();
+
+            await startscreen.clickStartButton();
+
+            const dictation = new DictationFixture(page);
+
+            await page.waitForTimeout(5000);
+
+            const textArea = dictation.getLeftTextArea();
+
+            await expect(dictation.getRightTextArea()).not.toBeVisible();
+            await expect(textArea).toBeVisible();
+
+            const dictationDisplay = dictation.getDictationDisplay();
+
+            await test.step("Test no block on error", async () => {
+                let wrongText = "qdsdzdazf qsdqsd";
+
+                await textArea.fill(wrongText);
+
+                await textArea.getAttribute('value').then(value => {
+                    expect(value).toBe(wrongText);
+                });
+            });
+
+            await test.step("Test no text follow", async () => {
+
+            });
+
+            await test.step("correct CSS", async () => {
+                await expect(textArea).toHaveCSS('font-size', '25px');
+                await expect(textArea).toHaveCSS('font-family', 'Times New Roman, Times, serif');
+                await expect(textArea).toHaveCSS('letter-spacing', '3px');
+                await expect(textArea).toHaveCSS('word-spacing', '4px');
+                await expect(textArea).toHaveCSS('line-height', '2');
+                await expect(dictationDisplay).toHaveCSS('font-size', '25px');
+                await expect(dictationDisplay).toHaveCSS('font-family', 'Times New Roman, Times, serif');
+                await expect(dictationDisplay).toHaveCSS('letter-spacing', '3px');
+                await expect(dictationDisplay).toHaveCSS('word-spacing', '4px');
+                await expect(dictationDisplay).toHaveCSS('line-height', '2');
+            });
+            
+
+            
         });
         
     });

@@ -9,4 +9,8 @@ export class DictationFixture extends E2EComponentFixture {
     getLeftTextArea() {
         return this.page.locator('textarea').nth(1);
     }
+
+    getDictationDisplay() {
+        return this.page.locator("p[id='dictation-display']");
+    }
 }
