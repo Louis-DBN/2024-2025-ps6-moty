@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
-import { GameFixture } from 'src/app/race/game.fixture';
+import { GameFixture } from 'src/app/race/race.fixture';
 
 test.describe('Course de dictée : succès et affichage de fin', () => {
   test('L’utilisateur finit la dictée et voit tous les éléments de fin', async ({ page }) => {
