@@ -8,7 +8,7 @@ test.describe('Player manager scenario', () => {
         await page.goto(testUrl);
 
         const playerManager = new PlayerManagerFixture(page);
-        
+
         // Create a new player
         await playerManager.getFirstNameInput().fill("Clémence");
         await playerManager.getLastNameInput().fill("Marti");
@@ -16,7 +16,7 @@ test.describe('Player manager scenario', () => {
         await playerManager.getDisabilityInput().fill("dyslexie");
 
         const [request] = await Promise.all([
-            page.waitForRequest((req) => 
+            page.waitForRequest((req) =>
                 req.method() === 'POST' && req.url().includes('/api/players')
             ),
             playerManager.clickSubmitButton(),
@@ -58,7 +58,7 @@ test.describe('Player manager scenario', () => {
         await playerManager.getNoteTextarea().fill("Adore les courses de mots !");
 
         const [request] = await Promise.all([
-            page.waitForRequest((req) => 
+            page.waitForRequest((req) =>
                 req.method() === 'PUT' && req.url().includes('/api/players')
             ),
             playerManager.clickSubmitButton(),
@@ -77,7 +77,7 @@ test.describe('Player manager scenario', () => {
         await expect(playerManager.getFeedbackToast()).toHaveText("✅ Profil modifié avec succès !");
         await expect(playerManager.getPlayerListItem("Clémence", "Martin")).toBeVisible();
     });
-  
+
     test('Delete player', async ({ page }) => {
         await page.goto(testUrl);
 
@@ -95,7 +95,7 @@ test.describe('Player manager scenario', () => {
                 req.method() === 'DELETE' && req.url().includes('/api/players')
             ),
             playerManager.clickDeleteButtonForPlayer("Clémence", "Martin"),
-            dialogPromise, 
+            dialogPromise,
         ]);
 
         expect(request.method()).toBe('DELETE');
