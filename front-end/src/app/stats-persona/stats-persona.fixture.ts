@@ -13,12 +13,12 @@ export class StatsPersonaFixture extends E2EComponentFixture {
 
   async getAverageTotalWpmSpeed() {
     const averageTotalWpmSpeed = await this.page.getByTestId('average-total-wpm-speed').textContent();
-    return (<string>averageTotalWpmSpeed).match(this.regexp)![0];
+    return parseFloat((<string>averageTotalWpmSpeed).match(this.regexp)![0]);
   }
 
   async getMeanAccuracy() {
     const meanAccuracy = await this.page.getByTestId('mean-accuracy').textContent();
-    return (<string>meanAccuracy).match(this.regexp)![0];
+    return parseFloat((<string>meanAccuracy).match(this.regexp)![0]);
   }
 
   getMispelledWord() {

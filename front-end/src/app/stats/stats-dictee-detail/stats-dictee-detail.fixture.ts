@@ -1,30 +1,31 @@
 import {E2EComponentFixture} from "../../../../e2e/e2e-component.fixture";
 
 export class StatsDicteeDetailFixture extends E2EComponentFixture {
-  regexp = /[0-9]+\.*[0-9]+/gm;
+  regexp = /[0-9]+\.?[0-9]*/gm;
 
   async getRealTime() {
     const realTime = await this.page.getByTestId('real-time').textContent();
-    return (<string>realTime).match(this.regexp)![0];
+    return parseFloat((<string>realTime).match(this.regexp)![0]);
   }
 
   async getObjectiveTime() {
     const objectiveTime = await this.page.getByTestId('objective-time').textContent();
-    return (<string>objectiveTime).match(this.regexp)![0];
+    return parseFloat((<string>objectiveTime).match(this.regexp)![0]);
   }
 
   async getMinimalTime() {
     const minimalTime = await this.page.getByTestId('minimal-time').textContent();
-    return (<string>minimalTime).match(this.regexp)![0];
+    return parseFloat((<string>minimalTime).match(this.regexp)![0]);
   }
 
   async getErrorsNumber() {
     const errorsNumber = await this.page.getByTestId('errors-number').textContent();
-    return (<string>errorsNumber).match(this.regexp)![0];
+    return parseFloat((<string>errorsNumber).match(this.regexp)![0]);
   }
 
-  getMisspelledWords() {
-    return this.page.getByTestId('misspelled-words').textContent();
+  async getMisspelledWords() {
+    const misspelledWords = await this.page.getByTestId('misspelled-words').textContent();
+    return ((<string>misspelledWords).split(': '))[1];
   }
 
   getAllErrorsColumnTexts() {

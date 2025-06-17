@@ -5,18 +5,22 @@ import { PlayerManagerFixture } from 'src/app/main-menu/player-manager/player-ma
 import { StartscreenFixture } from 'src/app/race/start-screen/start-screen.fixture';
 import { DictationFixture } from 'src/app/race/dictation/dictation.fixture';
 import { EndScreenFixture } from 'src/app/race/end-screen/end-screen.fixture';
+import {StatsPersonaFixture} from "../../src/app/stats-persona/stats-persona.fixture";
+import {StatsDicteeDetailFixture} from "../../src/app/stats/stats-dictee-detail/stats-dictee-detail.fixture";
 
 test.describe('Statistics scenario', () => {
+
+  let playerId = "";
 
   test('Play 2 games', async ({ page }) => {
     test.setTimeout(60000);
 
     // Create a new player
     const createdPlayer = await createTestPlayer("Paul", "Coudé");
-    const playerId = createdPlayer.id;
+    playerId = createdPlayer.id;
 
     await page.goto(testUrl);
-    
+
     const playerManager = new PlayerManagerFixture(page);
 
     await playerManager.clickPlayButtonForPlayer("Paul", "Coudé");
@@ -63,6 +67,8 @@ test.describe('Statistics scenario', () => {
       await textArea.pressSequentially('vitesse de frappe.', { delay: 20 })
     ]);
     expect(request.method()).toBe('POST');
+
+    const postData = JSON.parse(request.postData()!);
 
     expect(await textArea.inputValue()).toBe('Ceci est une course pour tester votre vitesse de frappe.');
 
@@ -113,10 +119,33 @@ test.describe('Statistics scenario', () => {
         await endScreen.clickQuitButton();
         await expect(page).toHaveURL(testUrl);
     })
-
-
   });
 
+  test('Check statistics', async ({page}) => {
+    await page.goto(testUrl);
 
+    const playerManager = new PlayerManagerFixture(page);
+    await playerManager.clickStatsButtonForPlayer("Paul", "Coudé");
+    await page.waitForTimeout(500);
 
+    const statsPersona = new StatsPersonaFixture(page);
+
+    await test.step('Check global statistics', async () => {
+      expect(await statsPersona.getMeanAccuracy()).toEqual(80);
+      expect(await statsPersona.getMispelledWord()).toEqual(['vitesse x2', 'course x1', 'tester x1']);
+    })
+
+    await statsPersona.getLastRace().click();
+    await page.waitForTimeout(500);
+
+    const statsDicteeDetail = new StatsDicteeDetailFixture(page);
+
+    await test.step('Check last race statistics', async () => {
+      expect(await statsDicteeDetail.getErrorsNumber()).toEqual(2);
+      expect(await statsDicteeDetail.getMisspelledWords()).toEqual('tester,vitesse')
+    })
+
+    // Delete the player
+    await deleteTestPlayer(playerId);
+  })
 });
