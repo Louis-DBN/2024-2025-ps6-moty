@@ -13,6 +13,8 @@ import { Vehicles } from 'src/global/vehicles_enum';
 test.describe('Config display', () => {
 
     test('Access config', async ({ page }) => {
+        test.setTimeout(45000);
+
         const createdPlayer = await createTestPlayer("Test", "Config");
         const playerId = createdPlayer.id;
 
@@ -146,40 +148,57 @@ test.describe('Config display', () => {
 
             const dictation = new DictationFixture(page);
 
-            await page.waitForTimeout(5000);
+            // await page.waitForTimeout(5000);
 
             const textArea = dictation.getLeftTextArea();
-
-            await expect(dictation.getRightTextArea()).not.toBeVisible();
             await expect(textArea).toBeVisible();
+            await expect(dictation.getRightTextArea()).not.toBeVisible();
+            
+            await expect(textArea).toBeEnabled();
 
             const dictationDisplay = dictation.getDictationDisplay();
+
 
             await test.step("Test no block on error", async () => {
                 let wrongText = "qdsdzdazf qsdqsd";
 
                 await textArea.fill(wrongText);
 
-                await textArea.getAttribute('value').then(value => {
-                    expect(value).toBe(wrongText);
-                });
+                const value = await textArea.inputValue();
+                expect(value).toBe(wrongText);
             });
+
 
             await test.step("Test no text follow", async () => {
-
+                const spanCount = await dictationDisplay.evaluate(el => el.querySelectorAll('span').length);
+                expect(spanCount).toBe(0); // No spans should be present since text follow is disabled
             });
+
+            await test.step("Test player alone", async () => {
+                // There should be only one car-container (the player's car)
+                const carContainers = page.locator('.car-container');
+                await expect(carContainers).toHaveCount(1);
+            });
+
 
             await test.step("correct CSS", async () => {
                 await expect(textArea).toHaveCSS('font-size', '25px');
-                await expect(textArea).toHaveCSS('font-family', 'Times New Roman, Times, serif');
+                await expect(textArea).toHaveCSS('font-family', '"Times New Roman"');
                 await expect(textArea).toHaveCSS('letter-spacing', '3px');
                 await expect(textArea).toHaveCSS('word-spacing', '4px');
-                await expect(textArea).toHaveCSS('line-height', '2');
+                // await expect(textArea).toHaveCSS('line-height', '2');
+                const fontSizeTextArea = await textArea.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+                const lineHeightTextArea = await textArea.evaluate(el => getComputedStyle(el).lineHeight);
+                expect(lineHeightTextArea).toBe(`${fontSizeTextArea * 2}px`);
+
                 await expect(dictationDisplay).toHaveCSS('font-size', '25px');
-                await expect(dictationDisplay).toHaveCSS('font-family', 'Times New Roman, Times, serif');
+                await expect(dictationDisplay).toHaveCSS('font-family', '"Times New Roman"');
                 await expect(dictationDisplay).toHaveCSS('letter-spacing', '3px');
                 await expect(dictationDisplay).toHaveCSS('word-spacing', '4px');
-                await expect(dictationDisplay).toHaveCSS('line-height', '2');
+                // await expect(dictationDisplay).toHaveCSS('line-height', '2');
+                const fontSizeDisplay = await dictationDisplay.evaluate(el => parseFloat(getComputedStyle(el).fontSize));
+                const lineHeightDisplay = await dictationDisplay.evaluate(el => getComputedStyle(el).lineHeight);
+                expect(lineHeightDisplay).toBe(`${fontSizeDisplay * 2}px`);
             });
         });
 

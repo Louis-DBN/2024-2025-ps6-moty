@@ -3,11 +3,11 @@ import { E2EComponentFixture } from 'e2e/e2e-component.fixture';
 export class DictationFixture extends E2EComponentFixture {
 
     getRightTextArea() {
-        return this.page.locator('textarea').nth(0);
+        return this.page.getByTestId('dictation-text-entry-right');
     }
 
     getLeftTextArea() {
-        return this.page.locator('textarea').nth(1);
+        return this.page.getByTestId('dictation-text-entry-left');
     }
 
     getDictationDisplay() {
