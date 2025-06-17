@@ -15,8 +15,10 @@ export class DictationSelectorFixture extends E2EComponentFixture {
   }
 
   getDictationByTitle(title: string) {
-    return this.page.locator('.dictation-slot').filter({ hasText: title });
-  }
+  return this.page.locator('.dictation-slot').filter({
+      has: this.page.locator('.title').getByText(new RegExp(`^${title}$`))
+  });
+}
 
   getSelectButtonByTitle(title: string) {
     return this.getDictationByTitle(title).locator('input.select');
