@@ -68,8 +68,6 @@ test.describe('Statistics scenario', () => {
     ]);
     expect(request.method()).toBe('POST');
 
-    const postData = JSON.parse(request.postData()!);
-
     expect(await textArea.inputValue()).toBe('Ceci est une course pour tester votre vitesse de frappe.');
 
     // Check end screen

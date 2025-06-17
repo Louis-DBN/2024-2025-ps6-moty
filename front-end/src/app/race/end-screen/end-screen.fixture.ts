@@ -6,7 +6,7 @@ export class EndScreenFixture extends E2EComponentFixture {
     return this.page.locator('#endscreen input.action-button', { hasText: 'Rejouer' }).click();
   }
 
-  clickChooseCourseButton() {
+  clickChooseRaceButton() {
     return this.page.locator('#endscreen input.action-button', { hasText: 'Choisir une Course' }).click();
   }
 
