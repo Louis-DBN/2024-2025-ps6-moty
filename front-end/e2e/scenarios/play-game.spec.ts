@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 import { testUrl } from 'e2e/e2e.config';
-import { GameFixture } from 'src/app/race/game.fixture';
+import { GameFixture } from 'src/app/race/race.fixture';
 
 test.describe('Fin de course : affichage et boutons', () => {
   test('L’utilisateur termine une dictée et voit tous les éléments de fin', async ({ page }) => {

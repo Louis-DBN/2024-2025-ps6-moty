@@ -33,12 +33,13 @@ export class GameFixture extends E2EComponentFixture {
   getReplayButton() {
     return this.page.getByRole('button', { name: 'Rejouer' });
   }
+  
   getChooseCourseButton() {
-  return this.page.getByRole('button', { name: 'Choisir une Course' });
-}
+    return this.page.getByRole('button', { name: 'Choisir une Course' });
+  }
 
-getReturnToConfigButton() {
-  return this.page.getByRole('button', { name: 'Retour aux configurations' });
-}
+  getReturnToConfigButton() {
+    return this.page.getByRole('button', { name: 'Retour aux configurations' });
+  }
 
 }
