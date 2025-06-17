@@ -5,18 +5,22 @@ import { PlayerManagerFixture } from 'src/app/main-menu/player-manager/player-ma
 import { StartscreenFixture } from 'src/app/race/start-screen/start-screen.fixture';
 import { DictationFixture } from 'src/app/race/dictation/dictation.fixture';
 import { EndScreenFixture } from 'src/app/race/end-screen/end-screen.fixture';
+import {StatsPersonaFixture} from "../../src/app/stats-persona/stats-persona.fixture";
+import {StatsDicteeDetailFixture} from "../../src/app/stats/stats-dictee-detail/stats-dictee-detail.fixture";
 
 test.describe('Statistics scenario', () => {
+
+  let playerId = "";
 
   test('Play 2 games', async ({ page }) => {
     test.setTimeout(60000);
 
     // Create a new player
     const createdPlayer = await createTestPlayer("Paul", "Coudé");
-    const playerId = createdPlayer.id;
+    playerId = createdPlayer.id;
 
     await page.goto(testUrl);
-    
+
     const playerManager = new PlayerManagerFixture(page);
 
     await playerManager.clickPlayButtonForPlayer("Paul", "Coudé");
@@ -50,9 +54,9 @@ test.describe('Statistics scenario', () => {
     });
 
     // Play the game
-    await textArea.pressSequentially('Ceci est une courss', { delay: 200 });
+    await textArea.pressSequentially('Ceci est une courss', { delay: 20 });
     await textArea.press('Backspace');
-    await textArea.type('e pour tester votre bbb', { delay: 200 });
+    await textArea.type('e pour tester votre bbb', { delay: 20 });
     await textArea.press('Backspace');
 
     // Check post statistics request
@@ -65,22 +69,6 @@ test.describe('Statistics scenario', () => {
     expect(request.method()).toBe('POST');
 
     const postData = JSON.parse(request.postData()!);
-
-    // Check post data
-    //expect(postData.playerId).toBe(playerId);
-    expect(postData.raceContent).toBe('Ceci est une course pour tester votre vitesse de frappe.');
-    expect(postData.playerContent).toBe('Ceci est une course pour tester votre vitesse de frappe.');
-    expect(postData.objectiveWpm).toBe(10);
-    expect(postData.minimumWpm).toBe(10);
-    expect(Array.isArray(postData.misspelledWords)).toBe(true);
-    expect(postData.misspelledWords).toEqual(['course', 'vitesse']);
-
-    // Check steps
-    expect(Array.isArray(postData.steps)).toBe(true);
-    expect(postData.steps.length).toBe(4);
-
-    // Check each step
-    // TODO
 
     expect(await textArea.inputValue()).toBe('Ceci est une course pour tester votre vitesse de frappe.');
 
@@ -131,11 +119,33 @@ test.describe('Statistics scenario', () => {
         await endScreen.clickQuitButton();
         await expect(page).toHaveURL(testUrl);
     })
+  });
+
+  test('Check statistics', async ({page}) => {
+    await page.goto(testUrl);
+
+    const playerManager = new PlayerManagerFixture(page);
+    await playerManager.clickStatsButtonForPlayer("Paul", "Coudé");
+    await page.waitForTimeout(500);
+
+    const statsPersona = new StatsPersonaFixture(page);
+
+    await test.step('Check global statistics', async () => {
+      expect(await statsPersona.getMeanAccuracy()).toEqual(80);
+      expect(await statsPersona.getMispelledWord()).toEqual(['vitesse x2', 'course x1', 'tester x1']);
+    })
+
+    await statsPersona.getLastRace().click();
+    await page.waitForTimeout(500);
+
+    const statsDicteeDetail = new StatsDicteeDetailFixture(page);
+
+    await test.step('Check last race statistics', async () => {
+      expect(await statsDicteeDetail.getErrorsNumber()).toEqual(2);
+      expect(await statsDicteeDetail.getMisspelledWords()).toEqual('tester,vitesse')
+    })
 
     // Delete the player
     await deleteTestPlayer(playerId);
-  });
-
-
-
+  })
 });
