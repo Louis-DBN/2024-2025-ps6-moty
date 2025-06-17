@@ -1,20 +1,26 @@
 import {E2EComponentFixture} from "../../../../e2e/e2e-component.fixture";
 
 export class StatsDicteeDetailFixture extends E2EComponentFixture {
-  getRealTime() {
-    return this.page.getByTestId('real-time').textContent();
+  regexp = /[0-9]+\.*[0-9]+/gm;
+
+  async getRealTime() {
+    const realTime = await this.page.getByTestId('real-time').textContent();
+    return (<string>realTime).match(this.regexp)![0];
   }
 
-  getObjectiveTime() {
-    return this.page.getByTestId('objective-time').textContent();
+  async getObjectiveTime() {
+    const objectiveTime = await this.page.getByTestId('objective-time').textContent();
+    return (<string>objectiveTime).match(this.regexp)![0];
   }
 
-  getMinimalTime() {
-    return this.page.getByTestId('minimal-time').textContent();
+  async getMinimalTime() {
+    const minimalTime = await this.page.getByTestId('minimal-time').textContent();
+    return (<string>minimalTime).match(this.regexp)![0];
   }
 
-  getErrorsNumber() {
-    return this.page.getByTestId('errors-number').textContent();
+  async getErrorsNumber() {
+    const errorsNumber = await this.page.getByTestId('errors-number').textContent();
+    return (<string>errorsNumber).match(this.regexp)![0];
   }
 
   getMisspelledWords() {
