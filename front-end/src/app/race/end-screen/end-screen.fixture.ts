@@ -1,24 +1,32 @@
 import { E2EComponentFixture } from 'e2e/e2e-component.fixture';
-import { Locator, Page } from '@playwright/test';
 
 export class EndScreenFixture extends E2EComponentFixture {
-  getScreen(): Locator {
+
+  clickReplayButton() {
+    return this.page.locator('#endscreen input.action-button', { hasText: 'Rejouer' }).click();
+  }
+
+  clickChooseCourseButton() {
+    return this.page.locator('#endscreen input.action-button', { hasText: 'Choisir une Course' }).click();
+  }
+
+  clickNavigateSettingsButton() {
+    return this.page.locator('#endscreen input.action-button', { hasText: 'Retour aux configurations' }).click();
+  }
+
+  clickQuitButton() {
+    return this.page.locator('#endscreen input.action-button', { hasText: 'Quitter' }).click();
+  }
+
+  getPosition() {
+    return this.page.locator('#endscreen #results-position span');
+  }
+
+  getCourseChangedMessage() {
+    return this.page.locator('#endscreen p.course-changed-message');
+  }
+
+  getScreen() {
     return this.page.locator('#endscreen');
-  }
-
-  getReplayButton(): Locator {
-    return this.page.locator('input[type="button"][value="Rejouer"]');
-  }
-
-  getChooseButton(): Locator {
-    return this.page.locator('input[type="button"][value="Choisir une Course"]');
-  }
-
-  getSettingsButton(): Locator {
-    return this.page.locator('input[type="button"][value="Retour aux configurations"]');
-  }
-
-  getQuitButton(): Locator {
-    return this.page.locator('input[type="button"][value="Quitter"]');
   }
 }
