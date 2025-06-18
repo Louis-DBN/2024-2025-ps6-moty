@@ -37,16 +37,18 @@ test.describe('Replay display', () => {
     const dictation = new DictationFixture(page);
 
     const textArea = dictation.getRightTextArea();
+    const textAreaHandle = await textArea.elementHandle();
+
     await expect(dictation.getRightTextArea()).toBeVisible();
     await expect(dictation.getLeftTextArea()).not.toBeVisible();
     await page.waitForTimeout(5000);
-    await page.evaluate(() => {
-      const textarea = document.querySelector('textarea');
-      if (textarea) {
+
+    if (textAreaHandle) {
+      await page.evaluate((textarea) => {
         textarea.style.width = '55%';
         textarea.style.width = textarea.scrollWidth + 'px';
-      }
-    });
+      }, textAreaHandle);
+    }
 
     await textArea.pressSequentially('Ceci est une course pour tester votre vitesse de frappe.', { delay: 20 })
    
