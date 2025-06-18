@@ -40,18 +40,19 @@ test.describe('Statistics scenario', () => {
     const dictation = new DictationFixture(page);
 
     const textArea = dictation.getRightTextArea();
+    const textAreaHandle = await textArea.elementHandle();
+
     await expect(dictation.getRightTextArea()).toBeVisible();
     await expect(dictation.getLeftTextArea()).not.toBeVisible();
-    await page.waitForTimeout(6000);
+    await page.waitForTimeout(5000);
 
     // Check the text area
-    await page.evaluate(() => {
-      const textarea = document.querySelector('textarea');
-      if (textarea) {
+    if (textAreaHandle) {
+      await page.evaluate((textarea) => {
         textarea.style.width = '55%';
         textarea.style.width = textarea.scrollWidth + 'px';
-      }
-    });
+      }, textAreaHandle);
+    }
 
     // Play the game
     await textArea.pressSequentially('Ceci est une courss', { delay: 20 });
@@ -84,13 +85,12 @@ test.describe('Statistics scenario', () => {
         expect(await textArea.inputValue()).toBe('');
 
         // Check the text area
-        await page.evaluate(() => {
-          const textarea = document.querySelector('textarea');
-          if (textarea) {
+        if (textAreaHandle) {
+          await page.evaluate((textarea) => {
             textarea.style.width = '55%';
             textarea.style.width = textarea.scrollWidth + 'px';
-          }
-        });
+          }, textAreaHandle);
+        }
 
         // Play the game
         await textArea.pressSequentially('Ceci est une course pour testerr', { delay: 20 });
