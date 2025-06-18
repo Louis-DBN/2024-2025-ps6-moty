@@ -84,4 +84,21 @@ Les statistiques permettent de suivre l'évolution du joueur en détail.
 #### Score : 8
 
 #### Justification
-Partie la plus importante pour les ergothérapeutes, sans ça le projet n'a plus d'intérêt. Permet de suivre l'évolution du joueur en détail.
+Partie la plus importante pour les ergothérapeutes, sans ça le projet n'a plus d'intérêt.
+
+## Explication des test
+
+
+### Configuration
+Dans se test, 
+- Nous vérifions qu'il est possible d'accéder aux configurations d'un joueur depuis le menu principal.
+- Nous enregistrons les configurations de base et vérifions qu'il y a bien le feedback et que la requête est bien effectuée.
+- Nous modifions chaque paramètres.
+- Nous enregistrons à nouveau en vérifiant que la requête envoyée correspond bien à la nouvelle configuration.
+- Nous lançons une partie depuis l'écran de configuration.
+- Dans la partie jeu, nous vérifions que les différents paramètres ont bien été appliquées :
+  - Les paramètres de la police d'écriture
+  - Pas de blocage en cas d'erreur
+  - Les adversaires désactivés
+  - La couleur de la voiture du joueur
+  - Le suivi du texte est désactivé
