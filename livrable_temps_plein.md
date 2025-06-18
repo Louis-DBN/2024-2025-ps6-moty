@@ -1,87 +1,88 @@
-# Rendu de la semaine à temps plein Moty
+# Rendu de la semaine à temps plein - Moty
 
 
 ## Critères 
 
-Intérêt pour le joueur : ce qui rends le site intéressant/attrayant pour le joueur
+Intérêt pour l'enfant : ce qui rend le site intéressant/attrayant pour l'enfant
 
-Personalisation pour le joueur : ce qui est modifiable pour pour le suivi du trouble du joueur.
+Personnalisation pour l'enfant : ce qui est modifiable pour le suivi du trouble de l'enfant.
 
-Suivi du joueur : ce qui permet de suivre l'évolution du joueur
+Suivi de l'enfant : ce qui permet de suivre l'évolution de l'enfant
 
 
 ## Secteurs de test
 
 Nous répartissons 10 points entre les parties de notre projet, ces points déterminent l'importance de tests pour cette partie.
 
-Il est difficile d'établir des critères d'importance commun pour les différentes parties de notre projet, car les deux types d'utilisateurs différents : les joueurs et les ergothérapeutes, ont des intêrets différents. 
+Il est difficile d'établir des critères d'importance communs pour les différentes parties de notre projet, car les deux types d'utilisateurs sont différents : les enfants et les ergothérapeutes, ont des intérêts différents. 
 C'est pourquoi nous avons rajouté une justification pour le nombre de points de chaque partie.
 
 
 ### Page d'accueil (gestion des enfants) : 1 point
 
-#### Intérêt pour le joueur : 0/5
-La page n'a pas d'intêret pour le joueur et ne sert qu'a l'ergothérapeute
+#### Intérêt pour l'enfant : 0/5
+La page n'a pas d'intérêt pour l'enfant et ne sert qu'à l'ergothérapeute
 
-#### Personalisation pour le joueur : 2/5
-Permet d'indiquer l'identité du joueur, son trouble ainsi que de lui ajouter un commentaire.
+#### Personnalisation pour l'enfant : 2/5
+Permet d'indiquer l'identité de l'enfant, son trouble ainsi que de lui ajouter un commentaire.
 
-#### Suivi du joueur : 3/5
-Permet d'acceder facilement au statistiques et à la configuration d'un joueur précis.
+#### Suivi de l'enfant : 3/5
+Permet d'accéder facilement aux statistiques et à la configuration d'un enfant précis.
 
 #### Score : 5
 
 #### Justification
-Partie assez facile a constater le fonctionnement visuellement. Le test e2e ne devrait pas être très long à faire et n'est pas le plus important.
+Le fonctionnement de cette partie est facile à vérifier visuellement. Le test e2e ne devrait pas être très long car ses fonctionnalités sont simples.
+Mais, cela reste nécessaire car le site est inutilisable sans cette page.
 
 
 ### Configuration (jeu/textes de courses) : 2.5 points
 
-#### Intérêt pour le joueur : 2/5
-Le joueur peut modifier la couleur de la voiture ainsi que la position de la zone d'entrée.
+#### Intérêt pour l'enfant : 2/5
+L'enfant peut modifier la couleur de la voiture ainsi que la position de la zone d'entrée.
 
-#### Personalisation pour le joueur : 5/5
-La configuration permet de personaliser la partie du joueur en fonction des besoins et des objectifs de ce dernier.
+#### Personnalisation pour l'enfant : 5/5
+La configuration permet de personnaliser l’expérience de jeu de l'enfant en fonction des besoins et des objectifs de ce dernier.
 
-#### Suivi du joueur : 1/5
-Bien que la page de configuration de permet pas directer de suivre l'évolution du joueur, c'est cette page qui lui permet de jouer une partie adaptée a son évaluation.
+#### Suivi de l'enfant : 1/5
+Bien que la page de configuration ne permette pas directement de suivre l'évolution de l'enfant, c'est cette page qui lui permet de jouer une partie adaptée à son évaluation.
 
 #### Score : 8
 
 #### Justification
-Important, mais moins que le jeu ou les statistiques, permet de personaliser l'expérience du joueur ce qui aide beaucoup pour les troubles visés. Par conséquent elle permet d'améliorer la qualité et la pertinance des statistiques récupérées.
+Important, mais moins que le jeu ou les statistiques, permet de personnaliser l'expérience de l'enfant ce qui aide beaucoup pour les troubles visés. Par conséquent elle permet d'améliorer la qualité et la pertinence des statistiques récupérées.
 
 
 ### Comportement du jeu : 3 points
 
-#### Intérêt pour le joueur : 5/5
-Le jeu est la raison principale de la présence du joueur sur le site.
+#### Intérêt pour l'enfant : 5/5
+Le jeu est la raison principale de la présence de l'enfant sur le site.
 
-#### Personalisation pour le joueur : 4/5
-Toutes les configurations mise en place apparaissent dans la partie.
+#### Personnalisation pour l'enfant : 4/5
+Toutes les configurations mises en place apparaissent dans la partie.
 
-#### Suivi du joueur : 3/5
-Sans le jeu, il n'y a aucun moyen de receuillir les statistiques pour faire évoluer le joueur, de plus, regarder le joueur jouer peut être une grande source d'information pour les ergothérapeutes.
+#### Suivi de l'enfant : 3/5
+Sans le jeu, il n'y a aucun moyen de recueillir les statistiques pour faire évoluer l'enfant, de plus, observer l'enfant jouer peut être une grande source d'informations pour les ergothérapeutes.
 
 #### Score : 12
 
 #### Justification
-Partie la plus importante pour les joueurs. Est la source de motivation pour obtenir des statistiques des joueurs, et donc également utile pour les ergothérapeutes.
+C'est la partie la plus importante pour les enfants. Elle est la source de motivation pour obtenir des statistiques des enfants, et donc également utile pour les ergothérapeutes.
 Il est important que le jeu fonctionne parfaitement et envoie correctement les statistiques car sinon il perd toute son utilité. 
 
 
 ### Statistiques (globales et individuelles) : 3.5 points
 
-#### Intérêt pour le joueur : 3/5 
-Peut être intéressant pour le joueur de consulter ses statistiques.
+#### Intérêt pour l'enfant : 2/5 
+Peut être intéressant pour l'enfant de consulter ses statistiques.
 
-#### Personalisation pour le joueur : 0/5
-Aucun élément n'est personnalisé pour le joueur ici.
+#### Personnalisation pour l'enfant : 0/5
+Aucun élément n'est personnalisé pour l'enfant ici.
 
-#### Suivi du joueur : 5/5
-Les statistiques permettent de suivre l'évolution du joueur en détail.
+#### Suivi de l'enfant : 5/5
+Les statistiques permettent de suivre l'évolution de l'enfant en détail.
 
 #### Score : 8
 
 #### Justification
-Partie la plus importante pour les ergothérapeutes, sans ça le projet n'a plus d'intérêt. Permet de suivre l'évolution du joueur en détail.
+Partie la plus importante pour les ergothérapeutes, sans cela le projet n'a plus d'intérêt. Permet de suivre l'évolution de l'enfant en détail.
