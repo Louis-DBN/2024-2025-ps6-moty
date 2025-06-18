@@ -11,11 +11,8 @@ function getById(id) {
 function getStatsByPlayerId(playerId) {
   try {
     const stats = raceStatistics.get();
-    console.log('Stats loaded:', stats.length);
     const filtered = stats.filter(stat => {
-      // console.log('Checking stat:', stat.playerId);
-      console.log(String(stat.playerId) +"  "+ String(playerId));
-      return String(stat.playerId) == String(playerId);
+    return String(stat.playerId) == String(playerId);
     });
     return filtered;
   } catch (e) {
