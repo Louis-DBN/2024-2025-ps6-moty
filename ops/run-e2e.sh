@@ -1,2 +1,2 @@
 #!/bin/bash
-docker-compose up --build playwright
+docker compose -f "docker-compose-e2e.yml" up --build
