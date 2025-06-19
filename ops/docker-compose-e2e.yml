@@ -50,6 +50,7 @@ services:
         condition: service_healthy
     volumes:
       - ../ops/e2e-results/test-results:/ops/e2e-results/test-results
+      - ../ops/e2e-results/playwright-report:/ops/e2e-results/playwright-report
     environment:
       - FRONT_URL=http://frontend:80
       - BACK_URL=http://backend:9428/api
