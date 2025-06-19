@@ -1,0 +1,24 @@
+# Étape 1 : build image Playwright + dépendances
+FROM node:16.16.0-alpine AS build
+
+WORKDIR /playwright
+
+RUN apk add --no-cache sed
+
+ARG PORT
+
+COPY playwright.config.ts package.json package-lock.json ./
+COPY ./e2e ./e2e
+
+RUN npm install --save-dev playwright @playwright/test
+
+# Étape 2 : environnement Playwright officiel
+FROM mcr.microsoft.com/playwright:v1.34.0-jammy
+
+WORKDIR /tests
+
+COPY --from=build /playwright .
+
+USER pwuser
+
+CMD ["npx", "playwright", "test"]
