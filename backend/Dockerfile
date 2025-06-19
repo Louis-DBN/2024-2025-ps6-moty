@@ -16,4 +16,4 @@ ARG NODE_ENV
 
 ENV NODE_ENV=${NODE_ENV}
 
-CMD ["npm", "run", "start", "dev"]
+CMD ["npm", "run", "start"]
