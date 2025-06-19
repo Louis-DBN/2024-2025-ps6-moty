@@ -1,7 +1,7 @@
 import { PlaywrightTestConfig } from '@playwright/test';
 
 const config: PlaywrightTestConfig = {
-  outputDir: '../ops/e2e-results/test-results',
+  outputDir: '../ops/e2e-results/tests-results',
   reporter: [['html', { open: 'never', outputFolder: '../ops/e2e-results/playwright-report'}]],
   testMatch: ['e2e/**/*.spec.ts'],
   use: {

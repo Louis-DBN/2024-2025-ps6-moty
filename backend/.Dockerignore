@@ -1,6 +1,4 @@
-.Dockerignore
 dist/
+database/
 nodes_modules/
-test-result/
-.angular/ 
 .gitignore
