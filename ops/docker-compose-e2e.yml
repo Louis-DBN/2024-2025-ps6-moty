@@ -5,6 +5,8 @@ services:
     build:
       context: ../backend
       dockerfile: Dockerfile
+      args:
+        - COMMAND=start:e2e
     image: moty:back
     ports:
       - "8081:9428"
