@@ -1,4 +1,4 @@
-import { environment } from "src/environments/environment-e2e";
+import { environment } from "src/environments/environment";
 
-export const testUrl = 'http://localhost:4200';
-export const testApiUrl = environment.serverUrl;
+export const testUrl = environment.frontServerUrl;
+export const testApiUrl = environment.backServerUrl;

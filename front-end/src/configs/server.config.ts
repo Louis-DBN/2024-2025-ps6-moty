@@ -7,4 +7,4 @@ export const httpOptionsBase = {
   })
 };
 
-export const serverUrl = environment.serverUrl;
+export const serverUrl = environment.backServerUrl;

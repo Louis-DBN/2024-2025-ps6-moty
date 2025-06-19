@@ -3,9 +3,7 @@ FROM mcr.microsoft.com/playwright:v1.53.0-noble
 WORKDIR /app
 
 COPY package.json package-lock.json ./
-
 RUN npm install --legacy-peer-deps
 
 COPY . .
-
-CMD ["npx", "playwright", "test"]
+CMD ["npx", "playwright", "test", "--config", "./playwright.config-docker.ts"]

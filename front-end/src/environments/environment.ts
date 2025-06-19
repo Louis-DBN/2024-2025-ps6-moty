@@ -1,4 +1,5 @@
 export const environment = {
     production: true,
-    serverUrl: 'http://localhost:9428/api',
+    frontServerUrl: 'http://localhost:4200',
+    backServerUrl: 'http://localhost:9428/api',
 };

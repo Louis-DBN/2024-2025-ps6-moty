@@ -22,6 +22,8 @@ services:
       context: ../front-end
       dockerfile: Dockerfile
     image: moty:front-e2e
+    environment:
+      - BUILD_CONFIG_ENV=docker-e2e
     depends_on:
       backend: 
         condition: service_healthy
