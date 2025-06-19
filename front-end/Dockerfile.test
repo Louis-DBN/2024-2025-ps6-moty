@@ -1,0 +1,7 @@
+FROM mcr.microsoft.com/playwright:v1.34.0-jammy
+
+WORKDIR /tests
+
+COPY --from=build /playwright .
+
+CMD ["npx", "playwright", "test"]
