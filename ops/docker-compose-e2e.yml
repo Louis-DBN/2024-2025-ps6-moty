@@ -7,34 +7,34 @@ services:
       dockerfile: Dockerfile
       args:
         - COMMAND=start:e2e
-    image: moty:back
+    image: moty:back-e2e
     ports:
       - "8081:9428"
     environment:
       - NODE_ENV=production
+    volumes:
+      - ../backend/database:/app/database
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:8081/status"]
-      interval: 30s
-      timeout: 10s
+      test: ["CMD", "curl", "-f", "http://localhost:9428/api/status"]
+      interval: 1m30s
+      timeout: 30s
       retries: 3
+      start_period: 10s
 
   frontend:
     build:
       context: ../front-end
       dockerfile: Dockerfile
-      args:
-        - PORT=8081
-    image: moty:front
-    ports:
-      - "8080:80"
+    image: moty:front-e2e
     depends_on:
-      - backend
+      backend: 
+        condition: service_healthy
     healthcheck:
-      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      test: ["CMD", "curl", "-f", "http://localhost"]
       interval: 1m30s
       timeout: 30s
       retries: 3
-      start_period: 60s
+      start_period: 10s
 
   playwright:
     build:
@@ -43,9 +43,8 @@ services:
     image: moty:playwright
     depends_on:
       frontend:
-        condition: service_started
+        condition: service_healthy
+      backend:
+        condition: service_healthy
     volumes:
-      - test-results:/front-end/test-results
-
-volumes:
-  test-results:
+      - ../front-end/test-results:/app/test-results
