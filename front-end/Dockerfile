@@ -1,14 +1,12 @@
-FROM node:alpine3.20 AS build
+FROM node:24.2-alpine3.22 AS build
 
 ARG BUILD_CONFIG=docker
 
 WORKDIR /app
 
-COPY package.json ./
-RUN npm install
-
-COPY ./ /app
-RUN npm run build:$BUILD_CONFIG
+COPY ./ .
+RUN npm install --legacy-peer-deps
+RUN node_modules/.bin/ng build --configuration $BUILD_CONFIG
 
 FROM nginx:latest
 

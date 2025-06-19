@@ -1,4 +1,4 @@
-FROM node:alpine3.20
+FROM node:24.2-alpine3.22
 
 RUN apk add --no-cache curl
 
