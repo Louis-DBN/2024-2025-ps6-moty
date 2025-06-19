@@ -1,14 +1,15 @@
 FROM node:24.2-alpine3.22 AS build
 
-ARG BUILD_CONFIG=docker
+ARG PORT
+WORKDIR /usr/local/app
 
-WORKDIR /app
+COPY .editorconfig angular.json default.conf package*.json tsconfig*.json ./
+COPY ./src ./src
 
 COPY ./ .
 RUN npm install --legacy-peer-deps
 RUN node_modules/.bin/ng build --configuration $BUILD_CONFIG
 
-FROM nginx:latest
+EXPOSE 4200
 
-COPY --from=build /app/dist/front-end /usr/share/nginx/html/
-COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+CMD ["nginx", "-g", "daemon off;"]

@@ -1,0 +1,53 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+    image: moty:back
+    ports:
+      - "8081:9428"
+    environment:
+      - NODE_ENV=production
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8081/status"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - ps6-net
+
+  frontend:
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile
+      args:
+        - PORT=8081
+    image: moty:front
+    ports:
+      - "8080:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    networks:
+      - ps6-net
+
+  playwright:
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile.test
+    image: moty:playwright
+    depends_on:
+      frontend:
+        condition: service_started
+    volumes:
+      - test-results:/front-end/test-results
+    networks:
+      - ps6-net
+
+volumes:
+  test-results:
+
+networks:
+  ps6-net:
