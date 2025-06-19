@@ -24,12 +24,12 @@ services:
     build:
       context: ../front-end
       dockerfile: Dockerfile
+      args:
+        - BUILD_CONFIG=docker
     image: moty:front
     # container_name: moty-front
     ports:
       - "8080:80"
-    environment:
-      - BUILD_CONFIG_ENV=docker
     depends_on:
       backend: 
         condition: service_healthy
