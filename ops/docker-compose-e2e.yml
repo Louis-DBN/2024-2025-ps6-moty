@@ -15,8 +15,6 @@ services:
       interval: 30s
       timeout: 10s
       retries: 3
-    networks:
-      - ps6-net
 
   frontend:
     build:
@@ -28,10 +26,13 @@ services:
     ports:
       - "8080:80"
     depends_on:
-      backend:
-        condition: service_healthy
-    networks:
-      - ps6-net
+      - backend
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 3
+      start_period: 60s
 
   playwright:
     build:
@@ -43,11 +44,6 @@ services:
         condition: service_started
     volumes:
       - test-results:/front-end/test-results
-    networks:
-      - ps6-net
 
 volumes:
   test-results:
-
-networks:
-  ps6-net:
