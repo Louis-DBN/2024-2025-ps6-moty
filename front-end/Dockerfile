@@ -1,16 +1,24 @@
-FROM node:alpine3.20 AS build
+FROM node:16.16.0-alpine AS build-stage
 
-ARG BUILD_CONFIG=docker
+RUN apk add --no-cache sed
 
-WORKDIR /app
+ARG PORT
+WORKDIR /usr/local/app
 
-COPY package.json ./
+COPY .editorconfig angular.json default.conf package*.json tsconfig*.json ./
+COPY ./src ./src
+
+RUN sed -i "s/<PORT>/${PORT:-8000}/g" ./src/environments/environment.prod.ts
 RUN npm install
+RUN npm run build
 
-COPY ./ /app
-RUN npm run build:$BUILD_CONFIG
+FROM nginxinc/nginx-unprivileged:latest
 
-FROM nginx:latest
+USER nginx
 
-COPY --from=build /app/dist/front-end /usr/share/nginx/html/
-COPY ./nginx.conf /etc/nginx/conf.d/default.conf
+COPY --from=build-stage /usr/local/app/dist/starter-quiz-two /usr/share/nginx/html/
+COPY --from=build-stage /usr/local/app/default.conf /etc/nginx/conf.d/
+
+EXPOSE 4200
+
+CMD ["nginx", "-g", "daemon off;"]
