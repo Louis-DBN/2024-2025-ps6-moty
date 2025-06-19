@@ -1,28 +1,16 @@
-# Étape 1 : Build Angular
-FROM node:16.16.0-alpine AS build-stage
+FROM node:alpine3.20 AS build
 
-RUN apk add --no-cache sed
+ARG BUILD_CONFIG=docker
 
-ARG PORT
-WORKDIR /usr/local/app
+WORKDIR /app
 
-COPY .editorconfig angular.json default.conf package*.json tsconfig*.json ./
-COPY ./src ./src
-
-# Remplace le port dans l'environnement prod (si tu utilises une variable <PORT>)
-RUN sed -i "s/<PORT>/${PORT:-8000}/g" ./src/environments/environment.prod.ts
-
+COPY package.json ./
 RUN npm install
-RUN npm run build
 
-# Étape 2 : Serveur nginx sécurisé (non-root)
-FROM nginxinc/nginx-unprivileged:latest
+COPY ./ /app
+RUN npm run build:$BUILD_CONFIG
 
-USER nginx
+FROM nginx:latest
 
-COPY --from=build-stage /usr/local/app/dist/starter-quiz-two /usr/share/nginx/html/
-COPY --from=build-stage /usr/local/app/default.conf /etc/nginx/conf.d/
-
-EXPOSE 4200
-
-CMD ["nginx", "-g", "daemon off;"]
+COPY --from=build /app/dist/front-end /usr/share/nginx/html/
+COPY ./nginx.conf /etc/nginx/conf.d/default.conf
