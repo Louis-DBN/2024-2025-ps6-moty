@@ -4,8 +4,10 @@ ARG BUILD_CONFIG=docker
 
 WORKDIR /app
 
-COPY ./ .
+COPY ./package*.json .
 RUN npm install --legacy-peer-deps
+
+COPY . .
 RUN node_modules/.bin/ng build --configuration $BUILD_CONFIG
 
 FROM nginx:latest
