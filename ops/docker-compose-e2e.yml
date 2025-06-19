@@ -50,3 +50,6 @@ services:
         condition: service_healthy
     volumes:
       - ../front-end/test-results:/app/test-results
+    environment:
+      - FRONT_URL=http://frontend:80
+      - BACK_URL=http://backend:9428/api

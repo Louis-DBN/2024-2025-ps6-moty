@@ -1,4 +1,2 @@
-import { environment } from "src/environments/environment";
-
-export const testUrl = environment.frontServerUrl;
-export const testApiUrl = environment.backServerUrl;
+export const testUrl = process.env["FRONT_URL"] as string | "http://localhost:4200";
+export const testApiUrl = process.env["BACK_URL"] as string | "http://localhost:9428/api";
