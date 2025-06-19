@@ -13,7 +13,9 @@ COPY . .
 EXPOSE 9428
 
 ARG NODE_ENV
-
 ENV NODE_ENV=${NODE_ENV}
 
-CMD ["npm", "run", "start"]
+ARG COMMAND=start
+ENV COMMAND=${COMMAND}
+
+CMD ["sh", "-c", "npm run ${COMMAND}"]
