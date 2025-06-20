@@ -164,7 +164,7 @@ Fonctionnel
 
 #### Back 
 
-[Dockerfile](backend/Dockerfile)
+[Dockerfile](/backend/Dockerfile)
 
 Le back expose son port 9428. On forward le port 9428 du conteneur sur le port 8081 de l'hôte pour y accèder par `localhost:8081`. 
 
@@ -172,9 +172,9 @@ On ne défini pas `NODE_ENV`.
 
 #### Front
 
-[Dockerfile](front-end/Dockerfile)
+[Dockerfile](/front-end/Dockerfile)
 
-Le front est build avec la configuration [environments.docker.ts](front-end/src/environments/environment.docker.ts), pour lui dire d'aller chercher le back sur `localhost:8081`. `ng build --configuration docker` est écrit en dur dans le Dockerfile.
+Le front est build avec la configuration [environments.docker.ts](/front-end/src/environments/environment.docker.ts), pour lui dire d'aller chercher le back sur `localhost:8081`. `ng build --configuration docker` est écrit en dur dans le Dockerfile.
 
 Nginx expose le port 80. On forward le port 9428 du conteneur sur le port 8080 de l'hôtepour y accèder par `localhost:8080` depuis un navigateur.
 
@@ -185,11 +185,11 @@ Fonctionnel
 
 ### Explications
 
-[docker compose](ops/docker-compose.yml)
+[docker compose](/ops/docker-compose.yml)
 
 #### Back 
 
-[Dockerfile](backend/Dockerfile)
+[Dockerfile](/backend/Dockerfile)
 
 Idem étape précédentes plus additions/changements : 
 
@@ -197,7 +197,7 @@ On défini un service `backend`. L'image s'appelle `moty:back`.
 
 On défini `NODE_ENV` sur `production`. 
 
-On créé un volume qui pointe sur [backend/database](backend/database).
+On créé un volume qui pointe sur [backend/database](/backend/database).
 
 ##### Healthcheck 
 
@@ -205,7 +205,7 @@ Trois requêtes sur `http://localhost:9428/api/status` pour s'assurer que le bac
 
 #### Front
 
-[Dockerfile](front-end/Dockerfile)
+[Dockerfile](/front-end/Dockerfile)
 
 Idem étape précédentes plus additions/changements : 
 
@@ -226,11 +226,11 @@ Fonctionnel
 
 ### Explications
 
-[docker compose](ops/docker-compose-e2e.yml)
+[docker compose](/ops/docker-compose-e2e.yml)
 
 #### Back 
 
-[Dockerfile](backend/Dockerfile)
+[Dockerfile](/backend/Dockerfile)
 
 Idem étape précédente plus changement :
 
@@ -240,22 +240,22 @@ On passe un argument `COMMAND=start:e2e` pour lancer le back en mode test.
 
 #### Front
 
-[Dockerfile](front-end/Dockerfile)
+[Dockerfile](/front-end/Dockerfile)
 
 Idem étape précédente plus changement :
 
 L'image s'appelle `moty:front-e2e`.
 
-Le front est build avec la configuration [environments.docker.ts](front-end/src/environments/environment.docker-e2e.ts), pour lui dire d'aller chercher le back sur `http://backend:9428/`. On passe la configuration `docker-e2e` par l'argument `BUILD_CONFIG`
+Le front est build avec la configuration [environments.docker.ts](/front-end/src/environments/environment.docker-e2e.ts), pour lui dire d'aller chercher le back sur `http://backend:9428/`. On passe la configuration `docker-e2e` par l'argument `BUILD_CONFIG`
 
 #### Tests
 
-[Dockerfile](front-end/Dockerfile.test)
+[Dockerfile](/front-end/Dockerfile.test)
 
 On défini un service `playwright`. L'image s'appelle `moty:playwright`.
 
 Le conteneur dépend de `frontend` et `backend` et ne démarre pas tant que leurs healthchecks ne sont pas passés.
 
-On créé deux volumes qui pointent sur [ops/e2e-results/tests-results](ops/e2e-results/tests-results) et [ops/e2e-results/playwright-report](ops/e2e-results/playwright-report).
+On créé deux volumes qui pointent sur [ops/e2e-results/tests-results](/ops/e2e-results/tests-results) et [ops/e2e-results/playwright-report](/ops/e2e-results/playwright-report).
 
 On passe les variables d'environnements `FRONT_URL=http://frontend:80` et `BACK_URL=http://backend:9428/api` pour que playwright trouve les serveurs. (Fichier de config playwright)[front-end/e2e/e2e.config.ts].
