@@ -103,8 +103,8 @@ Dans le scénario, player-manager-scenario 3 court tests sont effectués :
 ### Configuration et comportement du jeu
 
 #### Choix des paramètres
-Dans le test, config-page-display :
-- Nous vérifions qu'il est possible d'accéder auxconfigurations d'un enfant depuis le menu principal.
+Dans le test "config-page-display" :
+- Nous vérifions qu'il est possible d'accéder aux configurations d'un enfant depuis le menu principal.
 - Nous enregistrons les configurations de base et vérifions qu'il y a bien le feedback et que la requête est bien effectuée.
 - Nous modifions chaque paramètres.
 - Nous enregistrons à nouveau en vérifiant que la requête envoyée correspond bien à la nouvelle configuration.
@@ -116,7 +116,22 @@ Dans le test, config-page-display :
   - La couleur de la voiture du joueur
   - Le suivi du texte est désactivé
 
-#### Gestion des courses / dictées
+#### Gestion des textes de course
+Dans le test "race-management-scenario" :
+(A chaque étape, on vérifie que l'état des boutons de création et modification est le bon)
+- On se déplace dans la page de gestion des course
+- On crée un texte de course
+- On vérifie que la requête est bien effectuée
+- On vérifie qu'il apparait bien dans la liste des courses
+- On modifie ce même texte
+- On vérifie que la requête est bien effectuée
+- On vérfie dans la liste de course que le texte à bien été modifié
+- On clique sur le bouton réinitialiser et on vérifie que les zones de textes sont bien vides
+- On séléction la course qu'on a créé depuis la liste
+- On vérifie que les zones de textes correspondent bien au contenu de la course
+- On modifie la course sélectionéé
+- On vérifie que la course a bien été modifiée dans la liste
+- On supprime la course depuis la liste et on vérifie que la requête est correctement effectuée
 
 ### Comportement du jeu et statistiques
 
