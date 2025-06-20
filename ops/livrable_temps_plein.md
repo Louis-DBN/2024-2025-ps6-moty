@@ -129,6 +129,15 @@ Dans le test, replay-display :
 
 #### Vérification des statistiques
 Dans le scénario, stats-scenario :
+- On lance une première partie depuis la page d'accueil avec la configuration de base.
+- Dans la partie, on fait des erreurs lors de l'écriture de certain mots.
+- On rejoue une partie avec la même course et on re-fait des erreurs sur certain mots.
+- Ensuite, on analyse les statistiques globales du joueur ayant réalisé ces deux parties, en vérifiants ses erreurs et leurs occurences et sa précision totale.
+- Finalement, on analyse les statistiques de la dernière partie réalisé par ce joueur, en vérifiant les erreurs et la précision.
+
+Nous n'avons pas pu vérifié précisément la vitesse.
+
+# Livrable OPS
 
 
 
