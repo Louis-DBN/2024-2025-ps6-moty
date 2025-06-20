@@ -53,7 +53,7 @@ Bien que la page de configuration ne permette pas directement de suivre l'évolu
 Important, mais moins que le jeu ou les statistiques, permet de personnaliser l'expérience de l'enfant ce qui aide beaucoup pour les troubles visés. Par conséquent elle permet d'améliorer la qualité et la pertinence des statistiques récupérées.
 
 
-### Comportement du jeu : 3 points
+### Comportement du jeu : 4 points
 
 #### Intérêt pour l'enfant : 5/5
 Le jeu est la raison principale de la présence de l'enfant sur le site.
@@ -71,7 +71,7 @@ C'est la partie la plus importante pour les enfants. Elle est la source de motiv
 Il est important que le jeu fonctionne parfaitement et envoie correctement les statistiques car sinon il perd toute son utilité. 
 
 
-### Statistiques (globales et individuelles) : 3.5 points
+### Statistiques (globales et individuelles) : 3 points
 
 #### Intérêt pour l'enfant : 2/5 
 Peut être intéressant pour l'enfant de consulter ses statistiques.
@@ -91,18 +91,48 @@ Partie la plus importante pour les ergothérapeutes, sans cela le projet n'a plu
 ## Explication des test
 
 
-### Configuration
-Dans se test, 
-- Nous vérifions qu'il est possible d'accéder aux configurations d'un joueur depuis le menu principal.
+### Page d'accueil
+
+#### Gestion des enfants
+Dans le scénario, player-manager-scenario 3 court tests sont effectués :
+- Premièrement, on ajoute un enfant en remplissant les champs obligatoires du formulaire et nous vérifions si une requête POST s'effectue et que le feedback s'affiche correctement.
+- Deuxièmement, on modifie le profil de cet enfant depuis le bouton modifier le profil et vérifions si une requête PUT s'effectue et que le feedback s'affiche correctement.
+- Troisièmement, on supprime cet enfant via le bouton 'Supprimer', on vérifie que la pop-up de suppression s'affiche, on accepte la demande et on vérifie que la requête DELETE s'effectue correctement.
+
+
+### Configuration et comportement du jeu
+
+#### Choix des paramètres
+Dans le test, config-page-display :
+- Nous vérifions qu'il est possible d'accéder auxconfigurations d'un enfant depuis le menu principal.
 - Nous enregistrons les configurations de base et vérifions qu'il y a bien le feedback et que la requête est bien effectuée.
 - Nous modifions chaque paramètres.
 - Nous enregistrons à nouveau en vérifiant que la requête envoyée correspond bien à la nouvelle configuration.
 - Nous lançons une partie depuis l'écran de configuration.
-- Dans la partie jeu, nous vérifions que les différents paramètres ont bien été appliquées :
+- Dans la partie jeu, nous vérifions que les différents paramètres ont bien été appliqués :
   - Les paramètres de la police d'écriture
   - Pas de blocage en cas d'erreur
   - Les adversaires désactivés
   - La couleur de la voiture du joueur
   - Le suivi du texte est désactivé
+
+#### Gestion des courses / dictées
+
+### Comportement du jeu et statistiques
+
+#### Changement de course
+Dans le test, replay-display :
+- On lance une partie avec la configuration par défaut, depuis la page d'accueil.
+- On joue cette partie en vérifiant si le start-screen s'affiche correctement, on vérifie l'affichage du jeu et à la fin de la partie on vérifie l'affichage de l'écran de fin.
+- Depuis cette écran de fin, on change de course en vérifiant les requêtes effectuées (GET et PUT) et on vérifie l'affichage du choix des courses.
+- Enfin, on rejoue une partie depuis cette écran de fin et on vérifie que le contenu de la course a bien été modifié.
+
+#### Vérification des statistiques
+Dans le scénario, stats-scenario :
+
+
+
+
+
 
 
