@@ -88,15 +88,15 @@ Les statistiques permettent de suivre l'évolution de l'enfant en détail.
 Partie la plus importante pour les ergothérapeutes, sans cela le projet n'a plus d'intérêt. Permet de suivre l'évolution de l'enfant en détail.
 
 
-## Explication des test
+## Explication des tests
 
 
 ### Page d'accueil
 
 #### Gestion des enfants
-Dans le scénario, player-manager-scenario 3 court tests sont effectués :
-- Premièrement, on ajoute un enfant en remplissant les champs obligatoires du formulaire et nous vérifions si une requête POST s'effectue et que le feedback s'affiche correctement.
-- Deuxièmement, on modifie le profil de cet enfant depuis le bouton modifier le profil et vérifions si une requête PUT s'effectue et que le feedback s'affiche correctement.
+Dans le scénario player-manager-scenario, 3 courts tests sont effectués :
+- Premièrement, on ajoute un enfant en remplissant les champs obligatoires du formulaire et on vérifie si une requête POST s'effectue et que le feedback s'affiche correctement.
+- Deuxièmement, on modifie le profil de cet enfant depuis le bouton modifier le profil et on vérifie si une requête PUT s'effectue et que le feedback s'affiche correctement.
 - Troisièmement, on supprime cet enfant via le bouton 'Supprimer', on vérifie que la pop-up de suppression s'affiche, on accepte la demande et on vérifie que la requête DELETE s'effectue correctement.
 
 
@@ -106,7 +106,7 @@ Dans le scénario, player-manager-scenario 3 court tests sont effectués :
 Dans le test "config-page-display" :
 - Nous vérifions qu'il est possible d'accéder aux configurations d'un enfant depuis le menu principal.
 - Nous enregistrons les configurations de base et vérifions qu'il y a bien le feedback et que la requête est bien effectuée.
-- Nous modifions chaque paramètres.
+- Nous modifions chaque paramètre.
 - Nous enregistrons à nouveau en vérifiant que la requête envoyée correspond bien à la nouvelle configuration.
 - Nous lançons une partie depuis l'écran de configuration.
 - Dans la partie jeu, nous vérifions que les différents paramètres ont bien été appliqués :
@@ -118,18 +118,18 @@ Dans le test "config-page-display" :
 
 #### Gestion des textes de course
 Dans le test "race-management-scenario" :
-(A chaque étape, on vérifie que l'état des boutons de création et modification est le bon)
-- On se déplace dans la page de gestion des course
+(À chaque étape, on vérifie que l'état des boutons de création et modification est le bon)
+- On se déplace dans la page de gestion des courses
 - On crée un texte de course
 - On vérifie que la requête est bien effectuée
-- On vérifie qu'il apparait bien dans la liste des courses
+- On vérifie qu'il apparaît bien dans la liste des courses
 - On modifie ce même texte
 - On vérifie que la requête est bien effectuée
-- On vérfie dans la liste de course que le texte à bien été modifié
-- On clique sur le bouton réinitialiser et on vérifie que les zones de textes sont bien vides
-- On séléction la course qu'on a créé depuis la liste
-- On vérifie que les zones de textes correspondent bien au contenu de la course
-- On modifie la course sélectionéé
+- On vérifie dans la liste des courses que le texte a bien été modifié
+- On clique sur le bouton réinitialiser et on vérifie que les zones de texte sont bien vides
+- On sélectionne la course qu'on a créé depuis la liste
+- On vérifie que les zones de texte correspondent bien au contenu de la course
+- On modifie la course sélectionnée
 - On vérifie que la course a bien été modifiée dans la liste
 - On supprime la course depuis la liste et on vérifie que la requête est correctement effectuée
 
@@ -139,18 +139,18 @@ Dans le test "race-management-scenario" :
 Dans le test, replay-display :
 - On lance une partie avec la configuration par défaut, depuis la page d'accueil.
 - On joue cette partie en vérifiant si le start-screen s'affiche correctement, on vérifie l'affichage du jeu et à la fin de la partie on vérifie l'affichage de l'écran de fin.
-- Depuis cette écran de fin, on change de course en vérifiant les requêtes effectuées (GET et PUT) et on vérifie l'affichage du choix des courses.
-- Enfin, on rejoue une partie depuis cette écran de fin et on vérifie que le contenu de la course a bien été modifié.
+- Depuis cet écran de fin, on change de course en vérifiant les requêtes effectuées (GET et PUT) et on vérifie l'affichage du choix des courses.
+- Enfin, on rejoue une partie depuis cet écran de fin et on vérifie que le contenu de la course a bien été modifié.
 
 #### Vérification des statistiques
 Dans le scénario, stats-scenario :
 - On lance une première partie depuis la page d'accueil avec la configuration de base.
-- Dans la partie, on fait des erreurs lors de l'écriture de certain mots.
-- On rejoue une partie avec la même course et on re-fait des erreurs sur certain mots.
-- Ensuite, on analyse les statistiques globales du joueur ayant réalisé ces deux parties, en vérifiants ses erreurs et leurs occurences et sa précision totale.
-- Finalement, on analyse les statistiques de la dernière partie réalisé par ce joueur, en vérifiant les erreurs et la précision.
+- Dans la partie, on fait des erreurs lors de l'écriture de certains mots.
+- On rejoue une partie avec la même course et on refait des erreurs sur certains mots.
+- Ensuite, on analyse les statistiques globales du joueur ayant réalisé ces deux parties, en vérifiant ses erreurs et leurs occurrences et sa précision totale.
+- Finalement, on analyse les statistiques de la dernière partie réalisée par ce joueur, en vérifiant les erreurs et la précision.
 
-Nous n'avons pas pu vérifié précisément la vitesse.
+Nous n'avons pas pu vérifier précisément la vitesse.
 
 # Livrable OPS
 
