@@ -201,7 +201,7 @@ On créé un volume qui pointe sur [backend/database](/backend/database).
 
 ##### Healthcheck 
 
-Trois requêtes sur `http://localhost:9428/api/status` pour s'assurer que le back a bien démarré. 
+Un requête (avec 3 retries) sur `http://localhost:9428/api/status` pour s'assurer que le back a bien démarré. 
 
 #### Front
 
@@ -217,7 +217,7 @@ Le conteneur dépend de `backend` et ne démarre pas tant que ses healthchecks n
 
 ##### Healthcheck 
 
-Trois requêtes sur `http://localhost` pour s'assurer que le front a bien démarré. 
+Un requête (avec 3 retries) sur `http://localhost` pour s'assurer que le front a bien démarré. 
 
 ## Etape 3 : Dockeriser l'exécution des tests
 
@@ -251,6 +251,8 @@ Le front est build avec la configuration [environments.docker.ts](/front-end/src
 #### Tests
 
 [Dockerfile](/front-end/Dockerfile.test)
+
+On lance les tests avec cette [configuration](/front-end/playwright.config-docker.ts), pour avoir des screenshots et vidéos des tests et lancer les navigateurs en headless.
 
 On défini un service `playwright`. L'image s'appelle `moty:playwright`.
 
