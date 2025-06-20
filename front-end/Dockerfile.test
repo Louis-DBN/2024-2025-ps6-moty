@@ -1,0 +1,9 @@
+FROM mcr.microsoft.com/playwright:v1.53.0-noble
+
+WORKDIR /app
+
+COPY package.json package-lock.json ./
+RUN npm install --legacy-peer-deps
+
+COPY . .
+CMD ["/bin/sh", "-c", "npx playwright test --config ./playwright.config-docker.ts && npx rimraf ../ops/e2e-results/playwright-report/data"]

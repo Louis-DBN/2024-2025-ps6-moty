@@ -10,7 +10,15 @@ test.describe('Race management scenario', () => {
     await page.goto(testUrl);
 
     const header = new MotyHeaderFixture(page);
-    await header.clickRaceManagement();
+
+    // CHeck 
+    const [raceManagementRequest] = await Promise.all([
+      page.waitForRequest((req) =>
+          req.method() === 'GET' && req.url().includes('/api/dictations')
+      ),
+      await header.clickRaceManagement()
+    ]);
+    await expect(raceManagementRequest.method()).toBe("GET")
 
     await expect(page).toHaveURL(testUrl + '/race-management');
 
@@ -216,8 +224,19 @@ test.describe('Race management scenario', () => {
 
       await dictationSelector.closePopup();
       await expect(raceList).not.toBeVisible();
-    });
 
-    
+      // Check Player manager request
+      const [playerManagerRequest] = await Promise.all([
+        page.waitForRequest((req) =>
+            req.method() === 'GET' && req.url().includes('/api/players')
+        ),
+        await header.clickPlayerManagement()
+      ]);
+
+      await expect(playerManagerRequest.method()).toBe('GET');
+
+      const titleHeader = await header.getTitle();
+      await expect(titleHeader).toBeVisible();
+    });
   });
 });

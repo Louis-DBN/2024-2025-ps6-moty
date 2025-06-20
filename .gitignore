@@ -6,3 +6,5 @@ maquette/dist
 /playwright-report
 
 /test-results
+
+ops/e2e-results

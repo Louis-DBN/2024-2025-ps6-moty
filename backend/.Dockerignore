@@ -1,0 +1,4 @@
+dist/
+database/
+nodes_modules/
+.gitignore

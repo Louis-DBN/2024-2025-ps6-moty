@@ -1,0 +1,4 @@
+dist/
+nodes_modules/
+.angular/
+test-results/

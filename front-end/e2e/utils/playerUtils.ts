@@ -12,7 +12,7 @@ export async function createTestPlayer(firstName: string, lastName: string, over
   const playerData = { ...defaultPlayer, ...overrides };
 
   const requestContext = await playwrightRequest.newContext();
-  const response = await requestContext.post(`${testApiUrl}/api/players`, { data: playerData });
+  const response = await requestContext.post(`${testApiUrl}/players`, { data: playerData });
 
   if (!response.ok()) throw new Error('Failed to create player');
 
@@ -21,6 +21,6 @@ export async function createTestPlayer(firstName: string, lastName: string, over
 
 export async function deleteTestPlayer(playerId: string) {
   const requestContext = await playwrightRequest.newContext();
-  const response = await requestContext.delete(`${testApiUrl}/api/players/${playerId}`);
+  const response = await requestContext.delete(`${testApiUrl}/players/${playerId}`);
   if (!response.ok()) throw new Error('Failed to delete player');
 }

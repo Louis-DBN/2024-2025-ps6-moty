@@ -1,0 +1,56 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ../backend
+      dockerfile: Dockerfile
+      args:
+        - COMMAND=start:e2e
+    image: moty:back-e2e
+    ports:
+      - "8081:9428"
+    environment:
+      - NODE_ENV=production
+    volumes:
+      - ../backend/database:/app/database
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:9428/api/status"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 3
+      start_period: 10s
+
+  frontend:
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile
+      args:
+        - BUILD_CONFIG=docker-e2e
+    image: moty:front-e2e
+    depends_on:
+      backend: 
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost"]
+      interval: 1m30s
+      timeout: 30s
+      retries: 3
+      start_period: 10s
+
+  playwright:
+    build:
+      context: ../front-end
+      dockerfile: Dockerfile.test
+    image: moty:playwright
+    depends_on:
+      frontend:
+        condition: service_healthy
+      backend:
+        condition: service_healthy
+    volumes:
+      - ../ops/e2e-results/tests-results:/ops/e2e-results/tests-results
+      - ../ops/e2e-results/playwright-report:/ops/e2e-results/playwright-report
+    environment:
+      - FRONT_URL=http://frontend:80
+      - BACK_URL=http://backend:9428/api
