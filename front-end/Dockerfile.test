@@ -6,4 +6,4 @@ COPY package.json package-lock.json ./
 RUN npm install --legacy-peer-deps
 
 COPY . .
-CMD ["npx", "playwright", "test", "--config", "./playwright.config-docker.ts"]
+CMD ["/bin/sh", "-c", "npx playwright test --config ./playwright.config-docker.ts && npx rimraf ../ops/e2e-results/playwright-report/data"]
