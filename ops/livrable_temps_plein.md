@@ -258,4 +258,4 @@ Le conteneur dépend de `frontend` et `backend` et ne démarre pas tant que leur
 
 On créé deux volumes qui pointent sur [ops/e2e-results/tests-results](/ops/e2e-results/tests-results) et [ops/e2e-results/playwright-report](/ops/e2e-results/playwright-report).
 
-On passe les variables d'environnements `FRONT_URL=http://frontend:80` et `BACK_URL=http://backend:9428/api` pour que playwright trouve les serveurs. (Fichier de config playwright)[front-end/e2e/e2e.config.ts].
+On passe les variables d'environnements `FRONT_URL=http://frontend:80` et `BACK_URL=http://backend:9428/api` pour que playwright trouve les serveurs. [Fichier de config playwright](/front-end/e2e/e2e.config.ts).
